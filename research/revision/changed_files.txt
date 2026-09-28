@@ -40,6 +40,9 @@ research/revision/verification/20260928T082909_953874Z/data_gate_stdout.json
 research/revision/verification/20260928T082909_953874Z/stderr.log
 research/revision/verification/20260928T082909_953874Z/stdout.log
 research/revision/verification/20260928T082909_953874Z/verification.json
+research/revision/verification/20260928T083126_961836Z/stderr.log
+research/revision/verification/20260928T083126_961836Z/stdout.log
+research/revision/verification/20260928T083126_961836Z/verification.json
 research_pipeline/evaluator.py
 revision/__init__.py
 revision/data.py

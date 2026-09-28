@@ -96,3 +96,5 @@ Bootstrap query intervals condition on the frozen gallery; they are not uncertai
 city or platform. Correlated nearby groups and taxonomy uncertainty remain limitations.
 
 Final verification: **31/31 PASS**, unittest 3.501 s, process 5.920 s. Source-only audit can be regenerated with `python -B scripts/audit_revision_source.py --output research/revision/source_audit_NEW_ID.json`; existing output paths are refused.
+
+Latest verification supersedes the preceding count: **32/32 PASS**, unittest 3.371 s, process 5.564 s. Stage 2 additionally requires the exact pre-registered target path and SHA-256. Missing pretrained model caches fail before implicit download.

@@ -93,5 +93,10 @@
     "source-only training; one target report",
     "source split sorted by stable entity ID before seeded stratification"
   ],
-  "supervision": "Explicitly supervised source-category contrastive training (SupCon and hard-negative weights); category labels never build spatial groups; Foody labels evaluation metadata only"
+  "supervision": "Explicitly supervised source-category contrastive training (SupCon and hard-negative weights); category labels never build spatial groups; Foody labels evaluation metadata only",
+  "target_snapshot": {
+    "path": "D:/poi_urban/dataset/processed/current_final/master_nodes_foody_clean_current.csv",
+    "sha256": "1a0e863d8d1bc0057ae3399b61255dd7d2c2f642abd78cf3b7fee80738c516e8",
+    "provenance": "Phase A hash and inherited image audit; not reopened during Phase B"
+  }
 }

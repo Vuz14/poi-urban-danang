@@ -186,6 +186,22 @@ class DataFixtureTests(unittest.TestCase):
             self.assertEqual(args['modality_masks']['image_slots'].sum().item(),1)
             self.assertFalse(args['modality_masks']['geom_image'].item())
             self.assertTrue(args['modality_masks']['image'].item()); self.assertEqual(errors,[])
+    def test_stage2_rejects_changed_synthetic_snapshot_before_model_loading(self):
+        from revision.pipeline import stage2
+        from revision.data import sha256
+        with tempfile.TemporaryDirectory(dir=ROOT/'tests/revision') as tmp:
+            root=Path(tmp); (root/'configs/revision').mkdir(parents=True)
+            (root/'configs/revision/registry.json').write_text('{}')
+            (root/'mapping.csv').write_text('fixture')
+            (root/'selected.pt').write_bytes(b'not a model')
+            target=root/'synthetic_target.csv';target.write_text('synthetic only')
+            receipt={'stage':'source_only_complete','target_opened':False,'registry_sha256':sha256(root/'configs/revision/registry.json'),'mapping_sha256':sha256(root/'mapping.csv'),'checkpoint':'selected.pt','checkpoint_sha256':sha256(root/'selected.pt')}
+            (root/'selection.json').write_text(json.dumps(receipt))
+            registry={'mapping':'mapping.csv','target_snapshot':{'path':str(target),'sha256':'incorrect'}}
+            with patch('revision.pipeline.check_data_gate',return_value=[]),patch('revision.pipeline._models') as models:
+                with self.assertRaisesRegex(ValueError,'Target snapshot hash mismatch'): stage2(root,registry,root,target,root,root)
+                models.assert_not_called()
+            self.assertFalse((root/'target_report_started.json').exists())
     def test_single_target_report_reservation_without_target_data(self):
         from revision.pipeline import reserve_target_report
         with tempfile.TemporaryDirectory(dir=ROOT/'tests/revision') as tmp:

@@ -41,7 +41,13 @@ def _models(config, registry, device):
     weights=Path(torch.hub.get_dir())/'checkpoints'/Path(ResNet50_Weights.DEFAULT.url).name
     if not weights.exists():
         raise FileNotFoundError('Pre-cache and hash ResNet weights before any experiment: '+str(weights))
+    import os
+    os.environ['HF_HUB_OFFLINE']='1'
+    os.environ['TRANSFORMERS_OFFLINE']='1'
+    from src.encoder.multimodal_encoder import _resolve_clip_source
     switches=config['switches']
+    if switches.get('version',1) in (2,3,4) and not Path(_resolve_clip_source()).is_dir():
+        raise FileNotFoundError('Pre-cache and review CLIP model snapshot before experiments')
     if 'baseline' in switches:
         raise ValueError('B0/B1 configs are registered only; no Phase D baseline execution in Phase B')
     model=MaskedMultimodalEncoder(registry['training']['embedding_dim'],switches['version'],switches.get('modality_dropout',registry['training']['modality_dropout']),switches.get('fusion','gated')).to(device)
@@ -165,6 +171,8 @@ def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
     if sha256(Path(root)/'configs/revision/registry.json')!=receipt['registry_sha256'] or sha256(Path(root)/registry['mapping'])!=receipt['mapping_sha256']: raise ValueError('Protocol changed after source selection')
     checkpoint=run_dir/receipt['checkpoint']
     if sha256(checkpoint)!=receipt['checkpoint_sha256']: raise ValueError('Selected checkpoint changed')
+    if Path(target_csv).resolve()!=Path(registry['target_snapshot']['path']).resolve(): raise ValueError('Unregistered target snapshot path')
+    if sha256(target_csv)!=registry['target_snapshot']['sha256']: raise ValueError('Target snapshot hash mismatch')
     # Exclusive marker reserves exactly one report attempt, including failed attempts.
     reserve_target_report(run_dir,receipt['checkpoint_sha256'])
     device='cuda' if torch.cuda.is_available() else 'cpu'
