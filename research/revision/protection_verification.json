@@ -1,0 +1,13 @@
+{
+  "utc": "2026-09-28T08:30:23.577481+00:00",
+  "archive_sha256": "db95166980b8f44f06424eed67ed8b9448cc42ccf1043134b812e9070537d747",
+  "source_manifest_sha256": "312b6cf7fa104e270019922d46e3c37bcf0d259e0c950116ebefeb14917db09d",
+  "verification_manifest_sha256": "d7dcce50386f21d68cabd4b41e2db857577e5f695e25e3d7a2bc98a6710230d1",
+  "overlay_file_count": 17,
+  "overlay_hash_mismatches": [],
+  "active_main_HEAD": "3e70ae6a72e86a506cd15cc3a6427de6d745eefa",
+  "active_status": " M .gitignore\n M README.md\n M config.py\n M research_pipeline/evaluator.py\n M research_pipeline/train_agent_representation_reranker.py\n M research_pipeline/train_agent_two_tower_representation.py\n M research_pipeline/visualization.py\n M src/data/dataset.py\n M src/data/download_poi_images.py\n M src/precompute/pds_sampler.py\n M src/training/engine.py\n M utlis/geo_utils.py\n?? AGENTS.md\n?? CODEX_SENIOR_REFACTOR_COMMAND.md\n?? POI_Urban_Revision_Runbook.md\n?? REFACTOR_SUMMARY.md\n?? backups/\n?? configs/\n?? graph_pipeline/\n?? human_review/\n?? pipelines/\n?? reports_data/\n?? research/\n?? results/\n?? scripts/audit_poi_image_keys.py\n?? scripts/build_category_mapping_v1_report.py\n?? scripts/close_phase_0_5_audit.py\n?? scripts/create_phase1c_source_snapshot.py\n?? scripts/create_phase1d_close_source_snapshot.py\n?? scripts/package_chatgpt_review_bundle.py\n?? scripts/package_phase1d_close_human_review_packet.py\n?? scripts/rebuild_clean_dataset_v2.py\n?? scripts/run_v4_canonical_image_baseline.py\n?? scripts/run_v4_current_final_baseline.py\n?? scripts/verify_phase1b_artifacts.py\n?? scripts/verify_phase1c_artifacts.py\n?? scripts/verify_phase1d_artifacts.py\n?? scripts/write_phase1d_manifest_sidecars.py\n?? src/__init__.py\n?? src/common/\n?? src/data/image_lookup.py\n?? src/data/schemas.py\n?? src/data/validation.py\n?? src/features/\n?? src/graph/\n?? src/preprocessing/\n?? tests/\n",
+  "data_gate_exit": 2,
+  "target_dataset_opened": false,
+  "training_run": false
+}

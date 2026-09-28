@@ -1,0 +1,8 @@
+{
+  "id": "V4-M0",
+  "registry": "registry.json",
+  "switches": {
+    "version": 4,
+    "modality_dropout": 0.0
+  }
+}

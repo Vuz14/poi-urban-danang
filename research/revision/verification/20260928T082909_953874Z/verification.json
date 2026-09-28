@@ -1,0 +1,157 @@
+{
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/revision",
+    "-p",
+    "test_phase_b.py",
+    "-v"
+  ],
+  "cwd": "D:\\poi_urban_revision",
+  "code_revision": "97c7a1ebdc6c340f86b7d4c9b5551662613a1abb",
+  "code_hashes": {
+    "configs/revision/B0.json": "bd99f4f3babb8f96cf864ebeadfe2103cf92390509c88bd2c9d81915027544d9",
+    "configs/revision/B1.json": "95b8fc4bd06646e3c4578434f0a5dda555bdbf24bdbd8e444a64d92363b658a5",
+    "configs/revision/registry.json": "7a722679953aec1a13804e3c1ceb22b76788a4508ac115223b565a7759d4bf89",
+    "configs/revision/V1.json": "ec73a20e74380ce523600ae6426f0f80666510eb86d0d578eba8f4d5efe691df",
+    "configs/revision/V2.json": "c8a1cd2da3cde7870adaaf2ba5987cdd7f47e88ac0407c3357716a80fa736fe2",
+    "configs/revision/V3.json": "f33564907863d04db5cfc5fa7ebf40643a4a4296988d0fc3f048b227a76d2b07",
+    "configs/revision/V4-D0.json": "96eaac9fa0a680dcdf37959c6bab735dff12ebd33eeaaa8f5a2387b3a06d7d71",
+    "configs/revision/V4-F0.json": "eae03e6445279f84d0c04302ad647d26ee552561cc7031c65914b07ed78dcf5e",
+    "configs/revision/V4-G0.json": "06ac4a12e44168c318f4825fe98507723b8284104c199acbe36c1eb90dd2a756",
+    "configs/revision/V4-H0.json": "6916ed2f39535c3a0a6ffda1d2225007c6f4cb3880c48e571489b73d82b51bfa",
+    "configs/revision/V4-M0.json": "72bc7e7448b9d834e2aeaf9525a7eac1a26ac52583d2e7b2e7f7d5155bd9c41c",
+    "configs/revision/V4.json": "1c5fb57d03010c85f06f95d97914e6507c98e95e3136ed70499463d0990d51ea",
+    "revision/__init__.py": "9b5465e736672b65b5be57399ca0d1e2cdf65ddd2855ebbf864df38aba5cccf9",
+    "revision/data.py": "45c3c34e7c4fe658cd0253d8f44fba3b2e03710251af2acab332f9cf7fd66c2c",
+    "revision/encoder.py": "93da868e49cd23c563a4cae3c8d8b3520c1d0cc2514546d38befdeb0c3fc508f",
+    "revision/grouping.py": "0f7669c98b48a9d99d48fcaa269adfb251d98079c68d8b6aca87f7bd498b633a",
+    "revision/guards.py": "6bb9bdb8dc4bb2eb998baa90cf8178a629ef00fe079d6615ccf9a9b40f764efd",
+    "revision/metrics.py": "f0c9414b0f26c9f2e48119f634c644f9fb301a656e12e3b346304a25b7ae98ce",
+    "revision/pipeline.py": "243f1f498dd88b0bb03b3e84d5ea96a50d285b625f83b57906e3b23dbdec4af5",
+    "revision/statistics.py": "71e6c7c565390f38e48d886d350ed51eb9a3016cd21c935d55fa2320a3232d57",
+    "scripts/run_experiment.py": "8e520d0ef4c6d112c4048cc21e0e20c50b7d1d34380bd525bfc59de014dd3a19",
+    "scripts/verify_revision_phase_b.py": "483003b455b1cc59777e842c81b972cf98a140cc839b04b30d3a516e4df1da51",
+    "tests/revision/test_phase_b.py": "02a01e451311633cb3acfdb2fa8a9184cb14a682e6dce6ad8e3638e044e4b668"
+  },
+  "config_snapshot": {
+    "protocol_version": "revision_phase_b_v1",
+    "status": "preregistered_specification_data_gate_blocked",
+    "trainable_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "source_split_seed": 42,
+    "source_val_fraction": 0.15,
+    "source_csv": "D:\\poi_urban\\dataset\\processed\\current_final\\master_nodes_google_maps_clean_current.csv",
+    "source_csv_sha256": "0d63caa56cb9a197a5c6ff33301f350fbcce7717825a1430f06ae0b2f5ec560f",
+    "grouping": {
+      "method": "haversine",
+      "group_size": 4,
+      "earth_radius_m": 6371000.0,
+      "neighbourhood": "greedy global disjoint groups; lexicographically smallest remaining entity is anchor; nearest remaining 3 by (haversine_m, entity_id)",
+      "radius_cap_m": null,
+      "label_used_for_grouping": false,
+      "partial_group": "exclude and record",
+      "label_rule": "unique count strictly greater than actual group size/2; full size 4 required",
+      "tie_break": "entity_id"
+    },
+    "retrieval": {
+      "k": 5,
+      "distance": "cosine",
+      "ties": [
+        "distance",
+        "group_id"
+      ],
+      "exclude": "self and any shared member entity ID",
+      "no_relevant_candidates": "exclude query, retain otherwise eligible group as candidate",
+      "micro_recall": "sum retrieved relevant / sum eligible relevant",
+      "macro_recall": "unweighted mean of per-class mean query recalls",
+      "micro_hit": "mean query Hit@5",
+      "macro_hit": "unweighted mean of per-class mean Hit@5",
+      "silhouette": "secondary; cosine; exact eligible query IDs saved; undefined cases null"
+    },
+    "validation": {
+      "augmentation_seed": 4242,
+      "noise_std": 0.35,
+      "feature_dropout": 0.2,
+      "eval_mode": true,
+      "fixed_order": true,
+      "checkpoint": "minimum source_val_loss; earliest epoch on exact tie"
+    },
+    "training": {
+      "epochs": 10,
+      "batch_size_poi": 24,
+      "embedding_dim": 256,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "temperature": 0.1,
+      "margin": 0.02,
+      "supcon_weight": 0.35,
+      "hard_negative_margin": 0.08,
+      "hard_negative_weight": 2.5,
+      "modality_dropout": 0.15,
+      "scheduler_step": 3,
+      "scheduler_gamma": 0.5
+    },
+    "image_lookup": "canonical, separately named revised protocol; legacy compatibility remains frozen",
+    "mapping_strata": [
+      "strict",
+      "strict+broad",
+      "all_with_weak_fallback_flagged"
+    ],
+    "statistics": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42001,
+      "ci": 0.95,
+      "method": "within-class query bootstrap; paired query indices across configurations; fixed evaluated gallery; no retraining",
+      "aggregate": "mean across five model seeds; nested resample model seeds and within-class query IDs for aggregate CI",
+      "paired_v4_v2": "five matched-seed differences; exact two-sided sign-flip permutation over 32 assignments; paired mean difference and Cohen dz; no seed selection",
+      "sd_ddof": 1
+    },
+    "baselines": {
+      "B0": "frozen CLIP normalized text; mean same deterministic groups; no learned group encoder",
+      "B1": "frozen CLIP 512-d text/image; normalize each observed modality, fixed masked mean then normalize; mean same groups; geometry excluded; no learned projections"
+    },
+    "data_gate": "research/revision/data_gate.json",
+    "mapping": "research/revision/category_mapping_126.csv",
+    "target_access": "separate stage2 only after source-selected receipt; single report; labels for evaluation only",
+    "mapping_stratum_rule": "For each target raw label, use worst mapping_type among source mappings aligned to that label. A group stratum is the worst type among all member labels. Unmapped targets are fallback/UNRESOLVED and fail majority eligibility. Keep geometry groups fixed across strata.",
+    "entity_identity": "platform + percent-encoded native Place_id or RestaurantID; Global_ID fallback only if neither exists; never merge coordinates; duplicate IDs fail",
+    "protocol_changes_from_frozen": [
+      "canonical image lookup with per-node and per-slot masks",
+      "label-independent global Haversine groups; no batch-dependent geometry",
+      "strict-majority evaluation labels",
+      "fixed source-validation augmentation RNG and frozen CLIP evaluation mode",
+      "source-only training; one target report",
+      "source split sorted by stable entity ID before seeded stratification"
+    ],
+    "supervision": "Explicitly supervised source-category contrastive training (SupCon and hard-negative weights); category labels never build spatial groups; Foody labels evaluation metadata only"
+  },
+  "environment": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "torchvision": "0.21.0+cu124",
+      "transformers": "5.3.0",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "Pillow": "12.1.1"
+    },
+    "offline": true
+  },
+  "seed": "synthetic fixtures; fixed bootstrap/validation seeds in test code",
+  "elapsed_seconds": 5.920213899999908,
+  "returncode": 0,
+  "syntax_compile": "PASS",
+  "interpretation": "Synthetic regression only. No training, target dataset access, pretrained-model download, target evaluation or performance claim."
+}

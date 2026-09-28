@@ -1,0 +1,97 @@
+{
+  "protocol_version": "revision_phase_b_v1",
+  "status": "preregistered_specification_data_gate_blocked",
+  "trainable_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "source_split_seed": 42,
+  "source_val_fraction": 0.15,
+  "source_csv": "D:\\poi_urban\\dataset\\processed\\current_final\\master_nodes_google_maps_clean_current.csv",
+  "source_csv_sha256": "0d63caa56cb9a197a5c6ff33301f350fbcce7717825a1430f06ae0b2f5ec560f",
+  "grouping": {
+    "method": "haversine",
+    "group_size": 4,
+    "earth_radius_m": 6371000.0,
+    "neighbourhood": "greedy global disjoint groups; lexicographically smallest remaining entity is anchor; nearest remaining 3 by (haversine_m, entity_id)",
+    "radius_cap_m": null,
+    "label_used_for_grouping": false,
+    "partial_group": "exclude and record",
+    "label_rule": "unique count strictly greater than actual group size/2; full size 4 required",
+    "tie_break": "entity_id"
+  },
+  "retrieval": {
+    "k": 5,
+    "distance": "cosine",
+    "ties": [
+      "distance",
+      "group_id"
+    ],
+    "exclude": "self and any shared member entity ID",
+    "no_relevant_candidates": "exclude query, retain otherwise eligible group as candidate",
+    "micro_recall": "sum retrieved relevant / sum eligible relevant",
+    "macro_recall": "unweighted mean of per-class mean query recalls",
+    "micro_hit": "mean query Hit@5",
+    "macro_hit": "unweighted mean of per-class mean Hit@5",
+    "silhouette": "secondary; cosine; exact eligible query IDs saved; undefined cases null"
+  },
+  "validation": {
+    "augmentation_seed": 4242,
+    "noise_std": 0.35,
+    "feature_dropout": 0.2,
+    "eval_mode": true,
+    "fixed_order": true,
+    "checkpoint": "minimum source_val_loss; earliest epoch on exact tie"
+  },
+  "training": {
+    "epochs": 10,
+    "batch_size_poi": 24,
+    "embedding_dim": 256,
+    "lr": 0.0001,
+    "weight_decay": 0.0001,
+    "temperature": 0.1,
+    "margin": 0.02,
+    "supcon_weight": 0.35,
+    "hard_negative_margin": 0.08,
+    "hard_negative_weight": 2.5,
+    "modality_dropout": 0.15,
+    "scheduler_step": 3,
+    "scheduler_gamma": 0.5
+  },
+  "image_lookup": "canonical, separately named revised protocol; legacy compatibility remains frozen",
+  "mapping_strata": [
+    "strict",
+    "strict+broad",
+    "all_with_weak_fallback_flagged"
+  ],
+  "statistics": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 42001,
+    "ci": 0.95,
+    "method": "within-class query bootstrap; paired query indices across configurations; fixed evaluated gallery; no retraining",
+    "aggregate": "mean across five model seeds; nested resample model seeds and within-class query IDs for aggregate CI",
+    "paired_v4_v2": "five matched-seed differences; exact two-sided sign-flip permutation over 32 assignments; paired mean difference and Cohen dz; no seed selection",
+    "sd_ddof": 1
+  },
+  "baselines": {
+    "B0": "frozen CLIP normalized text; mean same deterministic groups; no learned group encoder",
+    "B1": "frozen CLIP 512-d text/image; normalize each observed modality, fixed masked mean then normalize; mean same groups; geometry excluded; no learned projections"
+  },
+  "data_gate": "research/revision/data_gate.json",
+  "mapping": "research/revision/category_mapping_126.csv",
+  "target_access": "separate stage2 only after source-selected receipt; single report; labels for evaluation only",
+  "mapping_stratum_rule": "For each target raw label, use worst mapping_type among source mappings aligned to that label. A group stratum is the worst type among all member labels. Unmapped targets are fallback/UNRESOLVED and fail majority eligibility. Keep geometry groups fixed across strata.",
+  "entity_identity": "platform + percent-encoded native Place_id or RestaurantID; Global_ID fallback only if neither exists; never merge coordinates; duplicate IDs fail",
+  "protocol_changes_from_frozen": [
+    "canonical image lookup with per-node and per-slot masks",
+    "label-independent global Haversine groups; no batch-dependent geometry",
+    "strict-majority evaluation labels",
+    "fixed source-validation augmentation RNG and frozen CLIP evaluation mode",
+    "source-only training; one target report",
+    "source split sorted by stable entity ID before seeded stratification"
+  ],
+  "supervision": "Explicitly supervised source-category contrastive training (SupCon and hard-negative weights); category labels never build spatial groups; Foody labels evaluation metadata only"
+}

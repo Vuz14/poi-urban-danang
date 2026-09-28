@@ -1,0 +1,32 @@
+[
+  {
+    "original_path": "D:\\poi_urban\\research\\DATA_LINEAGE_AUDIT.md",
+    "snapshot_path": "research\\revision\\evidence\\research\\DATA_LINEAGE_AUDIT.md",
+    "sha256": "4717c1f619f88ade7a9cff215b786b819d02f5963c1f4236652277a7675d2eb2"
+  },
+  {
+    "original_path": "D:\\poi_urban\\research\\POI_IMAGE_KEY_AUDIT.md",
+    "snapshot_path": "research\\revision\\evidence\\research\\POI_IMAGE_KEY_AUDIT.md",
+    "sha256": "1fb39eaea169b048b640715225ebe3882d4cf0ca0606d0086b066a1e321c7978"
+  },
+  {
+    "original_path": "D:\\poi_urban\\research\\DATA_AUDIT_REPORT.md",
+    "snapshot_path": "research\\revision\\evidence\\research\\DATA_AUDIT_REPORT.md",
+    "sha256": "628da70e5e45091f548eef22cc4dbfec9a0cbd4d992572ad16dd3862e576fa9f"
+  },
+  {
+    "original_path": "D:\\poi_urban\\research\\RESEARCH_CHARTER.md",
+    "snapshot_path": "research\\revision\\evidence\\research\\RESEARCH_CHARTER.md",
+    "sha256": "d8d3716e0bf710d1dd36d3f01bca71e69bcb637b98910bb00e9132e7c3bdd7d1"
+  },
+  {
+    "original_path": "D:\\poi_urban\\POI_Urban_Revision_Runbook.md",
+    "snapshot_path": "research\\revision\\evidence\\POI_Urban_Revision_Runbook.md",
+    "sha256": "db59fec1bcf73fa23ff1fea671aea9e7c91a249533159092c902fde24f1af1ba"
+  },
+  {
+    "original_path": "D:\\poi_urban\\reports_data\\category_mapping_google_to_foody.csv",
+    "snapshot_path": "research\\revision\\evidence\\reports_data\\category_mapping_google_to_foody.csv",
+    "sha256": "5062d4f7e9b7646c3f8ac0dfbdb97cbe8b43dd39ad0fbb1aa79a72fefd4140a9"
+  }
+]

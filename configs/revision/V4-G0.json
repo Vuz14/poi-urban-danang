@@ -1,0 +1,8 @@
+{
+  "id": "V4-G0",
+  "registry": "registry.json",
+  "switches": {
+    "version": 4,
+    "group_encoder": "mean"
+  }
+}

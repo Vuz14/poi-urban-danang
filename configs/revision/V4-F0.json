@@ -1,0 +1,8 @@
+{
+  "id": "V4-F0",
+  "registry": "registry.json",
+  "switches": {
+    "version": 4,
+    "fusion": "fixed_normalized_mean"
+  }
+}

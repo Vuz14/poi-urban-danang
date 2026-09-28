@@ -1,0 +1,3 @@
+# Revision Phase B decisions
+
+The active repository remains read-only. Frozen legacy source was verified in a temporary directory and committed before revision code. New behavior lives in revision/ only. Registry freezes Haversine size-4 label-independent grouping, strict majority, explicit overlap exclusion, corrected metrics, seeds and source-only selection. Data readiness is BLOCKED by unapproved mappings, repeated native IDs, incomplete provenance/permissions, stagewise lineage and target-text/image-preprocessing reviews. No approval is fabricated; no entities are merged. No Phase D or manuscript work was performed.

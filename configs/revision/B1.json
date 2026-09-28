@@ -1,0 +1,7 @@
+{
+  "id": "B1",
+  "registry": "registry.json",
+  "switches": {
+    "baseline": "clip_text_image"
+  }
+}

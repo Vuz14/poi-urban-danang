@@ -1,0 +1,25 @@
+{
+  "command": [
+    "scripts/audit_revision_source.py",
+    "--output",
+    "research/revision/source_audit_reproduced_20260928.json"
+  ],
+  "script_sha256": "5100521b18d5c5a92911e683b12e8abafdc1fabc38033d59efa477c0410499b6",
+  "utc": "2026-09-28T08:29:09.784725+00:00",
+  "source_path": "D:\\poi_urban\\dataset\\processed\\current_final\\master_nodes_google_maps_clean_current.csv",
+  "source_sha256": "0d63caa56cb9a197a5c6ff33301f350fbcce7717825a1430f06ae0b2f5ec560f",
+  "real_pois": 4928,
+  "voids": 16424,
+  "raw_categories": 126,
+  "nonempty_text": 4928,
+  "legacy_image_matches": 0,
+  "canonical_image_matches": 4767,
+  "geometry_filename_matches": 4928,
+  "duplicate_native_id_groups": 799,
+  "rows_in_duplicate_native_id_groups": 1780,
+  "unique_native_ids": 3947,
+  "duplicate_coordinate_groups": 648,
+  "rows_in_duplicate_coordinate_groups": 3517,
+  "target_accessed": false,
+  "interpretation": "Filename coverage only; duplicate identities block training; no automatic merging."
+}

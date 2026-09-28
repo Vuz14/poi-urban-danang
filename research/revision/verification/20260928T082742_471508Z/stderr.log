@@ -1,0 +1,36 @@
+test_checkpoint_minimum_earliest_tie (test_phase_b.BoundaryTests) ... ok
+test_data_gate_remains_blocked (test_phase_b.BoundaryTests) ... ok
+test_fixed_validation_restores_rng_and_eval (test_phase_b.BoundaryTests) ... ok
+test_guard_covers_worker_thread (test_phase_b.BoundaryTests) ... ok
+test_guard_denies_registered_alias_and_subprocess (test_phase_b.BoundaryTests) ... ok
+test_guard_denies_synthetic_target_before_open (test_phase_b.BoundaryTests) ... ok
+test_reader_rejects_target_platform_before_file_access (test_phase_b.BoundaryTests) ... ok
+test_source_split_disjoint_order_independent (test_phase_b.BoundaryTests) ... ok
+test_stage1_guard_is_active_before_data_gate (test_phase_b.BoundaryTests) ... ok
+test_duplicate_native_ids_fail_even_with_distinct_row_ids (test_phase_b.DataFixtureTests) ... ok
+test_mask_loader_with_synthetic_image_only (test_phase_b.DataFixtureTests) ... ok
+test_single_target_report_reservation_without_target_data (test_phase_b.DataFixtureTests) ... ok
+test_source_reader_excludes_voids (test_phase_b.DataFixtureTests) ... ok
+test_duplicate_coordinates_keep_distinct_ids (test_phase_b.GroupingTests) ... ok
+test_duplicate_entities_fail_without_merge (test_phase_b.GroupingTests) ... ok
+test_grouping_is_label_and_order_independent (test_phase_b.GroupingTests) ... ok
+test_haversine_dateline_and_zero (test_phase_b.GroupingTests) ... ok
+test_platform_scoped_identity (test_phase_b.GroupingTests) ... ok
+test_strict_majority (test_phase_b.GroupingTests) ... ok
+test_all_missing_is_zero_and_mask_required (test_phase_b.MaskTests) ... ok
+test_masked_placeholders_cannot_change_output (test_phase_b.MaskTests) ... ok
+test_only_observed_image_slots_are_pooled (test_phase_b.MaskTests) ... ok
+test_equal_distances_order_by_id_and_self_not_first_assumption (test_phase_b.RetrievalTests) ... ok
+test_exclusion_counts (test_phase_b.RetrievalTests) ... ok
+test_explicit_self_and_overlap_exclusion (test_phase_b.RetrievalTests) ... ok
+test_hit_is_not_recall_and_micro_macro (test_phase_b.RetrievalTests) ... ok
+test_invalid_embeddings (test_phase_b.RetrievalTests) ... ok
+test_no_relevant_after_overlap (test_phase_b.RetrievalTests) ... ok
+test_persist_trace_and_no_overwrite (test_phase_b.RetrievalTests) ... ok
+test_bootstrap_reproducible (test_phase_b.StatisticsTests) ... ok
+test_paired_exact_no_seed_selection (test_phase_b.StatisticsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 3.986s
+
+OK

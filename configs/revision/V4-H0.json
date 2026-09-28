@@ -1,0 +1,8 @@
+{
+  "id": "V4-H0",
+  "registry": "registry.json",
+  "switches": {
+    "version": 4,
+    "negative_weight": 1.0
+  }
+}

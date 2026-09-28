@@ -1,0 +1,14 @@
+{
+  "status": "BLOCKED",
+  "checks": {
+    "mapping_human_approval": false,
+    "collection_dates_verified": false,
+    "terms_permissions_verified": false,
+    "duplicate_entity_policy_reviewed": false,
+    "raw_to_clean_lineage_verified": false,
+    "target_text_label_leakage_reviewed": false,
+    "image_preprocessing_reviewed": false
+  },
+  "evidence": {},
+  "note": "No human approvals supplied. Historical audit evidence copied with hashes; no new target evaluation. All checks must have a human reviewer, timestamp and evidence before training."
+}

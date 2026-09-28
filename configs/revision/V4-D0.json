@@ -1,0 +1,8 @@
+{
+  "id": "V4-D0",
+  "registry": "registry.json",
+  "switches": {
+    "version": 4,
+    "distance_bias": false
+  }
+}
