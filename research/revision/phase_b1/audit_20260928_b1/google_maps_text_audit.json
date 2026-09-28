@@ -1,0 +1,30 @@
+{
+  "platform": "google_maps",
+  "records": 4928,
+  "counts": {
+    "reconstructed": 4928,
+    "legacy_explicit_category_segment": 4928,
+    "legacy_segment_equals_Category": 4928
+  },
+  "counterfactual_failures": [],
+  "forbidden_markers_after_reconstruction": 0,
+  "raw_text_to_model_prohibited": true,
+  "encoder_constructed": false,
+  "allowed_spans": [
+    "template.name",
+    "template.price",
+    "template.rating",
+    "template.reviews"
+  ],
+  "discarded": [
+    "template.category",
+    "Category",
+    "canonical_label",
+    "evaluation_label",
+    "Foody_label",
+    "taxonomy_mapping",
+    "mapping_type"
+  ],
+  "upstream_generator_code": "UNRESOLVED; search found readers but no text-construction generator in available Python/notebooks",
+  "limitation": "Field separation and metadata mutation invariance are proven for this parser; cannot prove historical name/review text was never generated using labels. Natural category words in names/reviews remain legitimate content pending provenance."
+}

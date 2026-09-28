@@ -1,0 +1,53 @@
+test_checkpoint_minimum_earliest_tie (test_phase_b.BoundaryTests) ... ok
+test_data_gate_remains_blocked (test_phase_b.BoundaryTests) ... ok
+test_fixed_validation_restores_rng_and_eval (test_phase_b.BoundaryTests) ... ok
+test_guard_covers_worker_thread (test_phase_b.BoundaryTests) ... ok
+test_guard_denies_registered_alias_and_subprocess (test_phase_b.BoundaryTests) ... ok
+test_guard_denies_synthetic_target_before_open (test_phase_b.BoundaryTests) ... ok
+test_reader_rejects_target_platform_before_file_access (test_phase_b.BoundaryTests) ... ok
+test_source_split_disjoint_order_independent (test_phase_b.BoundaryTests) ... ok
+test_stage1_guard_is_active_before_data_gate (test_phase_b.BoundaryTests) ... ok
+test_duplicate_native_ids_retained_and_isolated_as_distinct_records (test_phase_b.DataFixtureTests) ... ok
+test_mask_loader_with_synthetic_image_only (test_phase_b.DataFixtureTests) ... ok
+test_single_target_report_reservation_without_target_data (test_phase_b.DataFixtureTests) ... ok
+test_source_reader_excludes_voids (test_phase_b.DataFixtureTests) ... ok
+test_stage2_rejects_changed_synthetic_snapshot_before_model_loading (test_phase_b.DataFixtureTests) ... ok
+test_duplicate_coordinates_keep_distinct_ids (test_phase_b.GroupingTests) ... ok
+test_duplicate_entities_fail_without_merge (test_phase_b.GroupingTests) ... ok
+test_grouping_is_label_and_order_independent (test_phase_b.GroupingTests) ... ok
+test_haversine_dateline_and_zero (test_phase_b.GroupingTests) ... ok
+test_platform_scoped_identity (test_phase_b.GroupingTests) ... ok
+test_strict_majority (test_phase_b.GroupingTests) ... ok
+test_all_missing_is_zero_and_mask_required (test_phase_b.MaskTests) ... ok
+test_masked_placeholders_cannot_change_output (test_phase_b.MaskTests) ... ok
+test_only_observed_image_slots_are_pooled (test_phase_b.MaskTests) ... ok
+test_equal_distances_order_by_id_and_self_not_first_assumption (test_phase_b.RetrievalTests) ... ok
+test_exclusion_counts (test_phase_b.RetrievalTests) ... ok
+test_explicit_self_and_overlap_exclusion (test_phase_b.RetrievalTests) ... ok
+test_hit_is_not_recall_and_micro_macro (test_phase_b.RetrievalTests) ... ok
+test_invalid_embeddings (test_phase_b.RetrievalTests) ... ok
+test_no_relevant_after_overlap (test_phase_b.RetrievalTests) ... ok
+test_persist_trace_and_no_overwrite (test_phase_b.RetrievalTests) ... ok
+test_bootstrap_reproducible (test_phase_b.StatisticsTests) ... ok
+test_paired_exact_no_seed_selection (test_phase_b.StatisticsTests) ... ok
+test_groups_never_cross_and_no_rows_lost (test_phase_b1.DuplicateControlTests) ... ok
+test_native_is_audit_key_not_record_or_place_id (test_phase_b1.DuplicateControlTests) ... ok
+test_near_coordinates_are_separate_audit_not_merge (test_phase_b1.DuplicateControlTests) ... ok
+test_order_and_category_independent_split (test_phase_b1.DuplicateControlTests) ... ok
+test_decode_preprocessing_finite_and_clip_normalization (test_phase_b1.ImageMetadataTests) ... ok
+test_geometry_alpha_is_composited_not_fake_observation (test_phase_b1.ImageMetadataTests) ... ok
+test_missing_and_corrupt_stay_null_masked (test_phase_b1.ImageMetadataTests) ... ok
+test_no_prefix_asset_aliasing (test_phase_b1.ImageMetadataTests) ... ok
+test_unknown_mapping_remains_unscorable_in_all (test_phase_b1.StrictPrimaryTests) ... ok
+test_weak_fallback_broad_excluded_from_primary (test_phase_b1.StrictPrimaryTests) ... ok
+test_all_metadata_mutations_leave_text_unchanged (test_phase_b1.TextSeparationTests) ... ok
+test_batch_forwards_only_reconstructed_text (test_phase_b1.TextSeparationTests) ... ok
+test_forbidden_field_marker_in_review_is_not_passed (test_phase_b1.TextSeparationTests) ... ok
+test_natural_venue_words_not_removed_by_ground_truth (test_phase_b1.TextSeparationTests) ... ok
+test_template_category_mutation_invariant_on_both_platforms (test_phase_b1.TextSeparationTests) ... ok
+test_unknown_and_ambiguous_templates_are_missing (test_phase_b1.TextSeparationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 32.274s
+
+OK

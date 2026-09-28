@@ -1,0 +1,49 @@
+{
+  "command": [
+    "scripts/audit_revision_phase_b1.py",
+    "--run-id",
+    "audit_20260928_b1"
+  ],
+  "utc": "2026-09-28T14:14:18.008164+00:00",
+  "elapsed_seconds": 141.61226700000003,
+  "code_revision": "ce4db5fa8245976e24b55f968e87fa7e72d75aa2",
+  "code_hashes": {
+    "scripts\\audit_revision_phase_b1.py": "5b3ee452ea40e752f90c042200fda87cb9acd6515e089b0e8b92240902e3c427",
+    "revision\\assets.py": "7b78e88ae09542d6bab57522a108386b388676cdfdb7847e04305fc69aa62d2c",
+    "revision\\audit_b1.py": "cb39a6a5fb3c83502011a6dc3c81157562a0dbbd1d877c5580c99d1be8864e26",
+    "revision\\data.py": "d7369966848f0592a9e6bb3494f69f3652adb0855ded2f24dfc1b6c094e9584a",
+    "revision\\encoder.py": "93da868e49cd23c563a4cae3c8d8b3520c1d0cc2514546d38befdeb0c3fc508f",
+    "revision\\grouping.py": "0f7669c98b48a9d99d48fcaa269adfb251d98079c68d8b6aca87f7bd498b633a",
+    "revision\\guards.py": "6bb9bdb8dc4bb2eb998baa90cf8178a629ef00fe079d6615ccf9a9b40f764efd",
+    "revision\\identity.py": "9e1b8ee99bea64a2e03f8518932b9d159cc04072f875febb7f1a2669aeb1044e",
+    "revision\\metrics.py": "f0c9414b0f26c9f2e48119f634c644f9fb301a656e12e3b346304a25b7ae98ce",
+    "revision\\pipeline.py": "d13627ee8fb06e1d9baf062d8795e7a0fbe90a21cfcd6a0c2dbc1492967b49ef",
+    "revision\\statistics.py": "71e6c7c565390f38e48d886d350ed51eb9a3016cd21c935d55fa2320a3232d57",
+    "revision\\text_policy.py": "97a2efbe07c4405fdaf24d7d45ea6af83194bf3c625893a4d36bfff3c80de6d4",
+    "revision\\__init__.py": "9b5465e736672b65b5be57399ca0d1e2cdf65ddd2855ebbf864df38aba5cccf9"
+  },
+  "environment": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "Pillow": "12.1.1",
+    "numpy": "2.2.6"
+  },
+  "output_hashes": {
+    "audit_summary.json": "bed9a75ab0cfbb4d6efbe7955a780cae71ac7bae998a8f15ade8fc84c06ca46d",
+    "decoded_assets.jsonl": "7b154a85a4483e2fe0aa63e7ab228ffbb4bb1a27bd678b7bc9cee58b53b8abc0",
+    "foody_identity_audit.json": "9421c93bac6a38b2d665294f5090faabdf8e961da5bcb0d7a767fb3c532cf6d5",
+    "foody_image_audit.json": "ee5b65d617772caeb4d65e54caf63780a0d433c6481b94ca3f5fcda8f335bed9",
+    "foody_lineage_audit.json": "10b8b42e5ba686454b6872f6eefd6d56efe31958d377ae4b806520a64de987be",
+    "foody_modality_manifest.jsonl": "ff14726cd946e550ea942f7f20169136194019d29730a5e63be04e11b09cced0",
+    "foody_text_audit.json": "fed72e0a0c5063dce688d479b106ade60a54deaf043b8a97185922d8fe3d037e",
+    "foody_text_fields.jsonl": "ce7dc76d0cbbbcd64c9b277e149f57caad07210825be5eb98eb32ea11c7db67f",
+    "google_maps_identity_audit.json": "1d5f8971670095d5d1f08c9263e88b91e400bcb47bdfd8f63dc1fc7b070be403",
+    "google_maps_image_audit.json": "834fccb9c1cbb76674b6b3c147513f9466297b10b65d81dec4938bdd69d0574f",
+    "google_maps_lineage_audit.json": "55290d71b1a5505454cf7190edab575289c535cebd7753ac5a80da471d8bea44",
+    "google_maps_modality_manifest.jsonl": "703e6d2b000289b33f974b2d155b26f7df3a9a91cfa226f5ba872e2a4d362ea2",
+    "google_maps_text_audit.json": "8cac3dbd7fe29b07255171fc3379c45ffc96ce3d035b3fcdf07919c1d5b04273",
+    "google_maps_text_fields.jsonl": "c289330e2291e6c02c12916357f39acc8e8f619764f8c1dbeb8af5df3c687e35",
+    "source_split_membership.csv": "ec784abace3b9afc1e18ffec08134bbcf3b0a3d4e1f4400caa1029b901e3ccd3"
+  },
+  "interpretation": "Authorized metadata audit only; no model or retrieval imports; human evidence remains pending."
+}

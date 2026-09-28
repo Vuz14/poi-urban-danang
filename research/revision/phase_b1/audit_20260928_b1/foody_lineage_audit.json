@@ -1,0 +1,208 @@
+{
+  "processed_input_rows": 262,
+  "coordinate_invalid": 0,
+  "outside_bbox": 37,
+  "bbox_kept": 225,
+  "intermediate_real": 225,
+  "removed_real_missing_footprint": 0,
+  "final_real": 225,
+  "intermediate_void": 1125,
+  "removed_void_missing_footprint": 0,
+  "final_void": 1125,
+  "processed_to_bbox_multiset_matches_intermediate": true,
+  "footprint_filtered_ids_match_final": true,
+  "footprint_filtered_record_keys_match_final": true,
+  "exclusions": [
+    {
+      "upstream_record_number": 6,
+      "native_audit_value": "1046",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 19,
+      "native_audit_value": "1087",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 50,
+      "native_audit_value": "1215",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 52,
+      "native_audit_value": "1218",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 54,
+      "native_audit_value": "3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 57,
+      "native_audit_value": "10",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 60,
+      "native_audit_value": "18",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 64,
+      "native_audit_value": "31",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 66,
+      "native_audit_value": "39",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 67,
+      "native_audit_value": "43",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 70,
+      "native_audit_value": "66",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 73,
+      "native_audit_value": "83",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 74,
+      "native_audit_value": "85",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 75,
+      "native_audit_value": "94",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 76,
+      "native_audit_value": "96",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 77,
+      "native_audit_value": "105",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 79,
+      "native_audit_value": "108",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 80,
+      "native_audit_value": "109",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 86,
+      "native_audit_value": "125",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 87,
+      "native_audit_value": "131",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 97,
+      "native_audit_value": "175",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 98,
+      "native_audit_value": "176",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 99,
+      "native_audit_value": "189",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 142,
+      "native_audit_value": "1003",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 144,
+      "native_audit_value": "1009",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 148,
+      "native_audit_value": "642",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 152,
+      "native_audit_value": "666",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 159,
+      "native_audit_value": "729",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 163,
+      "native_audit_value": "767",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 179,
+      "native_audit_value": "431",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 197,
+      "native_audit_value": "566",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 200,
+      "native_audit_value": "590",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 203,
+      "native_audit_value": "614",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 217,
+      "native_audit_value": "235",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 220,
+      "native_audit_value": "243",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 241,
+      "native_audit_value": "309",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 260,
+      "native_audit_value": "405",
+      "reason": "outside_registered_bbox"
+    }
+  ],
+  "input_hashes": {
+    "D:\\poi_urban\\dataset\\processed\\poi_processed_foody.csv": "5beed72fcf1a41718c82b3f54b602b828cee234dfda2b7831a37160a515b86dd",
+    "D:\\poi_urban\\dataset\\processed\\clean_v2\\master_nodes_foody_clean_v2_20260726_clean_v2c.csv": "dae4bf8ccfb8ae6c090629660525b3c7a8e122208224755c2c32b59ce25fbb27"
+  },
+  "raw_collection_to_processed": "UNRESOLVED; processed input is not evidence of original collection completeness",
+  "land_filter": "prior rebuild manifest says unavailable; no land-polygon exclusion claimed"
+}

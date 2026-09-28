@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "record_and_native_group_split_isolation": true,
+    "field_level_text_separation": true,
+    "decoded_asset_preprocessing_and_masks": true,
+    "processed_to_final_lineage_reconciled": true,
+    "synthetic_regressions_pass": true,
+    "audit_excluded_model_and_retrieval_imports": true
+  },
+  "evidence_hashes": {
+    "research\\revision\\phase_b1\\audit_20260928_b1\\audit_summary.json": "bed9a75ab0cfbb4d6efbe7955a780cae71ac7bae998a8f15ade8fc84c06ca46d",
+    "research\\revision\\phase_b1\\audit_20260928_b1\\run_manifest.json": "4a0f28ad6ff848d20662a66adc858f70be404dbbe36d16909d729b9fd27ff589",
+    "research\\revision\\verification\\20260928T141843_874536Z\\verification.json": "28dd35330c417652d3334a7de199b31db8814f46393d68e327056f9ec9b21d37",
+    "research\\revision\\verification\\20260928T141843_874536Z\\stderr.log": "fdd541a68ec1e29f312668048e62f4c41c017c02b8a3f745f329ab660914f9e1"
+  },
+  "synthetic_tests": 48,
+  "test_seconds": 32.274,
+  "verification_process_seconds": 43.652983800000015,
+  "human_mapping_approvals": 0,
+  "note": "Automated technical evidence only, not a human approval or compliance conclusion."
+}

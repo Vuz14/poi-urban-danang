@@ -1,3 +1,7 @@
 # Revision Phase B migration
 
 No legacy modules were moved or edited after the frozen overlay. Added an isolated revision package, runner, synthetic tests, data card, mapping-review table and registry. Legacy Euclidean grouping is available only through the explicit compatibility option. Graph paths were excluded from overlay and staging. New encoder consumes per-node and per-image masks; historical encoder remains byte-identical to the frozen archive.
+
+## Phase B.1
+
+Phase B.1: added revision/text_policy.py, identity.py, assets.py, cohorts.py, audit_b1.py and scripts/audit_revision_phase_b1.py. Revised data.py/pipeline.py wire label-free text, record-based identity, grouped split, null assets/masks and strict-primary eligibility. Added synthetic B.1 tests and a versioned mapping/evidence packet under research/revision/phase_b1. Frozen source overlay and graph paths unchanged. No data rows modified or deleted. Existing Phase B artifacts are retained as historical evidence.

@@ -5,7 +5,8 @@ import json
 import random
 from collections import defaultdict
 from pathlib import Path
-from revision.grouping import entity_id
+from revision.identity import record_identity, isolated_source_split
+from revision.text_policy import build_model_text
 
 
 def sha256(path):
@@ -22,16 +23,13 @@ def load_rows(path, platform, mapping, source_only=False):
     with Path(mapping).open(encoding='utf-8-sig',newline='') as f:
         mapping_rows=list(csv.DictReader(f))
     source_map={x['raw_label']:x for x in mapping_rows}
-    target_map={}
-    target_types={}
-    severity={'strict':0,'broad':1,'weak':2,'fallback':3}
-    for x in mapping_rows:
-        if x['Foody_label']:
-            old=target_map.setdefault(x['Foody_label'],x['canonical_group'])
-            prev=target_types.get(x['Foody_label'],'strict')
-            target_types[x['Foody_label']]=max((prev,x['mapping_type']),key=lambda t:severity[t])
-            if old != x['canonical_group']:
-                raise ValueError('Ambiguous target mapping requires review')
+    target_map={};target_types={}
+    if platform!='google_maps':
+        target_file=Path(mapping).with_name('target_taxonomy_review_queue.csv')
+        if not target_file.is_file():raise ValueError('Explicit target taxonomy review table required')
+        with target_file.open(encoding='utf-8-sig',newline='') as f:
+            for x in csv.DictReader(f):
+                target_map[x['raw_label']]=x['canonical_group'];target_types[x['raw_label']]=x['mapping_type']
     with Path(path).open(encoding='utf-8-sig',newline='') as f:
         raw=list(csv.DictReader(f))
     result=[]; seen=set(); voids=0
@@ -40,87 +38,76 @@ def load_rows(path, platform, mapping, source_only=False):
             voids+=1; continue
         if 'Source' not in row:
             raise ValueError('Missing Source: cannot verify real POI status')
-        keys=('Place_id','RestaurantID','Global_ID') if platform=='google_maps' else ('RestaurantID',)
-        native=next((row[k] for k in keys if row.get(k,'').strip() and row[k].casefold() not in {'nan','none'}),None)
-        if native is None:
-            raise ValueError('No stable entity key')
-        eid=entity_id(platform,native)
+        identity=record_identity(platform,row)
+        eid=identity['record_id']
         if eid in seen:
-            raise ValueError('Duplicate entity requires human decision: '+eid)
+            raise ValueError('Duplicate record Global_ID; do not infer or merge place identities: '+eid)
         seen.add(eid)
         raw_label=row.get('Category','').strip()
         mapped=source_map.get(raw_label)
         label=mapped['canonical_group'] if platform=='google_maps' and mapped else target_map.get(raw_label,'UNRESOLVED') if platform!='google_maps' else 'UNRESOLVED'
-        # Target category is evaluation metadata only, never model input or grouping input.
-        result.append({'entity_id':eid,'coords':(float(row['Lat']),float(row['Lon'])),'label':label,'raw_label':raw_label,'mapping_type':mapped['mapping_type'] if platform=='google_maps' and mapped else target_types.get(raw_label,'fallback'),'text':row.get('LLM_Input_Text','').strip(),'image_key':row.get('Global_ID','') if platform=='google_maps' else row.get('RestaurantID',''),'geometry_key':row.get('Global_ID',''),'row':row})
+        if label in ('unmapped','UNRESOLVED',''):label='UNRESOLVED'
+        # Reconstruct allowlisted spans; label values cannot influence model text.
+        model_text,text_audit=build_model_text(row)
+        result.append({**identity,'entity_id':eid,'coords':(float(row['Lat']),float(row['Lon'])),'label':label,'raw_label':raw_label,'mapping_type':mapped['mapping_type'] if platform=='google_maps' and mapped else target_types.get(raw_label,'fallback'),'text':model_text,'text_audit':text_audit,'image_key':row.get('Global_ID','') if platform=='google_maps' else row.get('RestaurantID',''),'geometry_key':row.get('Global_ID','')})
     return result, {'total_rows':len(raw),'real_pois':len(result),'excluded_voids':voids,'csv_sha256':sha256(path)}
 
 
 def source_split(rows, seed=42, fraction=.15):
-    grouped=defaultdict(list)
-    for row in sorted(rows,key=lambda x:x['entity_id']):
-        grouped[row['raw_label']].append(row)
-    rng=random.Random(seed); train=[]; val=[]
-    for label, values in sorted(grouped.items()):
-        rng.shuffle(values)
-        n=min(len(values)-1,max(1,round(len(values)*fraction))) if len(values)>1 else 0
-        val.extend(values[:n]); train.extend(values[n:])
-    return sorted(train,key=lambda x:x['entity_id']),sorted(val,key=lambda x:x['entity_id'])
+    return isolated_source_split(rows,seed,fraction)
 
 
 def check_data_gate(root):
     root=Path(root)
     gate=json.loads((root/'research/revision/data_gate.json').read_text(encoding='utf-8'))
+    registry=json.loads((root/'configs/revision/registry.json').read_text(encoding='utf-8'))
     failures=[name for name,ok in gate['checks'].items() if ok is not True]
     for name,ok in gate['checks'].items():
+        if ok is not True:continue
         evidence=gate.get('evidence',{}).get(name,{})
-        if ok is True and not all(evidence.get(k) for k in ('reviewer','reviewed_at','evidence')):
+        if evidence.get('kind')=='automated':
+            report=(root/evidence.get('report','')).resolve()
+            if not report.is_relative_to(root.resolve()) or not report.is_file() or sha256(report)!=evidence.get('sha256'):
+                failures.append(name+': invalid automated evidence')
+            elif json.loads(report.read_text()).get('checks',{}).get(name) is not True:
+                failures.append(name+': report does not pass the check')
+        elif not all(evidence.get(k) for k in ('reviewer','reviewed_at','evidence')):
             failures.append(name+': missing human evidence')
-    with (root/'research/revision/category_mapping_126.csv').open(encoding='utf-8',newline='') as f:
-        rows=list(csv.DictReader(f))
-    if len(rows)!=126 or len({x['raw_label'] for x in rows})!=126:
-        failures.append('mapping must cover exactly 126 unique raw source labels')
-    for row in rows:
-        if row['mapping_type'] not in {'strict','broad','weak','fallback'} or row['canonical_group']=='UNRESOLVED':
-            failures.append('unresolved mapping: '+row['raw_label'])
-        if row['mapping_type'] in {'broad','weak','fallback'} and not (row['review_status']=='approved' and all(row[k] for k in ('reviewer','reviewed_at','approval_evidence'))):
-            failures.append('pending human mapping review: '+row['raw_label'])
-    if gate.get('status')!='PASS':
-        failures.append('gate status is not PASS')
+    for key,expected in [('mapping',126),('target_mapping',18)]:
+        with (root/registry[key]).open(encoding='utf-8',newline='') as f:rows=list(csv.DictReader(f))
+        if len(rows)!=expected or len({x['raw_label'] for x in rows})!=expected:
+            failures.append(key+': expected '+str(expected)+' unique raw labels')
+        for row in rows:
+            if row['mapping_type'] not in {'strict','broad','weak','fallback'}:
+                failures.append('invalid mapping type: '+row['raw_label'])
+            if not (row.get('reviewer_decision')=='approve' and row.get('review_status')=='approved' and all(row.get(k) for k in ('reviewer','reviewer_date','reviewed_at','approval_evidence'))):
+                failures.append('pending human '+key+' review: '+row['raw_label'])
+            if row['mapping_type']=='strict' and row['canonical_group'] in {'','unmapped','UNRESOLVED'}:
+                failures.append('strict mapping has no canonical intent: '+row['raw_label'])
+    if gate.get('status')!='PASS':failures.append('gate status is not PASS')
     return failures
 
 
 def batch_modalities(rows, image_dir, geometry_dir, device, asset_hashes=None):
     import torch
-    from PIL import Image
-    from torchvision import transforms
-    transform=transforms.Compose([transforms.Resize((224,224)),transforms.ToTensor(),transforms.Normalize([.485,.456,.406],[.229,.224,.225])])
-    images=torch.zeros(len(rows),5,3,224,224); geometry=torch.zeros(len(rows),3,224,224)
-    image_slots=torch.zeros(len(rows),5,dtype=torch.bool); geom_mask=torch.zeros(len(rows),dtype=torch.bool)
-    errors=[]
+    from revision.assets import image_candidates,load_asset
+    images=torch.zeros(len(rows),5,3,224,224);geometry=torch.zeros(len(rows),3,224,224)
+    image_slots=torch.zeros(len(rows),5,dtype=torch.bool);geom_mask=torch.zeros(len(rows),dtype=torch.bool)
+    image_paths=[[None]*5 for _ in rows];geometry_paths=[None]*len(rows);errors=[]
     for i,row in enumerate(rows):
-        key=row['image_key'].replace(':','_')
-        if not key or any(c in key for c in ('/','\\','..')):
-            raise ValueError('Invalid image key')
-        # Canonical audit found single key.jpg files; additional key_*.jpg are explicit slots.
-        paths=sorted(set([*Path(image_dir).glob(key+'.jpg'),*Path(image_dir).glob(key+'.png'),*Path(image_dir).glob(key+'_*.jpg')]))[:5]
-        for j,path in enumerate(paths):
-            try:
-                with Image.open(path) as im: images[i,j]=transform(im.convert('RGB'))
-                if asset_hashes is not None and str(path) not in asset_hashes: asset_hashes[str(path)]=sha256(path)
-                image_slots[i,j]=True
-            except (OSError,ValueError) as exc:
-                errors.append({'entity_id':row['entity_id'],'path':str(path),'error':str(exc)})
-        geom_key=row['geometry_key']
-        if not geom_key or any(c in geom_key for c in ('/','\\','..')): raise ValueError('Invalid geometry key')
-        path=Path(geometry_dir)/(geom_key+'.png')
-        if path.exists():
-            try:
-                with Image.open(path) as im:
-                    rgba=im.convert('RGBA'); bg=Image.new('RGBA',rgba.size,'white'); bg.alpha_composite(rgba); geometry[i]=transform(bg.convert('RGB'))
-                geom_mask[i]=True
-                if asset_hashes is not None and str(path) not in asset_hashes: asset_hashes[str(path)]=sha256(path)
-            except (OSError,ValueError) as exc:
-                errors.append({'entity_id':row['entity_id'],'path':str(path),'error':str(exc)})
-    masks={'image':image_slots.any(1).to(device),'image_slots':image_slots.to(device),'geom_image':geom_mask.to(device),'text':torch.tensor([bool(x['text']) for x in rows],dtype=torch.bool,device=device)}
-    return {'geom_images':geometry.to(device),'images':images.to(device),'texts':[x['text'] for x in rows],'modality_masks':masks},errors
+        for j,path in enumerate(image_candidates(image_dir,row.get('image_key'))):
+            values,info=load_asset(path,'image')
+            if values is not None:
+                images[i,j]=torch.from_numpy(values);image_slots[i,j]=True;image_paths[i][j]=str(path)
+                if asset_hashes is not None and str(path) not in asset_hashes:asset_hashes[str(path)]=sha256(path)
+            else:errors.append(dict(info,record_id=row['entity_id']))
+        geom_key=row.get('geometry_key')
+        if geom_key and any(c in geom_key for c in ('/','\\','..')):raise ValueError('Invalid geometry key')
+        path=Path(geometry_dir)/(geom_key+'.png') if geom_key else None
+        values,info=load_asset(path,'geometry')
+        if values is not None:
+            geometry[i]=torch.from_numpy(values);geom_mask[i]=True;geometry_paths[i]=str(path)
+            if asset_hashes is not None and str(path) not in asset_hashes:asset_hashes[str(path)]=sha256(path)
+        elif info['reason']!='missing':errors.append(dict(info,record_id=row['entity_id']))
+    masks={'image':image_slots.any(1).to(device),'image_slots':image_slots.to(device),'geom_image':geom_mask.to(device),'text':torch.tensor([bool(x['text']) for x in rows],dtype=torch.bool,device=device),'image_assets':image_paths,'geometry_assets':geometry_paths}
+    return {'geom_images':geometry.to(device),'images':images.to(device),'texts':[x['text'] or '' for x in rows],'modality_masks':masks},errors

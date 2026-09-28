@@ -7,12 +7,13 @@ from urllib.parse import quote
 
 EARTH_RADIUS_M = 6371000.0
 
-def entity_id(platform, native_id):
+def entity_id(platform, record_key):
+    """Compatibility helper for scoped fixture/record keys; NOT canonical place identity."""
     platform = str(platform).strip().casefold()
-    native_id = str(native_id).strip()
-    if platform not in {"google_maps", "foody", "fixture"} or not native_id or native_id.casefold() in {"nan", "none"}:
-        raise ValueError("Require platform and stable native entity ID; never infer from coordinates")
-    return platform + ":" + quote(native_id, safe="")
+    record_key = str(record_key).strip()
+    if platform not in {"google_maps", "foody", "fixture"} or not record_key or record_key.casefold() in {"nan", "none"}:
+        raise ValueError("Require platform and stable record key; never infer from coordinates")
+    return platform + ":" + quote(record_key, safe="")
 
 def group_id(member_ids):
     members = sorted(member_ids)
@@ -49,7 +50,7 @@ def build_groups(rows, group_size=4, method="haversine"):
         raise ValueError("Invalid grouping protocol")
     by_id = {r["entity_id"]: r for r in rows}
     if len(by_id) != len(rows):
-        raise ValueError("Duplicate entity IDs require review; automatic entity merging is prohibited")
+        raise ValueError("Duplicate record IDs; automatic merging is prohibited")
     for row in rows:
         lat, lon = row["coords"]
         if not (math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180):

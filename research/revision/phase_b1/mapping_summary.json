@@ -1,0 +1,29 @@
+{
+  "source_rows": 126,
+  "source_proposed_types": {
+    "weak": 23,
+    "fallback": 14,
+    "broad": 71,
+    "strict": 18
+  },
+  "source_record_support_by_proposed_type": {
+    "weak": 835,
+    "fallback": 24,
+    "broad": 908,
+    "strict": 3161
+  },
+  "target_raw_labels": 18,
+  "target_proposed_types": {
+    "weak": 1,
+    "strict": 9,
+    "fallback": 4,
+    "broad": 4
+  },
+  "human_approved_source_rows": 0,
+  "human_approved_target_rows": 0,
+  "primary": "strict only; proposals must be reviewed before any experiment",
+  "secondary": [
+    "strict+broad",
+    "all mappings; unresolved remains unscorable"
+  ]
+}

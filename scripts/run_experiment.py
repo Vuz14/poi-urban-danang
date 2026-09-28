@@ -43,7 +43,7 @@ def main():
     if not args.image_dir or not args.geometry_dir: p.error('Explicit image and geometry directories required')
     registry=json.loads((ROOT/'configs/revision/registry.json').read_text())
     revision=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
-    status=subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--','revision','scripts/run_experiment.py','configs/revision','research/revision/category_mapping_126.csv','research/revision/data_gate.json'],text=True)
+    status=subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--','revision','scripts/run_experiment.py','configs/revision',registry['mapping'],registry['target_mapping'],'research/revision/data_gate.json','research/revision/phase_b1/clip_preprocessor_config.json'],text=True)
     if status.strip(): p.error('Commit reviewed revision code, registry and data gate before experiments')
     overlay=json.loads((ROOT/'research/revision/overlay_provenance.json').read_text())
     for entry in overlay['overlay_files']:

@@ -1,0 +1,10 @@
+{
+  "active_HEAD_unchanged": true,
+  "active_status_unchanged": true,
+  "frozen_zip_and_manifests_unchanged": true,
+  "all_17_frozen_overlay_files_unchanged": true,
+  "source_and_target_csv_hashes_unchanged": true,
+  "training_executed": false,
+  "target_model_or_retrieval_executed": false,
+  "target_access_scope": "metadata/leakage/lineage/decoded-asset audit only"
+}

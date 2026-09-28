@@ -1,0 +1,22 @@
+{
+  "platform": "google_maps",
+  "records": 4928,
+  "counts": {
+    "legacy_filename_matches": 0,
+    "legacy_usable_records": 0,
+    "canonical_filename_matches": 4767,
+    "canonical_usable_records": 4767,
+    "missing_or_unusable_images": 161,
+    "usable_geometry_records": 4928,
+    "photo_decode_or_preprocess_failures": 0,
+    "geometry_decode_or_preprocess_failures": 0
+  },
+  "preprocessing_config_sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+  "photo_preprocessing": "RGB, bicubic resize shortest side 224, center crop 224, cached CLIP normalization",
+  "geometry_preprocessing": "white alpha composite, RGB, bilinear resize 224x224, ImageNet normalization",
+  "no_synthetic_observations": true,
+  "missing_assets": "null plus false mask; every input record retained",
+  "model_forward_calls": 0,
+  "pixels_are_not_embeddings": true,
+  "legacy_mean_padding_note": "Legacy placeholder pooling is not reproduced; missing slots are excluded by the revision mask."
+}

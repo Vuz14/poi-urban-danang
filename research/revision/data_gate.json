@@ -1,14 +1,54 @@
 {
   "status": "BLOCKED",
+  "scope": "Phase B.1 metadata/data-gate work only; training, target models/retrieval and Phase D remain blocked",
   "checks": {
-    "mapping_human_approval": false,
+    "record_and_native_group_split_isolation": true,
+    "field_level_text_separation": true,
+    "decoded_asset_preprocessing_and_masks": true,
+    "processed_to_final_lineage_reconciled": true,
+    "synthetic_regressions_pass": true,
+    "audit_excluded_model_and_retrieval_imports": true,
+    "source_mapping_human_review": false,
+    "target_taxonomy_human_review": false,
     "collection_dates_verified": false,
-    "terms_permissions_verified": false,
-    "duplicate_entity_policy_reviewed": false,
-    "raw_to_clean_lineage_verified": false,
-    "target_text_label_leakage_reviewed": false,
-    "image_preprocessing_reviewed": false
+    "collection_method_verified": false,
+    "permissions_terms_verified": false,
+    "raw_collection_to_processed_lineage_verified": false,
+    "retained_text_span_origin_verified": false,
+    "coordinate_provenance_verified": false
   },
-  "evidence": {},
-  "note": "No human approvals supplied. Historical audit evidence copied with hashes; no new target evaluation. All checks must have a human reviewer, timestamp and evidence before training."
+  "evidence": {
+    "record_and_native_group_split_isolation": {
+      "kind": "automated",
+      "report": "research/revision/phase_b1/automated_gate_evidence.json",
+      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
+    },
+    "field_level_text_separation": {
+      "kind": "automated",
+      "report": "research/revision/phase_b1/automated_gate_evidence.json",
+      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
+    },
+    "decoded_asset_preprocessing_and_masks": {
+      "kind": "automated",
+      "report": "research/revision/phase_b1/automated_gate_evidence.json",
+      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
+    },
+    "processed_to_final_lineage_reconciled": {
+      "kind": "automated",
+      "report": "research/revision/phase_b1/automated_gate_evidence.json",
+      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
+    },
+    "synthetic_regressions_pass": {
+      "kind": "automated",
+      "report": "research/revision/phase_b1/automated_gate_evidence.json",
+      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
+    },
+    "audit_excluded_model_and_retrieval_imports": {
+      "kind": "automated",
+      "report": "research/revision/phase_b1/automated_gate_evidence.json",
+      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
+    }
+  },
+  "unresolved_evidence": "research/revision/phase_b1/unresolved_evidence_checklist.json",
+  "note": "Native-ID duplicates no longer fail row loading: records are retained and audit groups isolated across source splits. Place identities remain unresolved. No mappings auto-approved."
 }

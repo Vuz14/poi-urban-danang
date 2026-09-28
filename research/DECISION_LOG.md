@@ -1,3 +1,7 @@
 # Revision Phase B decisions
 
 The active repository remains read-only. Frozen legacy source was verified in a temporary directory and committed before revision code. New behavior lives in revision/ only. Registry freezes Haversine size-4 label-independent grouping, strict majority, explicit overlap exclusion, corrected metrics, seeds and source-only selection. Data readiness is BLOCKED by unapproved mappings, repeated native IDs, incomplete provenance/permissions, stagewise lineage and target-text/image-preprocessing reviews. No approval is fabricated; no entities are merged. No Phase D or manuscript work was performed.
+
+## Phase B.1
+
+Phase B.1 (user-approved scope): use Global_ID record identity, with native-ID groups only for audit/split isolation. Retain all rows; do not auto-merge. The source split is label-independent at native-group level (42; fraction .15). Reconstruct model text from name/price/rating/review spans; drop category metadata by grammar. All 126 source mappings are proposals (18 strict/71 broad/23 weak/14 fallback), not approved. Strict-only primary supervision/eligibility; strict+broad/all are sensitivities. Photos use the locally cached CLIP preprocessing config; geometry retains ImageNet preprocessing. No target outcomes were computed or used. Automated engineering evidence passes, but eight human/provenance gates and all 144 mapping decisions remain unresolved; training and Phase D are BLOCKED.

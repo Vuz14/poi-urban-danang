@@ -1,0 +1,21 @@
+{
+  "records": 225,
+  "unique_native_values": 225,
+  "duplicate_native_id_groups": 0,
+  "records_in_duplicate_native_id_groups": 0,
+  "missing_native_values": 0,
+  "unresolved_place_identity_records": 225,
+  "verified_canonical_place_ids": 0,
+  "coordinate_audit": {
+    "radius_m": 10.0,
+    "policy": "audit-only connected components; not place identities or merge instructions",
+    "exact_coordinate_groups": 38,
+    "records_in_exact_coordinate_groups": 98,
+    "near_duplicate_pairs_including_zero": 92,
+    "nonzero_near_duplicate_pairs": 0,
+    "near_duplicate_components": 38,
+    "records_in_near_duplicate_components": 98,
+    "cross_source_split_near_pairs": null,
+    "largest_component_records": 5
+  }
+}

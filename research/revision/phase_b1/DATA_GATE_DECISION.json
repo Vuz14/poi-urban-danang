@@ -1,0 +1,25 @@
+{
+  "decision": "BLOCKED",
+  "blocked_actions": [
+    "training",
+    "Foody embeddings",
+    "Foody retrieval/model metrics",
+    "Phase D"
+  ],
+  "technical_checks_passed": 6,
+  "unresolved_human_or_provenance_gates": 8,
+  "pending_source_mapping_decisions": 126,
+  "pending_target_taxonomy_decisions": 18,
+  "failure_messages": 153,
+  "command": [
+    "D:/poi_urban/venv/Scripts/python.exe",
+    "-B",
+    "scripts/run_experiment.py",
+    "data-gate"
+  ],
+  "exit_code": 2,
+  "gate_sha256": "c099998207fc4926f82beacb693830445bc85aa09c26bc13ae39c65b12f3a910",
+  "mapping_queue_sha256": "401d0c765d6a680d1d4e13fa0ec19a17e529899bc8143b6b53fcd2ab9dbaffa9",
+  "target_queue_sha256": "bde3f6b2cc6d814ca01dbf5c7419661c582dec280cd92b7b9013c01871fad0d6",
+  "interpretation": "Phase B.1 implementation and automated audits complete; no human approval fabricated. No authorization to train or evaluate target models."
+}

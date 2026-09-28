@@ -1,0 +1,65 @@
+[
+  {
+    "id": "collection_dates",
+    "status": "UNRESOLVED",
+    "request_file": "research/revision/phase_b1/evidence_requests/collection_dates.md",
+    "required_evidence": "Provide platform-specific collection start/end timestamps, timezone, original log/file evidence and responsible collector. Filesystem mtimes are not collection dates.",
+    "reviewer": null,
+    "review_date": null,
+    "decision": null
+  },
+  {
+    "id": "collection_method",
+    "status": "UNRESOLVED",
+    "request_file": "research/revision/phase_b1/evidence_requests/collection_method.md",
+    "required_evidence": "Provide collector/tool/script version and command, collection scope, original source URLs/IDs, raw export schema, pagination/sampling limits and any external enrichment calls. Do not reconstruct these facts from cleaned outputs.",
+    "reviewer": null,
+    "review_date": null,
+    "decision": null
+  },
+  {
+    "id": "permissions_terms",
+    "status": "UNRESOLVED",
+    "request_file": "research/revision/phase_b1/evidence_requests/permissions_terms.md",
+    "required_evidence": "Provide the actual permissions/terms applicable at collection time for each platform, images and reviews; record version/date, source document and authorized use/redistribution. No permission or compliance conclusion is inferred from possession of files.",
+    "reviewer": null,
+    "review_date": null,
+    "decision": null
+  },
+  {
+    "id": "raw_collection_lineage",
+    "status": "UNRESOLVED",
+    "request_file": "research/revision/phase_b1/evidence_requests/raw_collection_lineage.md",
+    "required_evidence": "Provide original raw source manifests/hashes, row-count and exclusion ledgers, joins/deduplication decisions and the exact producer of poi_processed_gmap.csv and poi_processed_foody.csv. Processed-to-current-final is verified separately and does not close this earlier gap.",
+    "reviewer": null,
+    "review_date": null,
+    "decision": null
+  },
+  {
+    "id": "text_generation",
+    "status": "UNRESOLVED",
+    "request_file": "research/revision/phase_b1/evidence_requests/text_generation.md",
+    "required_evidence": "Provide the script/template/version that produced LLM_Input_Text, original name/review/rating/price fields, and any LLM prompts/cached outputs. Prove the retained spans were not generated from source or target labels. Structural removal of Danh muc metadata alone cannot establish that historical provenance.",
+    "reviewer": null,
+    "review_date": null,
+    "decision": null
+  },
+  {
+    "id": "coordinate_provenance",
+    "status": "UNRESOLVED",
+    "request_file": "research/revision/phase_b1/evidence_requests/coordinate_provenance.md",
+    "required_evidence": "Provide coordinate collection/rounding/geocoding/CRS evidence. Explain large identical-coordinate groups and assess whether near-coordinate cross-split pairs warrant a separately registered sensitivity analysis. Do not auto-merge or declare same-place relationships.",
+    "reviewer": null,
+    "review_date": null,
+    "decision": null
+  },
+  {
+    "id": "taxonomy_review",
+    "status": "UNRESOLVED",
+    "request_file": "research/revision/phase_b1/evidence_requests/taxonomy_review.md",
+    "required_evidence": "Review all 126 source proposals and 18 target-vocabulary alignments; record decision, reviewer/date and evidence. Strict proposals are not automatically approved. Weak/fallback remain excluded from primary retrieval.",
+    "reviewer": null,
+    "review_date": null,
+    "decision": null
+  }
+]

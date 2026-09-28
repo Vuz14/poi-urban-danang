@@ -1,0 +1,5 @@
+{
+  "source": "C:\\Users\\ADMIN\\.cache\\huggingface\\hub\\models--openai--clip-vit-base-patch32\\snapshots\\3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268\\preprocessor_config.json",
+  "sha256": "910e70b3956ac9879ebc90b22fb3bc8a75b6a0677814500101a4c072bd7857bd",
+  "note": "Read local cached preprocessing JSON only; no model constructed or downloaded. Geometry retains legacy 224x224 ImageNet preprocessing; photos use cached CLIP normalization/shortest-side resize/center crop."
+}

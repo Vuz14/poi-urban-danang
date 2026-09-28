@@ -1,0 +1,211 @@
+{
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/revision",
+    "-p",
+    "test_phase_b*.py",
+    "-v"
+  ],
+  "cwd": "D:\\poi_urban_revision",
+  "code_revision": "ce4db5fa8245976e24b55f968e87fa7e72d75aa2",
+  "code_hashes": {
+    "configs/revision/B0.json": "bd99f4f3babb8f96cf864ebeadfe2103cf92390509c88bd2c9d81915027544d9",
+    "configs/revision/B1.json": "95b8fc4bd06646e3c4578434f0a5dda555bdbf24bdbd8e444a64d92363b658a5",
+    "configs/revision/registry.json": "c30cada8c29989a7cdc4609055d840ca0521ee4948b733353f7f24a7691b0199",
+    "configs/revision/V1.json": "ec73a20e74380ce523600ae6426f0f80666510eb86d0d578eba8f4d5efe691df",
+    "configs/revision/V2.json": "c8a1cd2da3cde7870adaaf2ba5987cdd7f47e88ac0407c3357716a80fa736fe2",
+    "configs/revision/V3.json": "f33564907863d04db5cfc5fa7ebf40643a4a4296988d0fc3f048b227a76d2b07",
+    "configs/revision/V4-D0.json": "96eaac9fa0a680dcdf37959c6bab735dff12ebd33eeaaa8f5a2387b3a06d7d71",
+    "configs/revision/V4-F0.json": "eae03e6445279f84d0c04302ad647d26ee552561cc7031c65914b07ed78dcf5e",
+    "configs/revision/V4-G0.json": "06ac4a12e44168c318f4825fe98507723b8284104c199acbe36c1eb90dd2a756",
+    "configs/revision/V4-H0.json": "6916ed2f39535c3a0a6ffda1d2225007c6f4cb3880c48e571489b73d82b51bfa",
+    "configs/revision/V4-M0.json": "72bc7e7448b9d834e2aeaf9525a7eac1a26ac52583d2e7b2e7f7d5155bd9c41c",
+    "configs/revision/V4.json": "1c5fb57d03010c85f06f95d97914e6507c98e95e3136ed70499463d0990d51ea",
+    "revision/__init__.py": "9b5465e736672b65b5be57399ca0d1e2cdf65ddd2855ebbf864df38aba5cccf9",
+    "revision/assets.py": "7b78e88ae09542d6bab57522a108386b388676cdfdb7847e04305fc69aa62d2c",
+    "revision/audit_b1.py": "cb39a6a5fb3c83502011a6dc3c81157562a0dbbd1d877c5580c99d1be8864e26",
+    "revision/cohorts.py": "8a33abcac24f13b601c5d678f0cacfb115ae2d4e078d40fe52e9a98037a22679",
+    "revision/data.py": "70fd3d9a0d10b793d967649e52216faa2c67909ca52dc7af1f045d96a0396202",
+    "revision/encoder.py": "93da868e49cd23c563a4cae3c8d8b3520c1d0cc2514546d38befdeb0c3fc508f",
+    "revision/grouping.py": "9cd4c5c945102abd2baad6396220f66031aff7d73e0a55c4561deb55e897f423",
+    "revision/guards.py": "6bb9bdb8dc4bb2eb998baa90cf8178a629ef00fe079d6615ccf9a9b40f764efd",
+    "revision/identity.py": "9e1b8ee99bea64a2e03f8518932b9d159cc04072f875febb7f1a2669aeb1044e",
+    "revision/metrics.py": "f0c9414b0f26c9f2e48119f634c644f9fb301a656e12e3b346304a25b7ae98ce",
+    "revision/pipeline.py": "3f45b38b7b34eeb2df56f65e9c0d937c158772b96006de975591648fc13403f0",
+    "revision/statistics.py": "71e6c7c565390f38e48d886d350ed51eb9a3016cd21c935d55fa2320a3232d57",
+    "revision/text_policy.py": "97a2efbe07c4405fdaf24d7d45ea6af83194bf3c625893a4d36bfff3c80de6d4",
+    "scripts/run_experiment.py": "842328a5e475fdc81449ef202cb3034482da15d7cf3c3ff6c3a8cddbd22d66b0",
+    "scripts/verify_revision_phase_b.py": "04c482d14da82eaf5e2daad83e44bd13bb5890dac8160034ce9bdf5770777964",
+    "tests/revision/test_phase_b.py": "19d929fe2d2156a4ef043c8e92c0db698fed24563b001740cae2db810c342538",
+    "tests/revision/test_phase_b1.py": "bb392ec2d5eb68b5dc7b7d3ab616b1f7d04dfafdceb005c88762cdc37bcb7eda"
+  },
+  "config_snapshot": {
+    "protocol_version": "revision_phase_b1_v1",
+    "status": "preregistered_specification_data_gate_blocked",
+    "trainable_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "source_split_seed": 42,
+    "source_val_fraction": 0.15,
+    "source_csv": "D:\\poi_urban\\dataset\\processed\\current_final\\master_nodes_google_maps_clean_current.csv",
+    "source_csv_sha256": "0d63caa56cb9a197a5c6ff33301f350fbcce7717825a1430f06ae0b2f5ec560f",
+    "grouping": {
+      "method": "haversine",
+      "group_size": 4,
+      "earth_radius_m": 6371000.0,
+      "neighbourhood": "greedy global disjoint groups; lexicographically smallest remaining entity is anchor; nearest remaining 3 by (haversine_m, entity_id)",
+      "radius_cap_m": null,
+      "label_used_for_grouping": false,
+      "partial_group": "exclude and record",
+      "label_rule": "unique count strictly greater than actual group size/2; full size 4 required",
+      "tie_break": "entity_id"
+    },
+    "retrieval": {
+      "k": 5,
+      "distance": "cosine",
+      "ties": [
+        "distance",
+        "group_id"
+      ],
+      "exclude": "self and any shared member entity ID",
+      "no_relevant_candidates": "exclude query, retain otherwise eligible group as candidate",
+      "micro_recall": "sum retrieved relevant / sum eligible relevant",
+      "macro_recall": "unweighted mean of per-class mean query recalls",
+      "micro_hit": "mean query Hit@5",
+      "macro_hit": "unweighted mean of per-class mean Hit@5",
+      "silhouette": "secondary; cosine; exact eligible query IDs saved; undefined cases null"
+    },
+    "validation": {
+      "augmentation_seed": 4242,
+      "noise_std": 0.35,
+      "feature_dropout": 0.2,
+      "eval_mode": true,
+      "fixed_order": true,
+      "checkpoint": "minimum source_val_loss; earliest epoch on exact tie"
+    },
+    "training": {
+      "epochs": 10,
+      "batch_size_poi": 24,
+      "embedding_dim": 256,
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "temperature": 0.1,
+      "margin": 0.02,
+      "supcon_weight": 0.35,
+      "hard_negative_margin": 0.08,
+      "hard_negative_weight": 2.5,
+      "modality_dropout": 0.15,
+      "scheduler_step": 3,
+      "scheduler_gamma": 0.5
+    },
+    "image_lookup": "canonical, separately named revised protocol; legacy compatibility remains frozen",
+    "mapping_strata": [
+      "strict",
+      "strict+broad",
+      "all_with_weak_fallback_flagged"
+    ],
+    "statistics": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 42001,
+      "ci": 0.95,
+      "method": "within-class query bootstrap; paired query indices across configurations; fixed evaluated gallery; no retraining",
+      "aggregate": "mean across five model seeds; nested resample model seeds and within-class query IDs for aggregate CI",
+      "paired_v4_v2": "five matched-seed differences; exact two-sided sign-flip permutation over 32 assignments; paired mean difference and Cohen dz; no seed selection",
+      "sd_ddof": 1
+    },
+    "baselines": {
+      "B0": "frozen CLIP normalized text; mean same deterministic groups; no learned group encoder",
+      "B1": "frozen CLIP 512-d text/image; normalize each observed modality, fixed masked mean then normalize; mean same groups; geometry excluded; no learned projections"
+    },
+    "data_gate": "research/revision/data_gate.json",
+    "mapping": "research/revision/phase_b1/mapping_review_queue.csv",
+    "target_access": "separate stage2 only after source-selected receipt; single report; labels for evaluation only",
+    "mapping_stratum_rule": "Primary uses strict mappings only on source supervision and target query/candidate eligibility. Every group member must be strict and mapped for primary retrieval. Target types come from the separately human-reviewed raw target taxonomy table, not the worst source mapping type. Broad/weak/fallback source records remain label-masked spatial context, never primary supervision. Groups remain fixed across sensitivity strata.",
+    "entity_identity": "Platform-scoped Global_ID record identifiers only. Native RestaurantID/Place_id are unverified audit/split-isolation keys, never canonical place identities.",
+    "protocol_changes_from_frozen": [
+      "canonical image lookup with per-node and per-slot masks",
+      "label-independent global Haversine groups; no batch-dependent geometry",
+      "strict-majority evaluation labels",
+      "fixed source-validation augmentation RNG and frozen CLIP evaluation mode",
+      "source-only training; one target report",
+      "source split sorted by stable entity ID before seeded stratification",
+      "B.1 native-ID audit groups isolated across source splits; distinct Global_ID records retained",
+      "B.1 explicit category template segment removed from both source/target model text",
+      "B.1 strict-first taxonomy with no auto-approvals",
+      "B.1 decoded photo preprocessing matches cached CLIP specification"
+    ],
+    "supervision": "Explicitly supervised source-category contrastive training (SupCon and hard-negative weights); category labels never build spatial groups; Foody labels evaluation metadata only",
+    "target_snapshot": {
+      "path": "D:/poi_urban/dataset/processed/current_final/master_nodes_foody_clean_current.csv",
+      "sha256": "1a0e863d8d1bc0057ae3399b61255dd7d2c2f642abd78cf3b7fee80738c516e8",
+      "provenance": "Phase A hash and inherited image audit; not reopened during Phase B"
+    },
+    "target_mapping": "research/revision/phase_b1/target_taxonomy_review_queue.csv",
+    "primary_mapping_stratum": "strict",
+    "secondary_mapping_strata": [
+      "strict+broad",
+      "all_with_weak_fallback_flagged"
+    ],
+    "source_split_policy": "Global_ID record identity; exact native-ID strings define audit-only isolation groups. Sorted groups assigned via random.Random(42).random()<0.15. All records retained. No category stratification or automatic entity merging.",
+    "text_policy": {
+      "builder": "revision.text_policy.build_model_text",
+      "allowed": [
+        "template.name",
+        "template.price",
+        "template.rating",
+        "template.reviews"
+      ],
+      "forbidden": [
+        "template.category",
+        "Category",
+        "canonical_label",
+        "evaluation_label",
+        "Foody_label",
+        "taxonomy_mapping",
+        "mapping_type"
+      ],
+      "unknown_template": "null and false text mask",
+      "metadata_mutation_invariant": true
+    },
+    "image_preprocessing": {
+      "photos": "cached CLIP preprocessor JSON, RGB bicubic shortest-side224 center224 normalization",
+      "geometry": "RGB white alpha composite bilinear224x224 ImageNet normalization",
+      "missing": "null assets and false per-slot/per-node masks; tensor zeros only masked batching storage"
+    },
+    "near_duplicate_audit": {
+      "radius_m": 10,
+      "method": "Haversine-connected components; audit only",
+      "merge": false,
+      "split_isolation_required_for": "duplicate native-ID groups only",
+      "limitation": "near-coordinate pairs may cross splits; reported independently, not declared same place"
+    }
+  },
+  "environment": {
+    "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.22631-SP0",
+    "packages": {
+      "torch": "2.6.0+cu124",
+      "torchvision": "0.21.0+cu124",
+      "transformers": "5.3.0",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "Pillow": "12.1.1"
+    },
+    "offline": true
+  },
+  "seed": "synthetic fixtures; fixed bootstrap/validation seeds in test code",
+  "elapsed_seconds": 43.652983800000015,
+  "returncode": 0,
+  "syntax_compile": "PASS",
+  "interpretation": "Synthetic regression only. No training, target dataset access, pretrained-model download, target evaluation or performance claim."
+}

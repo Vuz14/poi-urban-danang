@@ -6,6 +6,7 @@ from pathlib import Path
 from revision.data import load_rows, source_split, batch_modalities, sha256, check_data_gate
 from revision.grouping import build_groups, haversine
 from revision.guards import source_only
+from revision.cohorts import supervision_label,supervision_group_label,apply_stratum
 
 
 def select_checkpoint(history):
@@ -81,7 +82,7 @@ def _epoch(rows, groups, model, group_model, config, registry, image_dir, geom_d
     from src.models.loss_functions import SemanticAwareContrastiveLoss
     cfg=registry['training']; switches=config['switches']; size=registry['grouping']['group_size']
     lookup={x['entity_id']:x for x in rows}
-    labels={x:i for i,x in enumerate(sorted({x['label'] for x in rows if x['label']!='UNRESOLVED'}))}
+    labels={x:i for i,x in enumerate(sorted({supervision_label(x) for x in rows if supervision_label(x)!='UNRESOLVED'}))}
     loss_fn=SemanticAwareContrastiveLoss(temperature=cfg['temperature'],margin=cfg['margin'],supcon_weight=cfg['supcon_weight'],hard_negative_margin=cfg['hard_negative_margin'])
     work=[g for g in groups if len(g['member_ids'])==size]
     if optimizer is not None: random.shuffle(work)
@@ -100,10 +101,12 @@ def _epoch(rows, groups, model, group_model, config, registry, image_dir, geom_d
         positive=F.normalize(_aggregate(noisy,flat[:size],group_model,switches),dim=-1)
         negatives=torch.cat(encoded[1:])
         weights=[]
+        anchor_label=supervision_group_label([lookup[e] for e in chosen[0]['member_ids']])
         for g in chosen[1:]:
-            hard=chosen[0]['label'] is not None and g['label'] is not None and chosen[0]['label']!=g['label']
+            negative_label=supervision_group_label([lookup[e] for e in g['member_ids']])
+            hard=anchor_label is not None and negative_label is not None and anchor_label!=negative_label
             weights.append(switches.get('negative_weight',cfg['hard_negative_weight'] if hard else 1.0))
-        loss=loss_fn(encoded[0],positive,negatives,batch_features=features,category_labels=torch.tensor([labels.get(x['label'],-1) for x in flat],device=device),negative_weights=torch.tensor(weights,device=device))
+        loss=loss_fn(encoded[0],positive,negatives,batch_features=features,category_labels=torch.tensor([labels.get(supervision_label(x),-1) for x in flat],device=device),negative_weights=torch.tensor(weights,device=device))
         if not torch.isfinite(loss): raise ValueError('Nonfinite loss')
         if optimizer is not None: loss.backward(); optimizer.step()
         total+=float(loss.detach()); count+=1
@@ -149,7 +152,7 @@ def stage1(root, config, registry, seed, run_dir, image_dir, geom_dir):
         (run_dir/'source_asset_hashes.json').write_text(json.dumps(asset_hashes,indent=2),encoding='utf-8')
         (run_dir/'history.json').write_text(json.dumps(history,indent=2),encoding='utf-8')
         (run_dir/'image_failures.json').write_text(json.dumps(errors,indent=2),encoding='utf-8')
-        receipt={'stage':'source_only_complete','seed':seed,'config':config,'selected':selected,'checkpoint':checkpoint.name,'checkpoint_sha256':sha256(checkpoint),'registry_sha256':sha256(Path(root)/'configs/revision/registry.json'),'mapping_sha256':sha256(Path(root)/registry['mapping']),'source_audit':audit,'target_opened':False}
+        receipt={'stage':'source_only_complete','seed':seed,'config':config,'selected':selected,'checkpoint':checkpoint.name,'checkpoint_sha256':sha256(checkpoint),'registry_sha256':sha256(Path(root)/'configs/revision/registry.json'),'mapping_sha256':sha256(Path(root)/registry['mapping']),'target_mapping_sha256':sha256(Path(root)/registry['target_mapping']),'source_audit':audit,'target_opened':False}
         (run_dir/'selection.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
         return receipt
 
@@ -169,6 +172,7 @@ def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
     run_dir=Path(run_dir); receipt=json.loads((run_dir/'selection.json').read_text())
     if receipt['stage']!='source_only_complete' or receipt['target_opened'] is not False: raise ValueError('Invalid source receipt')
     if sha256(Path(root)/'configs/revision/registry.json')!=receipt['registry_sha256'] or sha256(Path(root)/registry['mapping'])!=receipt['mapping_sha256']: raise ValueError('Protocol changed after source selection')
+    if sha256(Path(root)/registry['target_mapping'])!=receipt['target_mapping_sha256']:raise ValueError('Target taxonomy changed after selection')
     checkpoint=run_dir/receipt['checkpoint']
     if sha256(checkpoint)!=receipt['checkpoint_sha256']: raise ValueError('Selected checkpoint changed')
     if Path(target_csv).resolve()!=Path(registry['target_snapshot']['path']).resolve(): raise ValueError('Unregistered target snapshot path')
@@ -188,20 +192,15 @@ def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
             args,err=batch_modalities(members,image_dir,geom_dir,device,asset_hashes); errors.extend(err)
             features=model(**args)
             embeddings[g['group_id']]=F.normalize(_aggregate(features,members,group,receipt['config']['switches']),dim=-1).squeeze(0).cpu().tolist()
-    report=evaluate(groups,embeddings,5)
-    report['summary']['target_asset_hashes']=asset_hashes
-    report['summary']['target_data_audit']=audit; report['summary']['image_failures']=errors
-    report['summary']['uncertainty']=bootstrap_report(report['queries'],registry['statistics'])
-    persist(report,run_dir/'target_report')
-    severity={'strict':0,'broad':1,'weak':2,'fallback':3}
-    for name,limit in [('strict',0),('strict_broad',1)]:
-        stratum=[]
-        for g in groups:
-            item=dict(g)
-            if max(severity[lookup[e]['mapping_type']] for e in g['member_ids'])>limit:
-                item['exclusion_reason']='mapping_stratum_exclusion'
-            stratum.append(item)
-        stratified=evaluate(stratum,embeddings,5)
-        stratified['summary']['uncertainty']=bootstrap_report(stratified['queries'],registry['statistics'])
-        persist(stratified,run_dir/('target_report_'+name))
-    return report['summary']
+    # The primary output is STRICT. Wider taxonomy results are explicit sensitivities.
+    summaries={}
+    for stratum,suffix in [('strict','target_report'),('strict_broad','target_report_strict_broad'),('all','target_report_all')]:
+        cohort=apply_stratum(groups,lookup,stratum)
+        report=evaluate(cohort,embeddings,5)
+        report['summary']['mapping_stratum']=stratum
+        report['summary']['role']='primary' if stratum=='strict' else 'secondary_sensitivity'
+        report['summary']['target_asset_hashes']=asset_hashes
+        report['summary']['target_data_audit']=audit;report['summary']['image_failures']=errors
+        report['summary']['uncertainty']=bootstrap_report(report['queries'],registry['statistics'])
+        persist(report,run_dir/suffix);summaries[stratum]=report['summary']
+    return summaries['strict']

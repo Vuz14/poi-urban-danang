@@ -171,11 +171,14 @@ class DataFixtureTests(unittest.TestCase):
             source,mapping=self.fixture(tmp)
             with source_only(): rows,audit=load_rows(source,'google_maps',mapping,source_only=True)
             self.assertEqual(len(rows),1); self.assertEqual(audit['excluded_voids'],1)
-            self.assertEqual(rows[0]['entity_id'],'google_maps:native1')
-    def test_duplicate_native_ids_fail_even_with_distinct_row_ids(self):
+            self.assertEqual(rows[0]['entity_id'],'google_maps:record:row1')
+    def test_duplicate_native_ids_retained_and_isolated_as_distinct_records(self):
         with tempfile.TemporaryDirectory(dir=ROOT/'tests/revision') as tmp:
             source,mapping=self.fixture(tmp,True)
-            with self.assertRaisesRegex(ValueError,'Duplicate entity'): load_rows(source,'google_maps',mapping,source_only=True)
+            rows,audit=load_rows(source,'google_maps',mapping,source_only=True)
+            self.assertEqual(len(rows),2);self.assertNotEqual(rows[0]['record_id'],rows[1]['record_id'])
+            self.assertEqual(rows[0]['duplicate_group_key'],rows[1]['duplicate_group_key'])
+            train,val=source_split(rows);self.assertIn(len(train),(0,2));self.assertEqual(len(train)+len(val),2)
     def test_mask_loader_with_synthetic_image_only(self):
         from PIL import Image
         from revision.data import batch_modalities
@@ -193,11 +196,12 @@ class DataFixtureTests(unittest.TestCase):
             root=Path(tmp); (root/'configs/revision').mkdir(parents=True)
             (root/'configs/revision/registry.json').write_text('{}')
             (root/'mapping.csv').write_text('fixture')
+            (root/'target_mapping.csv').write_text('fixture')
             (root/'selected.pt').write_bytes(b'not a model')
             target=root/'synthetic_target.csv';target.write_text('synthetic only')
-            receipt={'stage':'source_only_complete','target_opened':False,'registry_sha256':sha256(root/'configs/revision/registry.json'),'mapping_sha256':sha256(root/'mapping.csv'),'checkpoint':'selected.pt','checkpoint_sha256':sha256(root/'selected.pt')}
+            receipt={'stage':'source_only_complete','target_opened':False,'registry_sha256':sha256(root/'configs/revision/registry.json'),'mapping_sha256':sha256(root/'mapping.csv'),'target_mapping_sha256':sha256(root/'target_mapping.csv'),'checkpoint':'selected.pt','checkpoint_sha256':sha256(root/'selected.pt')}
             (root/'selection.json').write_text(json.dumps(receipt))
-            registry={'mapping':'mapping.csv','target_snapshot':{'path':str(target),'sha256':'incorrect'}}
+            registry={'mapping':'mapping.csv','target_mapping':'target_mapping.csv','target_snapshot':{'path':str(target),'sha256':'incorrect'}}
             with patch('revision.pipeline.check_data_gate',return_value=[]),patch('revision.pipeline._models') as models:
                 with self.assertRaisesRegex(ValueError,'Target snapshot hash mismatch'): stage2(root,registry,root,target,root,root)
                 models.assert_not_called()

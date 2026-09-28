@@ -1,3 +1,5 @@
+> Superseded operational policies: Phase B.1 now uses record IDs, duplicate-group-isolated splits, label-separated text and decoded assets. See [current B.1 index](phase_b1/README.md). Earlier rejection of duplicate native IDs and mixed text input below is historical.
+
 # Isolated Phase B implementation
 
 Workspace: `D:/poi_urban_revision`; branch `research/poi-urban-csonet-revision`.

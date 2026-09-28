@@ -21,7 +21,7 @@ def main():
     for f in files:
         if f.suffix=='.py': compile(f.read_text(encoding='utf-8'),str(f),'exec')
         else: json.loads(f.read_text(encoding='utf-8'))
-    command=[sys.executable,'-B','-m','unittest','discover','-s','tests/revision','-p','test_phase_b.py','-v']
+    command=[sys.executable,'-B','-m','unittest','discover','-s','tests/revision','-p','test_phase_b*.py','-v']
     start=time.perf_counter()
     env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',PYTHONIOENCODING='utf-8')
     result=subprocess.run(command,cwd=ROOT,env=env,capture_output=True,text=True,encoding='utf-8')

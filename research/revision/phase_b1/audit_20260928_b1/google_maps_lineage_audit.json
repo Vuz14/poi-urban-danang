@@ -1,0 +1,1888 @@
+{
+  "processed_input_rows": 5305,
+  "coordinate_invalid": 0,
+  "outside_bbox": 373,
+  "bbox_kept": 4932,
+  "intermediate_real": 4932,
+  "removed_real_missing_footprint": 4,
+  "final_real": 4928,
+  "intermediate_void": 16510,
+  "removed_void_missing_footprint": 86,
+  "final_void": 16424,
+  "processed_to_bbox_multiset_matches_intermediate": true,
+  "footprint_filtered_ids_match_final": true,
+  "footprint_filtered_record_keys_match_final": true,
+  "exclusions": [
+    {
+      "upstream_record_number": 6,
+      "native_audit_value": "0x3142213a86d841bf:0x94a7b8e0bee7fcf9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 9,
+      "native_audit_value": "0x31418bc83b208f87:0x6e5a3612a49e788a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 10,
+      "native_audit_value": "0x31418b3428aa04c5:0x597366634cefae79",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 28,
+      "native_audit_value": "0x314221d60012d0bd:0x68bf9002793188e0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 37,
+      "native_audit_value": "0x3142211725ee549f:0xc5c6ef048e00c068",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 42,
+      "native_audit_value": "0x31421f74a3eba8f5:0xb17b97c7c4771d16",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 78,
+      "native_audit_value": "0x314219c4f4ac9b2f:0xa370fda9437d58ce",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 114,
+      "native_audit_value": "0x31421f0052cfc8eb:0x9b4f710261bedb80",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 210,
+      "native_audit_value": "0x31421f000f703ffb:0xee9ee0aeaa32b77a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 344,
+      "native_audit_value": "0x31421f43c437313f:0xe474644a9f8668ef",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 375,
+      "native_audit_value": "0x31420f000df8511d:0xffc58503fbf6b119",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 389,
+      "native_audit_value": "0x314227003cadce2f:0xd85df28561816451",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 390,
+      "native_audit_value": "0x3142272c5992339b:0x99035066136a333d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 391,
+      "native_audit_value": "0x3142270c541ecc83:0xcaac02ff88ab83da",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 392,
+      "native_audit_value": "0x3142210711ee1a2b:0x7d630d405b7e645c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 393,
+      "native_audit_value": "0x31418b6f0fdeed51:0xca5a25c23d95a5db",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 394,
+      "native_audit_value": "0x31422770181fafe5:0xab0bc64f8169c548",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 395,
+      "native_audit_value": "0x314227183e5c16c5:0x786a5e7f466fdaef",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 396,
+      "native_audit_value": "0x314227751c76141b:0xf556f1be60f5c7d2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 397,
+      "native_audit_value": "0x314227d9e08ed397:0xb54a35a0bb74f54b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 398,
+      "native_audit_value": "0x314227043585b0e5:0x92cce8c785863a7d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 403,
+      "native_audit_value": "0x3142274ede8c3fdf:0x8558f63306ac877c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 404,
+      "native_audit_value": "0x314227b4a5cd4ec3:0x60a59dd63ee907b7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 406,
+      "native_audit_value": "0x31422719dad39ab9:0xa5b2a148c4d5d142",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 419,
+      "native_audit_value": "0x314189001c453c6d:0xe538e8d55afed4a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 537,
+      "native_audit_value": "0x314219015565462b:0xac11684ec32e9ee6",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 560,
+      "native_audit_value": "0x31421fccb8f907f9:0xa0c7efa5c2232b16",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 587,
+      "native_audit_value": "0x3142214499d0941b:0x6150c4f713b0b3fc",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 589,
+      "native_audit_value": "0x31421f0019080423:0x41e1148345aa9b47",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 633,
+      "native_audit_value": "0x31418fd83c9d5767:0x14a161b13b44ed3f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 765,
+      "native_audit_value": "0x31421f00660e184b:0xfc6152db35d85c7a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 768,
+      "native_audit_value": "0x31421fd91d8070a7:0xad6267ba7f70cb19",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 775,
+      "native_audit_value": "0x31421f5d9fcc3775:0xb5bbfa641d3971fe",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1024,
+      "native_audit_value": "0x3169dcc611430c3f:0x71594522cf5108f2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1026,
+      "native_audit_value": "0x31420f004acc914d:0xc7ab2549c8013693",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1139,
+      "native_audit_value": "0x31420f7669ec1221:0xdd968050215d939b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1149,
+      "native_audit_value": "0x3142012bce47167b:0xa117d35ed173d2ea",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1150,
+      "native_audit_value": "0x31421f006b816b77:0xc42c877eba3e2292",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1151,
+      "native_audit_value": "0x31420f00307916a7:0x12c1e37bfbbc2953",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1156,
+      "native_audit_value": "0x31421f0048244d89:0x3df6b9d6ea267c8e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1317,
+      "native_audit_value": "0x31421f0045bc72a7:0x139e0f3d083952b0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1319,
+      "native_audit_value": "0x31421f0000b39433:0x5ef80164aac9360c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1385,
+      "native_audit_value": "0x31421f0022471149:0xee9fdf5e066cf7eb",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 1877,
+      "native_audit_value": "0x314219c4f4ac9b2f:0xa370fda9437d58ce",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 2339,
+      "native_audit_value": "0x31421849359ba381:0xcb3629f67f4a6df9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 2821,
+      "native_audit_value": "0x31421d00356e94ff:0x29ed96f2e6fb962b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 2851,
+      "native_audit_value": "0x31421d003c6cfec3:0x2bd81ccf731cf4d9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 2869,
+      "native_audit_value": "0x3141f79592c03133:0xcb326b87969bbea3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 2935,
+      "native_audit_value": "0x31420f000df8511d:0xffc58503fbf6b119",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3017,
+      "native_audit_value": "0x314203ad68af2697:0x51dbc1ba39f1b2f4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3022,
+      "native_audit_value": "0x314203003595eb73:0xdeddbdd38f0a7706",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3024,
+      "native_audit_value": "0x31420354e11fa00f:0xfbbf9e2d70214658",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3026,
+      "native_audit_value": "0x3142038aca0f9875:0x527f264229be9da7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3031,
+      "native_audit_value": "0x314203003c3dca37:0x858b3b548394868a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3032,
+      "native_audit_value": "0x314203c84ba64167:0x58042f989ea992df",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3039,
+      "native_audit_value": "0x3142035efe466593:0x218ef2d3b9699d34",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3042,
+      "native_audit_value": "0x31420351d4f46bff:0xe7a6ebe7468cd7d9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3044,
+      "native_audit_value": "0x314203612a30019f:0x230224ed611dad11",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3045,
+      "native_audit_value": "0x3142037001fc62f7:0x58597851b9533bb1",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3046,
+      "native_audit_value": "0x314203291887baff:0x2c1d3e277dffeb76",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3048,
+      "native_audit_value": "0x31420507f044ca95:0x57e5f27573527933",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3049,
+      "native_audit_value": "0x314203e617110af7:0xd6154fe037444cc4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3050,
+      "native_audit_value": "0x31420313b88970b7:0x6f3b4aa08ab2693a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3053,
+      "native_audit_value": "0x3142030074d9f505:0x913761a9409ca4d0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3058,
+      "native_audit_value": "0x314203503570aa87:0x3203d663351111dd",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3063,
+      "native_audit_value": "0x314203447a55e32f:0x615b526ac52ae22f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3064,
+      "native_audit_value": "0x3142030054e865a1:0xdf7abec982d44812",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3066,
+      "native_audit_value": "0x31420351f589965d:0x1413e0f3f0a51132",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3069,
+      "native_audit_value": "0x3142030029714a75:0x763043ad83cf8bb5",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3075,
+      "native_audit_value": "0x31420300155518dd:0xfb53af78bc8f09c2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3084,
+      "native_audit_value": "0x31420dda4525610f:0x530748af1409737a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3086,
+      "native_audit_value": "0x314205c38f80eead:0x44918f2c7429f956",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3087,
+      "native_audit_value": "0x31420db384d35699:0x34df4830c83d1bf",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3088,
+      "native_audit_value": "0x31420e7da1005555:0x59f33588776af2ef",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3089,
+      "native_audit_value": "0x31420dfb06ad6783:0x1acdbce3cdaef2ec",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3091,
+      "native_audit_value": "0x31420dc386778cf1:0x4c032d06a45fd1f4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3092,
+      "native_audit_value": "0x31420e76e62b6491:0x9568d96387d30df2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3093,
+      "native_audit_value": "0x3142034232cda959:0xc21ab50c41d9cf00",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3094,
+      "native_audit_value": "0x3142053d4168c547:0x3269662d5a18aa36",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3096,
+      "native_audit_value": "0x314205c2056d479d:0x6a52e0506bb76a63",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3097,
+      "native_audit_value": "0x3142031fa1cd6aef:0xb1df011ab11695c5",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3102,
+      "native_audit_value": "0x3142039818084b5b:0xd9fe1fb9eb92bb65",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3103,
+      "native_audit_value": "0x314203000b28d325:0xfbce789b1d36837d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3104,
+      "native_audit_value": "0x314203981a633a0b:0xf0771f8b491d8464",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3107,
+      "native_audit_value": "0x31420f001d8c938b:0x646c61491da63dd4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3109,
+      "native_audit_value": "0x31420324d887899b:0x5a19607772d86590",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3110,
+      "native_audit_value": "0x314203bb4e01c45b:0x92cfa4d6b4e788f0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3126,
+      "native_audit_value": "0x3142055baa15aaa1:0xac9d616b4d28cf10",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3130,
+      "native_audit_value": "0x3142039c74d90bcd:0xad25bc390dba022c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3131,
+      "native_audit_value": "0x3142052fddd7640f:0xa7ff4f1c4ee834c9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3133,
+      "native_audit_value": "0x314203a3380f437b:0x1e4c769d6a3ccc2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3137,
+      "native_audit_value": "0x314203b138face5f:0x5ad516c6f15339b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3303,
+      "native_audit_value": "0x31421d83a734738d:0xb9e647fcf90db8c9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3351,
+      "native_audit_value": "0x31421d000ec66ab1:0xa1155e872c4b6e9b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3379,
+      "native_audit_value": "0x3142058355ac5111:0x2bc293e877d7e70e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3380,
+      "native_audit_value": "0x314205f78a0ed93f:0x8d831c12ad77f234",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3381,
+      "native_audit_value": "0x3142054f5429f9a1:0xc8e4da72861abb50",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3382,
+      "native_audit_value": "0x3142059943224b47:0x1268e66e8de6fed4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3383,
+      "native_audit_value": "0x3142051b1ec484d3:0xc4f9845267a8713b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3384,
+      "native_audit_value": "0x31420573c3f71baf:0x5ae0d5754f70ff74",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3388,
+      "native_audit_value": "0x314205001fff48d7:0x722977f03c12d7f2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3389,
+      "native_audit_value": "0x314205ded0673d85:0xb23d785f2a4c4828",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3390,
+      "native_audit_value": "0x31420537b55bc2a9:0x75348590519e3bb7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3392,
+      "native_audit_value": "0x3142056d6c37e9b5:0x7b83160c412d4ff",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3394,
+      "native_audit_value": "0x31420594c92eec9b:0x38f8a53f2efaa588",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3395,
+      "native_audit_value": "0x314204e74cf4cab3:0xaf68d75340425b28",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3397,
+      "native_audit_value": "0x3142051bcb0a485d:0xcbbddf7706774ef3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3398,
+      "native_audit_value": "0x314205622cffe503:0xf0d20dcd16887aab",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3401,
+      "native_audit_value": "0x314205ac87dab047:0xec790b59ab230023",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3402,
+      "native_audit_value": "0x314204dd64611c0d:0x53426c7859cc7d7e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3403,
+      "native_audit_value": "0x31421b2e5394e7a7:0x4a819b29547e4b16",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3405,
+      "native_audit_value": "0x314205004ef02d37:0xd5d7ecb6cc3071da",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3406,
+      "native_audit_value": "0x314204c478f58fd3:0x603d4e54192bae03",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3409,
+      "native_audit_value": "0x31421bae5e4d4ceb:0x63fdf926e7bd4814",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3411,
+      "native_audit_value": "0x3142057001963089:0x28ecbe04e08bf497",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3413,
+      "native_audit_value": "0x31421b2eccbc52cf:0x307ff399b46b7a13",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3414,
+      "native_audit_value": "0x31420500060e507d:0x9e07d63c0012ff6",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3415,
+      "native_audit_value": "0x3142050022f70143:0xf2ff3f30419a10be",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3416,
+      "native_audit_value": "0x314204cd578ecfd7:0xf8e58043e37bc10d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3419,
+      "native_audit_value": "0x314205bdf2c6c5cb:0xf3bea69e1054e712",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3420,
+      "native_audit_value": "0x314204e6d5d05e7d:0x83b91b0a71201270",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3424,
+      "native_audit_value": "0x31420fa95c824563:0x102036291a9e2f1f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3429,
+      "native_audit_value": "0x314204e74c97c5d3:0xf03f6049f4f50dae",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3433,
+      "native_audit_value": "0x31421b002d28dc2b:0x1e428a820ad8d04b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3437,
+      "native_audit_value": "0x31421aacc59268b3:0xd6c1724267458ccb",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3438,
+      "native_audit_value": "0x3142050005f8d2e1:0xefbbf3157ba4fe88",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3439,
+      "native_audit_value": "0x3142053a90f4a6ed:0xb530bf14af678ab2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3441,
+      "native_audit_value": "0x31420faa6ea105dd:0xba9cccd743ea68bf",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3442,
+      "native_audit_value": "0x31420fd830f3059f:0xd339f4a8af5918f8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3443,
+      "native_audit_value": "0x31420f74d8f0c37b:0x4756903b6234b604",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3444,
+      "native_audit_value": "0x31420f52d1242db7:0xb8ef49c607d327f8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3445,
+      "native_audit_value": "0x31420fe17f8e575f:0x463568a58f8537f3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3446,
+      "native_audit_value": "0x31420f788ac98595:0x526461b7fce2b620",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3448,
+      "native_audit_value": "0x31420f131379aef5:0x5377af3d37ad0d5d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3449,
+      "native_audit_value": "0x31420f8b68ab7dcd:0x3150daf5c71da34c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3451,
+      "native_audit_value": "0x31420572a8ea7023:0xeeb243ff730c144a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3453,
+      "native_audit_value": "0x31421bf89905177b:0x74a84e22e7f4cb11",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3455,
+      "native_audit_value": "0x31420dc0bf26b0f9:0x53cb28a708e13282",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3457,
+      "native_audit_value": "0x31421bd734e9bd57:0x80355c83ec0b6d02",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3458,
+      "native_audit_value": "0x314205604643cda9:0x8ea8c9f070f2dca7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3459,
+      "native_audit_value": "0x31421bbbbcf2f205:0xb16a10f15ca6317",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3461,
+      "native_audit_value": "0x31420f9cbbeb76bd:0xa08549f9bc5fcbb1",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3463,
+      "native_audit_value": "0x314205ee9b55eee3:0x7a880c265e6f7ba0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3465,
+      "native_audit_value": "0x3142057a7abeea8d:0xd5ba1a2b8fef2bd4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3531,
+      "native_audit_value": "0x3141f700006b48f7:0x8addf06380e2c46a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3580,
+      "native_audit_value": "0x314203b0c1c1b73d:0xbca71a717a5a68e1",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3581,
+      "native_audit_value": "0x314203004c66ab65:0xccd1df3a49eae9e0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3582,
+      "native_audit_value": "0x31420305392f9307:0x5efab315fde2e76d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3583,
+      "native_audit_value": "0x314203203dcdf5a5:0xb276ce133418bf5d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3584,
+      "native_audit_value": "0x314203a18cdf34f7:0xcd44d22b5ab0e490",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3587,
+      "native_audit_value": "0x3142033b94949fa1:0xfbf02dcecc45e1b6",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3588,
+      "native_audit_value": "0x3142038b1c1d1045:0xd362ce39ea426e30",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3589,
+      "native_audit_value": "0x314203e71e876f3d:0xd5f3bb55ec2af1a4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3590,
+      "native_audit_value": "0x3142033f1b895525:0xfdf6530cb0340d55",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3596,
+      "native_audit_value": "0x31420317147905b1:0x3583b1e1533200d7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3600,
+      "native_audit_value": "0x3142034182914a49:0x6936519d8ad15bd4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3602,
+      "native_audit_value": "0x3141ff3222a90909:0x6bf4e6291f60c2cd",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3604,
+      "native_audit_value": "0x314201c39d5ac1a3:0x9e8b45b2237568aa",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3609,
+      "native_audit_value": "0x31420766069cb6a7:0x92ea6004c4095a09",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3686,
+      "native_audit_value": "0x31421b006f8fd1ff:0x7d95906f9003a1d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3710,
+      "native_audit_value": "0x3169dcc611430c3f:0x71594522cf5108f2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3715,
+      "native_audit_value": "0x31420f004acc914d:0xc7ab2549c8013693",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3719,
+      "native_audit_value": "0x31421f000af21ca9:0xff5d237c3853e502",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3726,
+      "native_audit_value": "0x31421f002902953d:0x9ce51f98424df4b8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3737,
+      "native_audit_value": "0x3142012bce47167b:0xa117d35ed173d2ea",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3738,
+      "native_audit_value": "0x31420f00307916a7:0x12c1e37bfbbc2953",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3739,
+      "native_audit_value": "0x31421f006b816b77:0xc42c877eba3e2292",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3741,
+      "native_audit_value": "0x31421f0000b39433:0x5ef80164aac9360c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3746,
+      "native_audit_value": "0x31421f0048244d89:0x3df6b9d6ea267c8e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3773,
+      "native_audit_value": "0x31421c6ef33fbc17:0x30fbaa065fdabac4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3902,
+      "native_audit_value": "0x31421b0005296451:0x5a721b42a8cede8c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3909,
+      "native_audit_value": "0x31421bb81558fb63:0x48fb59bcfc003e3c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3918,
+      "native_audit_value": "0x31420d16cfea55a9:0x5a36c1771e6b21a3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3919,
+      "native_audit_value": "0x31420dd67e6c51bd:0x104b70c7d763cd3b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3920,
+      "native_audit_value": "0x31420d687396af67:0x6b3d271d09c94843",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3921,
+      "native_audit_value": "0x31420d2394a5c659:0x3abe02469f308f3e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3968,
+      "native_audit_value": "0x3141f8b5bfe03751:0x1993e0aa07f97a72",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3969,
+      "native_audit_value": "0x314203b139473549:0x27c9428ea962e26",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3970,
+      "native_audit_value": "0x3142024693f08437:0xe80f25f9c36c4827",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3972,
+      "native_audit_value": "0x3142038fe4ddcfc3:0x53eeaeb9763f31f3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3974,
+      "native_audit_value": "0x314203a7722a29b5:0xe493c362c9fa7b2a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 3978,
+      "native_audit_value": "0x3141ff9a7073b47d:0xccbd925dcf54463f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4092,
+      "native_audit_value": "0x314205c7bf85b7e9:0xdcadcba69c89202d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4097,
+      "native_audit_value": "0x3142058975579459:0xc8068ab39a135a8a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4098,
+      "native_audit_value": "0x3142057b5db4d2cd:0xbf5e8e7a0e734513",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4103,
+      "native_audit_value": "0x314204c41bd7cd3f:0x4e68b533c6882ddb",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4104,
+      "native_audit_value": "0x31420529a5173499:0xd4ee54ffd25e4328",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4121,
+      "native_audit_value": "0x31421b0014cb1021:0x7e529e907dea5959",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4133,
+      "native_audit_value": "0x3142030009b5f09f:0xbe41c15517351442",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4134,
+      "native_audit_value": "0x314203004ab6fe35:0xdc0770e03b964f0f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4135,
+      "native_audit_value": "0x3142038ec860f933:0x214f3d62c61f6473",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4137,
+      "native_audit_value": "0x314203b14e49f833:0xba81b1fd38ccdf56",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4138,
+      "native_audit_value": "0x314203a19269f217:0x37827418938e5a04",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4139,
+      "native_audit_value": "0x314203b222c44d5d:0x5fd3dc61619f7056",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4140,
+      "native_audit_value": "0x3142039ff37fdf2f:0xdfbf77e23551c798",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4141,
+      "native_audit_value": "0x314203a70e818c3d:0x29915ef03ec72a66",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4142,
+      "native_audit_value": "0x314203b86af8c27d:0x8c8cf4196d563b1d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4143,
+      "native_audit_value": "0x314203aadbe09d6f:0x94ba0ce77c86f2d8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4146,
+      "native_audit_value": "0x3142031b37260905:0x6fe7aea19059cd53",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4147,
+      "native_audit_value": "0x314203bab3fc917d:0x5751abd83eb52eb4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4148,
+      "native_audit_value": "0x314203a4ab511bf3:0x70b33d1d89ece2b4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4149,
+      "native_audit_value": "0x31421984bfbc3c17:0x4e347d3d23013cec",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4150,
+      "native_audit_value": "0x314203eb1b47fb33:0x478ecf2dc1081fd8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4151,
+      "native_audit_value": "0x314203d0f47e92d7:0x82ee916f6d2cdffb",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4152,
+      "native_audit_value": "0x314203007866a2d3:0xa961f39880fd18f0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4153,
+      "native_audit_value": "0x3142030049668dbf:0xf33905bf25c7f836",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4154,
+      "native_audit_value": "0x31420311cc7e4d2b:0xd722e838d0d90726",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4155,
+      "native_audit_value": "0x314203aa6d5a0839:0x14801cdc8d8be00e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4156,
+      "native_audit_value": "0x314203bd18497f6b:0x87fec00916f8c1c0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4157,
+      "native_audit_value": "0x3141f925d97447c3:0x39a782ad2b745f90",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4158,
+      "native_audit_value": "0x314203c46098e529:0xe43ea91c726e2ca7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4159,
+      "native_audit_value": "0x31420246730d992b:0x752d620f41689364",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4160,
+      "native_audit_value": "0x314203b15443bb2d:0x45bdaee1a16d81f1",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4161,
+      "native_audit_value": "0x314203b93456ade1:0xc72b68012fac9ff0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4162,
+      "native_audit_value": "0x3142030069d99a33:0x1ff3eb71e78b88af",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4163,
+      "native_audit_value": "0x3141ff6e318160a7:0x7696bb65bea09a6a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4167,
+      "native_audit_value": "0x314203098b85e011:0x1bb99c461f9399eb",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4169,
+      "native_audit_value": "0x31420209db6d8773:0x160e7e9a43c25719",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4170,
+      "native_audit_value": "0x314203b92a75ec33:0x9238b2a00bc3d184",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4171,
+      "native_audit_value": "0x314202200c8388d3:0x56ec972f45854ede",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4172,
+      "native_audit_value": "0x31420300501f36c1:0xd49db5b037ed961b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4173,
+      "native_audit_value": "0x314207da6a91ceb3:0x1de1c1e98c96234d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4174,
+      "native_audit_value": "0x314203006b8d06ad:0x943e6b2ef32c5e8b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4176,
+      "native_audit_value": "0x314203e60ed92cdd:0xa8f2d2620ef121be",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4178,
+      "native_audit_value": "0x314203984eb03683:0x60fb8812035b38f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4181,
+      "native_audit_value": "0x3142026b90d1532f:0xdfcd1a3a0896b24",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4182,
+      "native_audit_value": "0x3142019e6e9f1fbb:0xf4822f5e517bae8d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4183,
+      "native_audit_value": "0x314201f5e9fd226b:0x7438cf7fa5171148",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4184,
+      "native_audit_value": "0x314203927475eb4f:0x5f6f5e7dc2fa3ebf",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4185,
+      "native_audit_value": "0x3141ffdb7a3c89a7:0xafe950413bdd2bc8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4186,
+      "native_audit_value": "0x3141ff3a159098ab:0x82f76f1cfbe6219a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4187,
+      "native_audit_value": "0x3141ff2781d27c7d:0x2900b0d4e3b1f288",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4188,
+      "native_audit_value": "0x314201c8c36ad7a9:0x4600caea22738ca7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4189,
+      "native_audit_value": "0x3142018dc956be6f:0x6de29d6e8b4dd4d3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4190,
+      "native_audit_value": "0x3141fb001744bf9f:0x2bc16f43a5116404",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4191,
+      "native_audit_value": "0x31420d07bf33b8f7:0x83967fcc1276f42b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4195,
+      "native_audit_value": "0x31420fc45f5a6dc5:0x939e3352d448e145",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4309,
+      "native_audit_value": "0x314203003cdd1dc3:0xff7bdbcaf50813ad",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4310,
+      "native_audit_value": "0x3142036a7afd090d:0xe31e07cd303e2ff5",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4315,
+      "native_audit_value": "0x314201530e2732af:0xad03df5fd3e278a1",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4324,
+      "native_audit_value": "0x314203a7063a7dd5:0x197b8a8544ff3db3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4327,
+      "native_audit_value": "0x3142033eaaaaaaab:0xde38bd135f9712b9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4329,
+      "native_audit_value": "0x31420368c7122733:0x86e678528975e13b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4330,
+      "native_audit_value": "0x314203db0c54e9d3:0xc19eb2fd96d0697e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4424,
+      "native_audit_value": "0x3142054d62691445:0x9ef564dac3360b90",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4428,
+      "native_audit_value": "0x3142050e37189e47:0xb8541674e9542352",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4429,
+      "native_audit_value": "0x314205dfbe95429b:0xea9b7ae6afc9547a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4430,
+      "native_audit_value": "0x314205f7af198ff3:0x80dfec103a8c7250",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4431,
+      "native_audit_value": "0x31420500001adedd:0x38256da1909d2b09",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4432,
+      "native_audit_value": "0x314204f7b35b282f:0x8977f80c3a0f0bcb",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4448,
+      "native_audit_value": "0x3142031997004227:0x72c6994c973626a1",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4449,
+      "native_audit_value": "0x31420393f7540893:0x34717bb2889bb9bd",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4450,
+      "native_audit_value": "0x31420243e0fc705d:0x23c9c5e3c6b5ed",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4451,
+      "native_audit_value": "0x3142019c39e6ea87:0x1bc3456ac42d4ca4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4452,
+      "native_audit_value": "0x3141f8b5a2296c91:0x9e51f5543832832c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4453,
+      "native_audit_value": "0x3142024bde572c2f:0xf02438d788d35786",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4454,
+      "native_audit_value": "0x3142026b80b29357:0x6afd5e460368228a",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4455,
+      "native_audit_value": "0x314203fbb95a9e8f:0x769ad84f2a732303",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4456,
+      "native_audit_value": "0x3142030039c98e01:0xd2b26ca31c8713f2",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4457,
+      "native_audit_value": "0x31420398b7bd4621:0x2ffdacc67879cb78",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4458,
+      "native_audit_value": "0x314201f5e97abd37:0xabd54fac34cc201f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4460,
+      "native_audit_value": "0x3142075c024aaf9b:0x6e187b0281f9626b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4485,
+      "native_audit_value": "0x3142049392360ef1:0x37fd2b7d00e4949c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4488,
+      "native_audit_value": "0x31420562548bb181:0xcfadb1eba821eeb9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4512,
+      "native_audit_value": "0x31420398a36ad127:0xf4da98f6f383e92f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4515,
+      "native_audit_value": "0x31421a29981457d3:0xc514ad7f03c08948",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4536,
+      "native_audit_value": "0x31421a213e0ad6bd:0x60d14b778878975e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4649,
+      "native_audit_value": "0x31421054aeea5557:0x656184755587f3cc",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4651,
+      "native_audit_value": "0x3142106971ab7e6b:0xb9a5b0ca14f55076",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4657,
+      "native_audit_value": "0x314211e8fb558539:0x9c5e8513cf06578d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4747,
+      "native_audit_value": "0x31421191492a48df:0x87796e975f0b05fb",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4748,
+      "native_audit_value": "0x314211c663926d6b:0x6d265565ce028662",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4751,
+      "native_audit_value": "0x314210198b3cfb53:0x75594ac471c86686",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4757,
+      "native_audit_value": "0x314211921c94068f:0x8950f6beea32308c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4776,
+      "native_audit_value": "0x3142110046709b21:0xe6a03f35bb1cf0aa",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4783,
+      "native_audit_value": "0x31420e802579fb59:0x455a966fd4b53133",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4784,
+      "native_audit_value": "0x31420e7df471da07:0x55b45bf28f150106",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4785,
+      "native_audit_value": "0x31420fa067749abb:0xa116589455f77b61",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4786,
+      "native_audit_value": "0x31420f02722e323d:0xcf76f0bafa54dce7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4788,
+      "native_audit_value": "0x31420f8b68ab7dcd:0x3150daf5c71da34c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4789,
+      "native_audit_value": "0x31420fe17f8e575f:0x463568a58f8537f3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4790,
+      "native_audit_value": "0x31420f52d1242db7:0xb8ef49c607d327f8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4791,
+      "native_audit_value": "0x31420de75af000a3:0x58a21ad52896df5d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4792,
+      "native_audit_value": "0x31420fff1df37767:0x40c83150731b9b4f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4793,
+      "native_audit_value": "0x31420f0058d587f3:0x40becdc8258c2154",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4794,
+      "native_audit_value": "0x31420dd587dbb975:0xd214dd792e0869d7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4824,
+      "native_audit_value": "0x31421b0005296451:0x5a721b42a8cede8c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4853,
+      "native_audit_value": "0x31421b006f8fd1ff:0x7d95906f9003a1d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4859,
+      "native_audit_value": "0x31420dc0bf26b0f9:0x53cb28a708e13282",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4920,
+      "native_audit_value": "0x31420f15e49a8fa1:0xdbd8aedad49275c3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4923,
+      "native_audit_value": "0x314211da8cefbdc5:0xdaf315a5d02c24e7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4928,
+      "native_audit_value": "0x314211b9d5d72399:0x81ba57f089da7bdd",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4930,
+      "native_audit_value": "0x3142110034ff73ef:0x61760f15c133b4e3",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4932,
+      "native_audit_value": "0x31420f96141c0c75:0xe629d2f162110363",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4934,
+      "native_audit_value": "0x31420f0073a8a47f:0x250a4e72a9209c78",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4942,
+      "native_audit_value": "0x31420faee229c7c3:0x3796832bd6565bc7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4943,
+      "native_audit_value": "0x31420e7d17e61dcb:0x10fec6220e03368e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4944,
+      "native_audit_value": "0x31420e634297bcd1:0xd0e8179d1099fa36",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4946,
+      "native_audit_value": "0x31420e78c96c258f:0x53b7afede03b477c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4948,
+      "native_audit_value": "0x31420e7da529b8bb:0x61152d8b0f41460d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4950,
+      "native_audit_value": "0x31420c34014692e3:0x20dc01e45f60301b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4954,
+      "native_audit_value": "0x31420f00075fddc9:0x69ac1ca7f268916d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4956,
+      "native_audit_value": "0x31420f8e05515e3f:0x5ae5490e546fc8c0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4957,
+      "native_audit_value": "0x31420f001334431f:0xf307a4c87811b817",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4958,
+      "native_audit_value": "0x31420f00406f18e3:0x77195b5df3a8dea0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4959,
+      "native_audit_value": "0x31420fbb8c086c4d:0x5b8e517ec1c9ff6",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4960,
+      "native_audit_value": "0x31420f0018113827:0xc8c6181e7b1f5102",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4961,
+      "native_audit_value": "0x31420d068440c77f:0xa2066def9ac64acb",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4962,
+      "native_audit_value": "0x31420f14c0c9c5c5:0x74b681db628bb170",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4964,
+      "native_audit_value": "0x31420f3723de620b:0x8a987e2fc1c0dd66",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4965,
+      "native_audit_value": "0x31420f0073142461:0x19b93bb68da1fbb6",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4966,
+      "native_audit_value": "0x31420fbf58b09329:0xa9e25a79969810bf",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4967,
+      "native_audit_value": "0x31420fb6d20a3fe1:0x369051cafbd375ca",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4969,
+      "native_audit_value": "0x31420f8e2287f8a3:0x273e16247f9dab5b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4970,
+      "native_audit_value": "0x31420fa44cfa05af:0x8d4e8a737d3a1530",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4972,
+      "native_audit_value": "0x31420fcea2dab1db:0x1b2e14fc6b682523",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4974,
+      "native_audit_value": "0x31420f007ca2f0d1:0xc11696eda5279e2f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 4976,
+      "native_audit_value": "0x31420f700626d6bb:0xd8a81c2f87557b3b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5031,
+      "native_audit_value": "0x31421a213e0ad6bd:0x60d14b778878975e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5047,
+      "native_audit_value": "0x31421bf51ad2073d:0xcb35a2de47704e06",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5049,
+      "native_audit_value": "0x314205004f5edbcd:0x703dfbd05746faab",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5051,
+      "native_audit_value": "0x314205000e3aff25:0xab6ce6d95ea9b2c7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5053,
+      "native_audit_value": "0x31420f0ca88399e7:0x6269914ea1d22c2b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5100,
+      "native_audit_value": "0x31420df960353045:0x8b1a648a1a90d87f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5101,
+      "native_audit_value": "0x31420dfe5f7312f9:0x9b15c7401440a70c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5104,
+      "native_audit_value": "0x31420dfe437326ab:0x61973d8d779462a1",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5105,
+      "native_audit_value": "0x31420daf55f23e0d:0x534e3c43d5960ab",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5107,
+      "native_audit_value": "0x31420fada46bd02f:0xf7a31df0579d930f",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5108,
+      "native_audit_value": "0x31420d38404ef77f:0x924679600369b55e",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5109,
+      "native_audit_value": "0x31420d00643cbd4b:0x6ade1c26b57e9984",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5110,
+      "native_audit_value": "0x31420d891dfc56ab:0xaccd5c9054570b0",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5111,
+      "native_audit_value": "0x31420dfe8288dbc7:0x519960aed117c8f8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5113,
+      "native_audit_value": "0x31420d7ef85897b1:0x96f8911f83e9a1f5",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5114,
+      "native_audit_value": "0x31420d48dcc0392b:0xcde004ee0c9ed111",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5115,
+      "native_audit_value": "0x31420d239e5fefd3:0x40df9c7553a33de4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5116,
+      "native_audit_value": "0x31420d07bf33b8f7:0x83967fcc1276f42b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5117,
+      "native_audit_value": "0x31420f5138d537d7:0xb269e6085fdf4508",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5122,
+      "native_audit_value": "0x3142114277f39ccd:0xa778efc18497a957",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5123,
+      "native_audit_value": "0x3142059943224b47:0x1268e66e8de6fed4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5137,
+      "native_audit_value": "0x314204cd578ecfd7:0xf8e58043e37bc10d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5159,
+      "native_audit_value": "0x31420fc8caf7476d:0x26352913533aa7d9",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5165,
+      "native_audit_value": "0x31420e62cd8bbd13:0xf15a04836d575f0b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5166,
+      "native_audit_value": "0x31420e62d3f6abaf:0x43b218bf45df1049",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5167,
+      "native_audit_value": "0x31420fe238b531b1:0xe5e022e1afb7e421",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5175,
+      "native_audit_value": "0x314211a6c5f21679:0x5223a5ad519f3095",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5176,
+      "native_audit_value": "0x314211000f4e27c5:0xc0332d8e430f74a5",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5181,
+      "native_audit_value": "0x31420dd5c7ab614b:0x29f44224ec13d9c5",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5184,
+      "native_audit_value": "0x31420d001979ff0d:0x4b42fc95c22f7b11",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5185,
+      "native_audit_value": "0x31420dd67e6c51bd:0x104b70c7d763cd3b",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5192,
+      "native_audit_value": "0x31420573c3f71baf:0x5ae0d5754f70ff74",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5193,
+      "native_audit_value": "0x314205ded0673d85:0xb23d785f2a4c4828",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5194,
+      "native_audit_value": "0x31420537b55bc2a9:0x75348590519e3bb7",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5195,
+      "native_audit_value": "0x3142056d6c37e9b5:0x7b83160c412d4ff",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5196,
+      "native_audit_value": "0x31420500060e507d:0x9e07d63c0012ff6",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5199,
+      "native_audit_value": "0x314204e74c97c5d3:0xf03f6049f4f50dae",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5200,
+      "native_audit_value": "0x3142053d4168c547:0x3269662d5a18aa36",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5201,
+      "native_audit_value": "0x314205c2056d479d:0x6a52e0506bb76a63",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5202,
+      "native_audit_value": "0x31420f788ac98595:0x526461b7fce2b620",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5203,
+      "native_audit_value": "0x314203ad68af2697:0x51dbc1ba39f1b2f4",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5249,
+      "native_audit_value": "0x314211000e69d29f:0x9c31fe9e54718522",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5288,
+      "native_audit_value": "0x31420f92a0cd232b:0x629a1375a2fca79c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5290,
+      "native_audit_value": "0x31420f2c3aa41135:0x4e4d6ca78db03e80",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5291,
+      "native_audit_value": "0x31420e62bb73938f:0x4e965c2388dee388",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5292,
+      "native_audit_value": "0x31420db1542c751d:0xdad5db6e0242214c",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5293,
+      "native_audit_value": "0x31420d70ad9f40b3:0x687d21e7a7457d95",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5294,
+      "native_audit_value": "0x31420d001a9477f1:0x7eb96130131c0d",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5295,
+      "native_audit_value": "0x31420d383ef4c0a9:0xdd2c26d977d5c116",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5296,
+      "native_audit_value": "0x31420d62180a8e83:0x850d2c0564893630",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5299,
+      "native_audit_value": "0x31420d004be0d9dd:0x79d89ba0f8a90410",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5300,
+      "native_audit_value": "0x31420f08b4a55d41:0xc5156dc92a2aa525",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5301,
+      "native_audit_value": "0x31420d309acd9f19:0xf494eae9ca7f1de8",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5302,
+      "native_audit_value": "0x31420fd00aab51a5:0xf062c7b3b2cae276",
+      "reason": "outside_registered_bbox"
+    },
+    {
+      "upstream_record_number": 5304,
+      "native_audit_value": "0x31420f006ac3ed55:0xcb72976751232474",
+      "reason": "outside_registered_bbox"
+    }
+  ],
+  "input_hashes": {
+    "D:\\poi_urban\\dataset\\processed\\poi_processed_gmap.csv": "08a303b1b0b80572f916e6d3059876fea7e0ef273edae091bfcb92e1db4d69fc",
+    "D:\\poi_urban\\dataset\\processed\\clean_v2\\master_nodes_google_maps_clean_v2_20260726_clean_v2c.csv": "0cc9196a518f48253a0a5ff68cb007f1c59349de5a2395728cac78753c4b6e8d"
+  },
+  "raw_collection_to_processed": "UNRESOLVED; processed input is not evidence of original collection completeness",
+  "land_filter": "prior rebuild manifest says unavailable; no land-polygon exclusion claimed"
+}
