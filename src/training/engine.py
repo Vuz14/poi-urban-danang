@@ -2,9 +2,10 @@ import torch
 import pandas as pd
 import torch.nn.functional as F
 import torch.optim as optim
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Subset
 from torchvision import transforms
 import gc
+import random
 from tqdm import tqdm
 
 from config import *
@@ -21,6 +22,35 @@ from utlis.geo_utils import (
     _build_negative_groups_from_batch,
 )
 from research_pipeline.evaluator import _compute_epoch_retrieval_metrics
+
+def _stratified_source_split_indices(dataframe, val_fraction, seed):
+    train_indices, val_indices = [], []
+    rng = random.Random(seed)
+
+    if "Category" in dataframe.columns:
+        categories = dataframe["Category"]
+    else:
+        categories = pd.Series(["Unknown"] * len(dataframe))
+
+    grouped_indices = {}
+    for idx, category in enumerate(categories):
+        label = _normalize_label(category)
+        grouped_indices.setdefault(label, []).append(idx)
+
+    for _, indices in sorted(grouped_indices.items()):
+        rng.shuffle(indices)
+        if len(indices) <= 1:
+            train_indices.extend(indices)
+            continue
+
+        val_count = max(1, int(round(len(indices) * val_fraction)))
+        val_count = min(val_count, len(indices) - 1)
+        val_indices.extend(indices[:val_count])
+        train_indices.extend(indices[val_count:])
+
+    rng.shuffle(train_indices)
+    rng.shuffle(val_indices)
+    return train_indices, val_indices
 
 def _contrast_stats(anchor_group, positive_group, negative_groups):
     pos_sim = F.cosine_similarity(anchor_group, positive_group, dim=-1).mean().item()
@@ -97,7 +127,83 @@ def _build_negative_groups_with_indices(poi_features, coords, group_encoder, anc
         remaining = remaining[~torch.isin(remaining, neg_indices)]
     return neg_groups_list, neg_indices_list
 
+def _evaluate_contrastive_loader(loader, multimodal_encoder, group_encoder, criterion, label_to_id, device, desc):
+    multimodal_encoder.eval()
+    group_encoder.eval()
+    total_loss, num_batches = 0.0, 0
+    total_pos_sim, total_neg_sim = 0.0, 0.0
+
+    with torch.no_grad():
+        eval_bar = tqdm(loader, desc=desc, ncols=100)
+        for batch in eval_bar:
+            poi_data = batch['poi']
+            coords      = poi_data['coords'].to(device, non_blocking=True)
+            images      = poi_data['image'].to(device, non_blocking=True) if isinstance(poi_data['image'], torch.Tensor) else poi_data['image']
+            geom_images = poi_data['geom_image'].to(device, non_blocking=True)
+            texts       = poi_data['text']
+            categories  = poi_data['category']
+
+            poi_features = multimodal_encoder(geom_images=geom_images, images=images, texts=texts)
+            if poi_features.shape[0] < GROUP_SIZE * 2:
+                continue
+
+            anchor_indices = _select_semantic_spatial_group_indices(coords, categories, GROUP_SIZE)
+            if anchor_indices is None:
+                continue
+
+            anchor_feats  = poi_features[anchor_indices]
+            anchor_coords = coords[anchor_indices]
+            dist_anchor   = haversine_matrix_torch(anchor_coords)
+            anchor_group  = group_encoder(anchor_feats.unsqueeze(0), dist_anchor)
+            positive_group = _build_positive_group(anchor_feats, dist_anchor, group_encoder)
+
+            neg_groups_list, neg_indices_list = _build_negative_groups_with_indices(
+                poi_features, coords, group_encoder, anchor_indices
+            )
+            if len(neg_groups_list) == 0:
+                continue
+
+            negative_groups = torch.cat(neg_groups_list, dim=0)
+            if anchor_group.dim() == 1: anchor_group = anchor_group.unsqueeze(0)
+            anchor_group = F.normalize(anchor_group, p=2, dim=1)
+            if positive_group.dim() == 1: positive_group = positive_group.unsqueeze(0)
+            positive_group = F.normalize(positive_group, p=2, dim=1)
+            if negative_groups.dim() == 1: negative_groups = negative_groups.unsqueeze(0)
+            negative_groups = F.normalize(negative_groups, p=2, dim=1)
+
+            category_labels = _encode_category_labels(categories, label_to_id).to(device)
+            negative_weights = torch.tensor(
+                _build_semantic_negative_weights(categories, anchor_indices, neg_indices_list),
+                dtype=torch.float32,
+                device=device,
+            )
+            loss = criterion(
+                anchor_group,
+                positive_group,
+                negative_groups,
+                batch_features=poi_features,
+                category_labels=category_labels,
+                negative_weights=negative_weights,
+            )
+            pos_sim, neg_sim = _contrast_stats(anchor_group, positive_group, negative_groups)
+            total_loss += loss.item()
+            total_pos_sim += pos_sim
+            total_neg_sim += neg_sim
+            num_batches += 1
+            eval_bar.set_postfix({"Loss": f"{loss.item():.6f}", "PosSim": f"{pos_sim:.4f}", "NegSim": f"{neg_sim:.4f}"})
+
+    return (
+        total_loss / max(num_batches, 1),
+        total_pos_sim / max(num_batches, 1),
+        total_neg_sim / max(num_batches, 1),
+    )
+
 def train_urban_ai(version, out_paths):
+    torch.manual_seed(RANDOM_SEED)
+    random.seed(RANDOM_SEED)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(RANDOM_SEED)
+
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"⚡ Thiết bị: {device.upper()}")
 
@@ -108,12 +214,19 @@ def train_urban_ai(version, out_paths):
     ])
 
     print("\n📚 Nạp tập Huấn luyện (Google Maps)...")
-    train_dataset = POIDataset(csv_file=TRAIN_CSV, image_transform=transform, image_dir=TRAIN_IMAGE_DIR, void_csv_file=VOID_PATH, geom_image_dir=TRAIN_GEOM_DIR, void_geom_image_dir=VOID_GEOM_DIR)
+    source_dataset = POIDataset(csv_file=TRAIN_CSV, image_transform=transform, image_dir=TRAIN_IMAGE_DIR, void_csv_file=VOID_PATH, geom_image_dir=TRAIN_GEOM_DIR, void_geom_image_dir=VOID_GEOM_DIR)
+    source_train_indices, source_val_indices = _stratified_source_split_indices(
+        source_dataset.data, SOURCE_VAL_FRACTION, RANDOM_SEED
+    )
+    train_dataset = Subset(source_dataset, source_train_indices)
+    val_dataset = Subset(source_dataset, source_val_indices)
+    print(f"   Source split: train={len(train_dataset)} | val={len(val_dataset)} | val_fraction={SOURCE_VAL_FRACTION:.2f} | seed={RANDOM_SEED}")
     
     print("📚 Nạp tập Kiểm thử (Foody)...")
     test_dataset = POIDataset(csv_file=TEST_CSV, image_transform=transform, image_dir=TEST_IMAGE_DIR, geom_image_dir=TEST_GEOM_DIR)
 
     train_loader = DataLoader(train_dataset, batch_size=BATCH_SIZE, shuffle=True, drop_last=True, pin_memory=True, collate_fn=custom_collate_fn, num_workers=DATA_LOADER_WORKERS)
+    val_loader = DataLoader(val_dataset, batch_size=BATCH_SIZE, shuffle=False, drop_last=False, pin_memory=True, collate_fn=custom_collate_fn, num_workers=DATA_LOADER_WORKERS)
     test_loader = DataLoader(test_dataset, batch_size=BATCH_SIZE, shuffle=False, drop_last=False, pin_memory=True, collate_fn=custom_collate_fn, num_workers=DATA_LOADER_WORKERS)
 
     multimodal_encoder = MultimodalEncoder(embed_dim=EMBEDDING_DIM, version=version).to(device)
@@ -145,7 +258,7 @@ def train_urban_ai(version, out_paths):
     scheduler = optim.lr_scheduler.StepLR(optimizer, step_size=3, gamma=0.5)
 
     log_data = []
-    best_test_loss = float('inf')
+    best_val_loss = float('inf')
     best_epoch = 1
 
     for epoch in range(NUM_EPOCHS):
@@ -230,70 +343,26 @@ def train_urban_ai(version, out_paths):
         avg_train_pos_sim = total_train_pos_sim / max(num_train_batches, 1)
         avg_train_neg_sim = total_train_neg_sim / max(num_train_batches, 1)
 
-        # ---- VALIDATION ----
-        multimodal_encoder.eval()
-        group_encoder.eval()
-        total_test_loss, num_test_batches = 0.0, 0
-        total_test_pos_sim, total_test_neg_sim = 0.0, 0.0
-
-        with torch.no_grad():
-            test_bar = tqdm(test_loader, desc=f"Epoch {epoch+1}/{NUM_EPOCHS} [Test]", ncols=100)
-            for batch in test_bar:
-                poi_data = batch['poi']
-                coords      = poi_data['coords'].to(device, non_blocking=True)
-                images      = poi_data['image'].to(device, non_blocking=True) if isinstance(poi_data['image'], torch.Tensor) else poi_data['image']
-                geom_images = poi_data['geom_image'].to(device, non_blocking=True)
-                texts       = poi_data['text']
-                categories  = poi_data['category']
-
-                poi_features = multimodal_encoder(geom_images=geom_images, images=images, texts=texts)
-                if poi_features.shape[0] < GROUP_SIZE * 2: continue
-
-                anchor_indices = _select_semantic_spatial_group_indices(coords, categories, GROUP_SIZE)
-                if anchor_indices is None: continue
-
-                anchor_feats  = poi_features[anchor_indices]
-                anchor_coords = coords[anchor_indices]
-                dist_anchor   = haversine_matrix_torch(anchor_coords)
-                anchor_group  = group_encoder(anchor_feats.unsqueeze(0), dist_anchor)
-                positive_group = _build_positive_group(anchor_feats, dist_anchor, group_encoder)
-
-                neg_groups_list, neg_indices_list = _build_negative_groups_with_indices(poi_features, coords, group_encoder, anchor_indices)
-
-                if len(neg_groups_list) > 0:
-                    negative_groups = torch.cat(neg_groups_list, dim=0)
-                    if anchor_group.dim() == 1: anchor_group = anchor_group.unsqueeze(0)
-                    anchor_group = F.normalize(anchor_group, p=2, dim=1)
-                    if positive_group.dim() == 1: positive_group = positive_group.unsqueeze(0)
-                    positive_group = F.normalize(positive_group, p=2, dim=1)
-                    if negative_groups.dim() == 1: negative_groups = negative_groups.unsqueeze(0)
-                    negative_groups = F.normalize(negative_groups, p=2, dim=1)
-
-                    category_labels = _encode_category_labels(categories, label_to_id).to(device)
-                    negative_weights = torch.tensor(
-                        _build_semantic_negative_weights(categories, anchor_indices, neg_indices_list),
-                        dtype=torch.float32,
-                        device=device,
-                    )
-                    test_loss = criterion(
-                        anchor_group,
-                        positive_group,
-                        negative_groups,
-                        batch_features=poi_features,
-                        category_labels=category_labels,
-                        negative_weights=negative_weights,
-                    )
-                    pos_sim, neg_sim = _contrast_stats(anchor_group, positive_group, negative_groups)
-                    total_test_loss += test_loss.item()
-                    total_test_pos_sim += pos_sim
-                    total_test_neg_sim += neg_sim
-                    num_test_batches += 1
-                    test_bar.set_postfix({"Loss": f"{test_loss.item():.6f}", "PosSim": f"{pos_sim:.4f}", "NegSim": f"{neg_sim:.4f}"})
-
-        avg_test_loss = total_test_loss / max(num_test_batches, 1)
-        avg_test_pos_sim = total_test_pos_sim / max(num_test_batches, 1)
-        avg_test_neg_sim = total_test_neg_sim / max(num_test_batches, 1)
+        avg_val_loss, avg_val_pos_sim, avg_val_neg_sim = _evaluate_contrastive_loader(
+            val_loader,
+            multimodal_encoder,
+            group_encoder,
+            criterion,
+            label_to_id,
+            device,
+            f"Epoch {epoch+1}/{NUM_EPOCHS} [Source Val]",
+        )
+        avg_test_loss, avg_test_pos_sim, avg_test_neg_sim = _evaluate_contrastive_loader(
+            test_loader,
+            multimodal_encoder,
+            group_encoder,
+            criterion,
+            label_to_id,
+            device,
+            f"Epoch {epoch+1}/{NUM_EPOCHS} [Foody Test]",
+        )
         tr_sil, tr_r5 = _compute_epoch_retrieval_metrics(train_dataset, multimodal_encoder, group_encoder, device)
+        val_sil, val_r5 = _compute_epoch_retrieval_metrics(val_dataset, multimodal_encoder, group_encoder, device)
         te_sil, te_r5 = _compute_epoch_retrieval_metrics(test_dataset, multimodal_encoder, group_encoder, device)
 
         print(f"🔄 Epoch [{epoch+1:02d}/{NUM_EPOCHS}] | LR: {current_lr:.6f} | GG Maps Loss: {avg_train_loss:.6f} | Foody Loss: {avg_test_loss:.6f}")
@@ -301,10 +370,13 @@ def train_urban_ai(version, out_paths):
         print(f"   ► TRAIN (GG Maps): Silhouette={tr_sil:.4f}, Recall@5={tr_r5:.4f}")
         print(f"   ► TEST  (Foody)  : Silhouette={te_sil:.4f}, Recall@5={te_r5:.4f}")
 
+        print(f"   SOURCE VAL (GG Maps): Loss={avg_val_loss:.6f}, Silhouette={val_sil:.4f}, Recall@5={val_r5:.4f}")
+        print("   CHECKPOINT SELECTION: source_val_loss only; Foody test is report-only.")
+
         scheduler.step()
 
-        if avg_test_loss < best_test_loss:
-            best_test_loss = avg_test_loss
+        if avg_val_loss < best_val_loss:
+            best_val_loss = avg_val_loss
             best_epoch = epoch + 1
             torch.save(multimodal_encoder.state_dict(), f"{out_paths['models']}/multimodal_best.pth")
             torch.save(group_encoder.state_dict(),      f"{out_paths['models']}/group_encoder_best.pth")
@@ -312,11 +384,18 @@ def train_urban_ai(version, out_paths):
 
         log_data.append({
             "epoch": epoch + 1, "learning_rate": current_lr,
+            "selection_metric": "source_val_loss",
             "train_loss": avg_train_loss, "train_silhouette": tr_sil, "train_recall_5": tr_r5,
+            "val_loss": avg_val_loss, "val_silhouette": val_sil, "val_recall_5": val_r5,
             "test_loss": avg_test_loss,   "test_silhouette": te_sil,  "test_recall_5": te_r5,
             "train_pos_sim": avg_train_pos_sim, "train_neg_sim": avg_train_neg_sim,
+            "val_pos_sim": avg_val_pos_sim, "val_neg_sim": avg_val_neg_sim,
             "test_pos_sim": avg_test_pos_sim, "test_neg_sim": avg_test_neg_sim,
         })
+        csv_path = f"{out_paths['metrics']}/training_loss_v{version}.csv"
+        epoch_df = pd.DataFrame(log_data)
+        epoch_df['is_best_model'] = ["Yes" if e == best_epoch else "No" for e in epoch_df['epoch']]
+        epoch_df.to_csv(csv_path, index=False)
 
     df_loss = pd.DataFrame(log_data)
     df_loss['is_best_model'] = ["Yes" if e == best_epoch else "No" for e in df_loss['epoch']]
@@ -326,6 +405,6 @@ def train_urban_ai(version, out_paths):
     print(f"\n✅ HOÀN TẤT HUẤN LUYỆN ZERO-SHOT VERSION {version}!")
     print(f"📊 Bảng dữ liệu đã lưu tại: {csv_path}")
 
-    del multimodal_encoder, group_encoder, optimizer, criterion, train_loader, test_loader
+    del multimodal_encoder, group_encoder, optimizer, criterion, train_loader, val_loader, test_loader
     gc.collect()
     torch.cuda.empty_cache()

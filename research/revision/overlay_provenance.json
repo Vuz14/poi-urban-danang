@@ -1,0 +1,151 @@
+{
+  "BASE_GIT_SHA": "3e70ae6a72e86a506cd15cc3a6427de6d745eefa",
+  "archive_path": "D:\\poi_urban\\backups\\phase_0_5_source_backup_20260725_235335.zip",
+  "archive_sha256": "db95166980b8f44f06424eed67ed8b9448cc42ccf1043134b812e9070537d747",
+  "source_manifest_path": "D:\\poi_urban\\backups\\phase_0_5_source_backup_20260725_235335.sha256.csv",
+  "source_manifest_sha256": "312b6cf7fa104e270019922d46e3c37bcf0d259e0c950116ebefeb14917db09d",
+  "verification_manifest_path": "D:\\poi_urban\\backups\\frozen_baseline_archive_manifest_20260726.json",
+  "verification_manifest_sha256": "d7dcce50386f21d68cabd4b41e2db857577e5f695e25e3d7a2bc98a6710230d1",
+  "created_utc": "2026-09-28T08:09:06.762514+00:00",
+  "allowlisted_roots": [
+    "src/encoder/",
+    "src/models/",
+    "src/data/",
+    "utlis/"
+  ],
+  "allowlisted_files": [
+    "config.py",
+    "main.py",
+    "requirements.txt",
+    "research_pipeline/evaluator.py",
+    "src/training/engine.py"
+  ],
+  "excluded": [
+    "src/graph/",
+    "graph_pipeline/",
+    "configs/graph_*.yaml",
+    "data/results/manuscripts/archives"
+  ],
+  "overlay_files": [
+    {
+      "path": "config.py",
+      "base_git_file_sha256": "ab9d742e5b10da2fc98cf941b729494df525ea773c9bd1ef4e87e23c2a4fae05",
+      "archive_sha256": "050ea5c0a97c4a8a61803b6af24f3f446dc8a511f17f60a14cf976309111e38a",
+      "result_sha256": "050ea5c0a97c4a8a61803b6af24f3f446dc8a511f17f60a14cf976309111e38a",
+      "bytes": 1081
+    },
+    {
+      "path": "main.py",
+      "base_git_file_sha256": "5aca5cc65c41190c2f65eb71b8b9ed994d7d100628006b8a599b13dba3aa2859",
+      "archive_sha256": "d2c8a4aae8ac63a5928d8dc14086fb0af63039e12a57c8428a3700448d6d3dc4",
+      "result_sha256": "d2c8a4aae8ac63a5928d8dc14086fb0af63039e12a57c8428a3700448d6d3dc4",
+      "bytes": 2067
+    },
+    {
+      "path": "requirements.txt",
+      "base_git_file_sha256": "5e9d65256575f200f7036c35ef6bbc19799a02471da4a2b404e93ab58fd0bc16",
+      "archive_sha256": "5e9d65256575f200f7036c35ef6bbc19799a02471da4a2b404e93ab58fd0bc16",
+      "result_sha256": "5e9d65256575f200f7036c35ef6bbc19799a02471da4a2b404e93ab58fd0bc16",
+      "bytes": 1367
+    },
+    {
+      "path": "research_pipeline/evaluator.py",
+      "base_git_file_sha256": "b7318f6a406b6610a2c1420c618308e800266fa2bbfd2884c43aea4db15afabb",
+      "archive_sha256": "b7318f6a406b6610a2c1420c618308e800266fa2bbfd2884c43aea4db15afabb",
+      "result_sha256": "b7318f6a406b6610a2c1420c618308e800266fa2bbfd2884c43aea4db15afabb",
+      "bytes": 7275
+    },
+    {
+      "path": "src/data/dataset.py",
+      "base_git_file_sha256": "a91eba5adc17c42baeeff8862a532813b96da37c7172c70e76a439f67324c90c",
+      "archive_sha256": "5fc92fb34787a596a26099e3c74031aa4292964e90fd12eaf8d099e6049baea2",
+      "result_sha256": "5fc92fb34787a596a26099e3c74031aa4292964e90fd12eaf8d099e6049baea2",
+      "bytes": 11869
+    },
+    {
+      "path": "src/data/download_poi_images.py",
+      "base_git_file_sha256": "f5c2cfecabf7b7467735f4afd7b3bf1e47f5618483b09b31d767111d61edb783",
+      "archive_sha256": "f5c2cfecabf7b7467735f4afd7b3bf1e47f5618483b09b31d767111d61edb783",
+      "result_sha256": "f5c2cfecabf7b7467735f4afd7b3bf1e47f5618483b09b31d767111d61edb783",
+      "bytes": 3022
+    },
+    {
+      "path": "src/encoder/geometry.py",
+      "base_git_file_sha256": "a1954de1a92cab0676d5c97e96429b3c94f1cd8112a9ef66607b2f2d24f499b7",
+      "archive_sha256": "a1954de1a92cab0676d5c97e96429b3c94f1cd8112a9ef66607b2f2d24f499b7",
+      "result_sha256": "a1954de1a92cab0676d5c97e96429b3c94f1cd8112a9ef66607b2f2d24f499b7",
+      "bytes": 1089
+    },
+    {
+      "path": "src/encoder/multimodal_encoder.py",
+      "base_git_file_sha256": "b1875170e51b3b121214d3e64a7648804e208836756ca04580836435689b6787",
+      "archive_sha256": "b1875170e51b3b121214d3e64a7648804e208836756ca04580836435689b6787",
+      "result_sha256": "b1875170e51b3b121214d3e64a7648804e208836756ca04580836435689b6787",
+      "bytes": 17457
+    },
+    {
+      "path": "src/encoder/position.py",
+      "base_git_file_sha256": "e99a63c14138dae44c3c0db5cc8ffc8d18c63c59d6fec96084b85420942395f2",
+      "archive_sha256": "e99a63c14138dae44c3c0db5cc8ffc8d18c63c59d6fec96084b85420942395f2",
+      "result_sha256": "e99a63c14138dae44c3c0db5cc8ffc8d18c63c59d6fec96084b85420942395f2",
+      "bytes": 748
+    },
+    {
+      "path": "src/models/building_group.py",
+      "base_git_file_sha256": "b2288c56f2ed0bb712f694adea80e5f5216949febac26c4c186626047c4520fd",
+      "archive_sha256": "b2288c56f2ed0bb712f694adea80e5f5216949febac26c4c186626047c4520fd",
+      "result_sha256": "b2288c56f2ed0bb712f694adea80e5f5216949febac26c4c186626047c4520fd",
+      "bytes": 2582
+    },
+    {
+      "path": "src/models/business_location_scorer.py",
+      "base_git_file_sha256": "da68756d5b0ce88b56176e4097f6e1b9919018ad7922f9eae4ec7cd8752a35a7",
+      "archive_sha256": "5bfba0e6417a80aaae10e21c3e2901fd402493581ca7649b849c22db858ee465",
+      "result_sha256": "5bfba0e6417a80aaae10e21c3e2901fd402493581ca7649b849c22db858ee465",
+      "bytes": 2641
+    },
+    {
+      "path": "src/models/demand_proxy_engine.py",
+      "base_git_file_sha256": "5d7ef69c0f00a260900e0458bee859544e2db0a14cb39596188fb6a7dd1972d3",
+      "archive_sha256": "e29045573c1c455067340af1ddf5fd50e25e93437451d4e4eb426d51aaa07f6f",
+      "result_sha256": "e29045573c1c455067340af1ddf5fd50e25e93437451d4e4eb426d51aaa07f6f",
+      "bytes": 2941
+    },
+    {
+      "path": "src/models/loss_functions.py",
+      "base_git_file_sha256": "cb66cf51986e1ff82537095fdfa81bc440288e776b68fa6709428da78278c133",
+      "archive_sha256": "490ff28dbc982e56252a61138fe8ee3b3c257b4ba56db9227c1453534abc5b5f",
+      "result_sha256": "490ff28dbc982e56252a61138fe8ee3b3c257b4ba56db9227c1453534abc5b5f",
+      "bytes": 6869
+    },
+    {
+      "path": "src/models/region_model.py",
+      "base_git_file_sha256": "7a363b3d97e4f7701023ebba8dd63e0ebd14e1abf8c80aed54b2e5a24d695500",
+      "archive_sha256": "7a363b3d97e4f7701023ebba8dd63e0ebd14e1abf8c80aed54b2e5a24d695500",
+      "result_sha256": "7a363b3d97e4f7701023ebba8dd63e0ebd14e1abf8c80aed54b2e5a24d695500",
+      "bytes": 850
+    },
+    {
+      "path": "src/models/semantic_reranker.py",
+      "base_git_file_sha256": "519d5fdc3f5884da077b8a56818103f104550a98ed3a20a4556de8e2cd3088d6",
+      "archive_sha256": "18804a1807dec6122c4d242b4810ed8446300ca25e836dddb0059c773a7b9bf3",
+      "result_sha256": "18804a1807dec6122c4d242b4810ed8446300ca25e836dddb0059c773a7b9bf3",
+      "bytes": 3691
+    },
+    {
+      "path": "utlis/geo_utils.py",
+      "base_git_file_sha256": "1a3fde6e178f7eba086086cde12fdd33b89fbbcb10bff71ccc6eef67822f2555",
+      "archive_sha256": "1a3fde6e178f7eba086086cde12fdd33b89fbbcb10bff71ccc6eef67822f2555",
+      "result_sha256": "1a3fde6e178f7eba086086cde12fdd33b89fbbcb10bff71ccc6eef67822f2555",
+      "bytes": 7979
+    },
+    {
+      "path": "src/training/engine.py",
+      "base_git_file_sha256": "6682408b48f0cc50eb4887e4e0d2dc94a3534f24476cbbe0e4de52215938c78d",
+      "archive_sha256": "aa176b2e38697b8f2cf904fd23d91414e77aaf81fb8327043e42351983a4ca81",
+      "result_sha256": "aa176b2e38697b8f2cf904fd23d91414e77aaf81fb8327043e42351983a4ca81",
+      "bytes": 20141
+    }
+  ],
+  "note": "Git base alone is not the frozen source. Each allowlisted file was extracted to a temporary directory, verified, copied, and verified again."
+}
