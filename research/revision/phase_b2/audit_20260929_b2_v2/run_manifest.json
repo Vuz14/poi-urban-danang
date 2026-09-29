@@ -1,0 +1,32 @@
+{
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "scripts/audit_revision_phase_b2.py",
+    "--run-id",
+    "audit_20260929_b2_v2"
+  ],
+  "utc": "2026-09-29T09:58:06.011716+00:00",
+  "elapsed_seconds": 7.159870100000262,
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "base_commit": "5ca43447f758329a5f6c2a2ac8784aa64f13429e",
+  "code_hashes": {
+    "scripts\\audit_revision_phase_b2.py": "224bdab09af96a8b2add664517b56b4c7cec2df8892c09e9c87a6e05acb45825",
+    "revision\\audit_b2.py": "4b23c2d7affc996ed7f27e5125596cf19f336638bcff4ad9bdcdcab4b4f20634",
+    "revision\\identity.py": "9e1b8ee99bea64a2e03f8518932b9d159cc04072f875febb7f1a2669aeb1044e",
+    "revision\\grouping.py": "9cd4c5c945102abd2baad6396220f66031aff7d73e0a55c4561deb55e897f423",
+    "revision\\text_policy.py": "97a2efbe07c4405fdaf24d7d45ea6af83194bf3c625893a4d36bfff3c80de6d4"
+  },
+  "output_hashes": {
+    "coordinate_human_review_queue.csv": "f4c2e83d2559ebe22efb776e72f981fd1da30189f03da5a4a308e09f4c1b0358",
+    "coordinate_triage_summary.json": "2fa213a3e7b14342df9a77670653be09980acfcbc4fbd16c5c437d394227e681",
+    "foody_raw_text_component_lineage.csv": "90d5161386e174e33ed351bfdbfbda81cf7206ccfb456c60f48b429c479f8bfd",
+    "input_hashes.json": "d83161bbe609a8b259efb6867b023fc76b3efe65712ec37079d8e9ba901ce6cf",
+    "raw_text_lineage_summary.json": "e5b0fc61116dee7b4095e957eff38235de1d9d9797eaf127f842fa00bf25961f",
+    "source_records.csv": "1a4bba677ae50d2be7197f78f4469224bf9e13b2be1993b793b60b483ee29d45",
+    "split_isolation_proof.json": "db9ecdabb3676121e628d4e14a0f1dc7c71f87aa9831ec85ee88ae14d82f8b41",
+    "static_lineage_evidence.json": "375d57f0a0e750647925c68ede54badf62c922199692c1872026ce79a4e4ada9",
+    "text_field_lineage.csv": "d25531d027535f1560de618fcb456ad34741abed868f29392b1a943eb5cf3478",
+    "text_lineage_summary.json": "e0850089c0e8d57d61bf533065400f8c45e454dd471bf9f039e9d3a743ec3865"
+  },
+  "scope": "Source coordinates and source/target text metadata only. No model imports."
+}

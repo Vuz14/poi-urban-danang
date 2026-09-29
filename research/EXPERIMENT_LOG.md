@@ -9,3 +9,10 @@ Target snapshot hash/offline-cache guard follow-up: 32 synthetic tests PASS, uni
 ## Phase B.1
 
 Phase B.1 metadata-only audit: D:/poi_urban/venv/Scripts/python.exe -B scripts/audit_revision_phase_b1.py --run-id audit_20260928_b1. An initial syntax error was corrected before data processing began. The completed unique audit records command, environment, source/output hashes and forbids model/retrieval imports. Source/target metadata, template spans, lineage and decoded/preprocessed image assets only; zero target model forwards/embeddings/retrieval metrics. Source 4,202/726 split has zero native-group overlap and keeps 4,928 rows. Google 4,767 usable photos/161 missing; Foody 225 usable photos; all matched geometry decodes. Synthetic verification: 48 tests passed in 32.274 s (43.653 s process), evidence research/revision/verification/20260928T141843_874536Z. Data-gate exit 2 expected: BLOCKED, no approvals inferred.
+
+
+## Phase B.2
+
+No experiment performed. Phase B.2 metadata audit commands: python -B scripts/audit_revision_phase_b2.py --run-id audit_20260929_b2 and --run-id audit_20260929_b2_v2. V2 supersedes v1 lineage matching. Source cross-pairs 3,050,652; <=50m unresolved candidates 23,460; no verified links. Raw Foody field content inspected only; no model execution. See phase_b2 reports and regression verification.
+
+Final B.2 verification: 61 synthetic tests PASS (45.841 s unittest), research/revision/verification/20260929T095909_406318Z. Data-gate exit 2 expected; 9 human/provenance checks unresolved. All protected archive/manifest/overlay hashes, audit input hashes, and active worktree status/HEAD match prior evidence. No experimental run.

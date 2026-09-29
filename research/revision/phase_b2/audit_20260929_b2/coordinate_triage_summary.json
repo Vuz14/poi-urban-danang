@@ -1,0 +1,27 @@
+{
+  "source_train": 4202,
+  "source_val": 726,
+  "all_source_rows_including_voids_preserved": 21352,
+  "source_poi_records_preserved": 4928,
+  "cross_split_pairs": 3050652,
+  "distance_bins": {
+    "exact": 22748,
+    "0-5m": 16,
+    "5-10m": 17,
+    "10-25m": 223,
+    "25-50m": 456,
+    ">50m": 3027192
+  },
+  "bin_rule": "exact=0; otherwise (0,5], (5,10], (10,25], (25,50], (50,infinity), metres; no rounding before binning",
+  "candidate_rule": "All cross-split pairs <=50m; no top-k truncation. >50m pairs exhaustively counted, not asserted distinct; reproducible from source_records and saved split.",
+  "candidate_classifications": {
+    "verified_duplicate": 0,
+    "distinct_co_located_business": 0,
+    "coordinate_assignment_artifact": 0,
+    "unresolved": 23460
+  },
+  "far_pairs_identity_status": "unresolved / not proximity candidates",
+  "prior_review_rows": 5,
+  "prior_signed_review_rows": 0,
+  "split_policy": "B.1 assignments unchanged. Native IDs only audit/split-isolation keys; zero human-verified duplicates available. Any future verified cross-split/transitive component fails closed; a reviewed split revision is then required. No row merge/delete/jitter."
+}

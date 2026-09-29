@@ -1,0 +1,21 @@
+{
+  "foody_field_counts": {
+    "name:raw_content_match": 225,
+    "price:raw_content_match": 225,
+    "discarded_category:raw_content_match": 225,
+    "rating:documented_transform_content_match": 225,
+    "reviews:documented_transform_content_match": 210,
+    "reviews:raw_content_match": 8,
+    "reviews:unresolved": 7
+  },
+  "raw_rows": 1221,
+  "raw_reviews": 4469,
+  "normalization": "Foody integer-valued native-ID serialization only (1036.0 -> 1036) for lineage candidates; no source identity/split changes. Exact spans stripped at boundaries, review derivation explicitly whitespace-normalized as in static preprocessed.py.",
+  "limitations": [
+    "Raw file names do not prove original platform collection integrity, dates or permission.",
+    "Static scripts show possible transformations, not execution receipts.",
+    "prepare_data.py can summarize the entire category-containing template; no execution evidence proves whether this ran.",
+    "Google earliest available text is poi_data_ggmap.csv; prior review aggregation/template generation source not located in inspected dataset scripts.",
+    "Google crawler assigns scan lat/lng; linkage of that execution to current rows is unverified. Do not automatically label pairs as coordinate artifacts."
+  ]
+}

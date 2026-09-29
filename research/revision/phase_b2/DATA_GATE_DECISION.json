@@ -1,0 +1,25 @@
+{
+  "decision": "BLOCKED",
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "-B",
+    "scripts/run_experiment.py",
+    "data-gate"
+  ],
+  "exit_code": 2,
+  "source_mapping_pending": 126,
+  "target_taxonomy_pending": 18,
+  "unresolved_proximity_pairs": 23460,
+  "unresolved_human_or_provenance_checks": 9,
+  "verified_duplicate_links": 0,
+  "split_proof_scope": "Current supplied native groups only; unresolved identity is not certified. Future verified cross-split links are rejected.",
+  "unresolved": [
+    "Human taxonomy approvals",
+    "Collection dates/method/terms/permissions",
+    "Raw-to-current causal lineage including seven Foody review changes and ambiguous Google candidate links",
+    "Coordinate assignment provenance and proximity-pair human decisions",
+    "Fresh split proof after any verified duplicate grouping"
+  ],
+  "gate_sha256": "6c2450ba4169aa45f5f1aa7d406b09a596649732101974710d6228509482a1d6",
+  "training_or_target_model_execution": false
+}

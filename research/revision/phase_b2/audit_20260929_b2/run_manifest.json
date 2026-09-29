@@ -1,0 +1,29 @@
+{
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "scripts/audit_revision_phase_b2.py",
+    "--run-id",
+    "audit_20260929_b2"
+  ],
+  "utc": "2026-09-29T09:56:01.349624+00:00",
+  "elapsed_seconds": 6.776751200000035,
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "base_commit": "5ca43447f758329a5f6c2a2ac8784aa64f13429e",
+  "code_hashes": {
+    "scripts\\audit_revision_phase_b2.py": "224bdab09af96a8b2add664517b56b4c7cec2df8892c09e9c87a6e05acb45825",
+    "revision\\audit_b2.py": "b8a1ce8eda4c5c670bdd8504acd54b3818b838249c3f666236c786d071f51ee5",
+    "revision\\identity.py": "9e1b8ee99bea64a2e03f8518932b9d159cc04072f875febb7f1a2669aeb1044e",
+    "revision\\grouping.py": "9cd4c5c945102abd2baad6396220f66031aff7d73e0a55c4561deb55e897f423",
+    "revision\\text_policy.py": "97a2efbe07c4405fdaf24d7d45ea6af83194bf3c625893a4d36bfff3c80de6d4"
+  },
+  "output_hashes": {
+    "coordinate_human_review_queue.csv": "f4c2e83d2559ebe22efb776e72f981fd1da30189f03da5a4a308e09f4c1b0358",
+    "coordinate_triage_summary.json": "2fa213a3e7b14342df9a77670653be09980acfcbc4fbd16c5c437d394227e681",
+    "input_hashes.json": "80fef6ed5b986a8b8a76cedb08ce0f1c0ca068ee0694de92765a71c069424c7e",
+    "source_records.csv": "1a4bba677ae50d2be7197f78f4469224bf9e13b2be1993b793b60b483ee29d45",
+    "split_isolation_proof.json": "db9ecdabb3676121e628d4e14a0f1dc7c71f87aa9831ec85ee88ae14d82f8b41",
+    "text_field_lineage.csv": "9c27fb5acd3a996747daefaa716870c4520fbfb46ac4cb48470fca4683afa7c6",
+    "text_lineage_summary.json": "2b0639dda0b2252a07f23e847fbcbfd4080cd810b114627c530ff1f248d9bd12"
+  },
+  "scope": "Source coordinates and source/target text metadata only. No model imports."
+}

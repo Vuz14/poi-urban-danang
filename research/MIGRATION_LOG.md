@@ -5,3 +5,8 @@ No legacy modules were moved or edited after the frozen overlay. Added an isolat
 ## Phase B.1
 
 Phase B.1: added revision/text_policy.py, identity.py, assets.py, cohorts.py, audit_b1.py and scripts/audit_revision_phase_b1.py. Revised data.py/pipeline.py wire label-free text, record-based identity, grouped split, null assets/masks and strict-primary eligibility. Added synthetic B.1 tests and a versioned mapping/evidence packet under research/revision/phase_b1. Frozen source overlay and graph paths unchanged. No data rows modified or deleted. Existing Phase B artifacts are retained as historical evidence.
+
+
+## Phase B.2
+
+Added revision/audit_b2.py and metadata audit/read-only split checker scripts with synthetic regression tests. Production training/data/model code unchanged. All input rows/coordinates and B.1 split preserved. v1 audit retained but superseded by v2 Foody numeric-serialization candidate matching. No graph/legacy/archive/manuscript edits.

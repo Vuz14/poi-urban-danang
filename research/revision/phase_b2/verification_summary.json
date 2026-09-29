@@ -1,0 +1,8 @@
+{
+  "tests": 61,
+  "passed": 61,
+  "evidence_directory": "research/revision/verification/20260929T095909_406318Z",
+  "verification_sha256": "b16db1101c3b6fdf332c535108683982082e3404f7e2d832903fd5e7917f22b8",
+  "scope": "synthetic regression only; no actual Foody model input",
+  "audit_inputs_unchanged": true
+}

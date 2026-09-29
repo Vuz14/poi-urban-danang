@@ -5,3 +5,8 @@ The active repository remains read-only. Frozen legacy source was verified in a 
 ## Phase B.1
 
 Phase B.1 (user-approved scope): use Global_ID record identity, with native-ID groups only for audit/split isolation. Retain all rows; do not auto-merge. The source split is label-independent at native-group level (42; fraction .15). Reconstruct model text from name/price/rating/review spans; drop category metadata by grammar. All 126 source mappings are proposals (18 strict/71 broad/23 weak/14 fallback), not approved. Strict-only primary supervision/eligibility; strict+broad/all are sensitivities. Photos use the locally cached CLIP preprocessing config; geometry retains ImageNet preprocessing. No target outcomes were computed or used. Automated engineering evidence passes, but eight human/provenance gates and all 144 mapping decisions remain unresolved; training and Phase D are BLOCKED.
+
+
+## Phase B.2
+
+Phase B.2 freezes triage bins exact,(0,5],(5,10],(10,25],(25,50],>50 m. <=50m defines review candidates only, never training grouping. All 23,460 candidates unresolved; static scan-coordinate assignment is not sufficient to label current pairs as artifacts. Native IDs are audit keys. A verified duplicate crossing any transitive native/verified component blocks split use; no automatic reassignment or row merging. New human review/split-recheck gate remains false.

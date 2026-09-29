@@ -1,6 +1,6 @@
 {
   "status": "BLOCKED",
-  "scope": "Phase B.1 metadata/data-gate work only; training, target models/retrieval and Phase D remain blocked",
+  "scope": "Phase B.2 metadata triage only; training, target models/retrieval and Phase D remain blocked",
   "checks": {
     "record_and_native_group_split_isolation": true,
     "field_level_text_separation": true,
@@ -15,7 +15,8 @@
     "permissions_terms_verified": false,
     "raw_collection_to_processed_lineage_verified": false,
     "retained_text_span_origin_verified": false,
-    "coordinate_provenance_verified": false
+    "coordinate_provenance_verified": false,
+    "coordinate_pair_human_review_and_split_recheck": false
   },
   "evidence": {
     "record_and_native_group_split_isolation": {
@@ -50,5 +51,6 @@
     }
   },
   "unresolved_evidence": "research/revision/phase_b1/unresolved_evidence_checklist.json",
-  "note": "Native-ID duplicates no longer fail row loading: records are retained and audit groups isolated across source splits. Place identities remain unresolved. No mappings auto-approved."
+  "note": "Native-ID duplicates no longer fail row loading: records are retained and audit groups isolated across source splits. Place identities remain unresolved. No mappings auto-approved. B.2 has 23,460 unresolved cross-split <=50m candidates; zero verified duplicate links. Recheck transitive split isolation after human decisions. Local text matches do not verify original collection or generation.",
+  "phase_b2_evidence": "research/revision/phase_b2/README.md"
 }

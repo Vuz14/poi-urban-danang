@@ -128,3 +128,8 @@ data. Current data/protocol changes are explicit revisions, not frozen-baseline 
 No training, target embeddings/retrieval/metrics, manuscript edits or graph changes occurred.
 The machine gate distinguishes passed engineering checks from unresolved human/provenance gates.
 Full audit artifacts: [Phase B.1 index](revision/phase_b1/README.md).
+
+
+## Phase B.2
+
+Phase B.2 update (supersedes earlier missing-template-source statement): static dataset/processed/preprocessed.py builds Foody text. Google earliest matching text is poi_data_ggmap.csv (1,780 ambiguous native-key associations). Foody raw field/derived-content matches do not establish authentic collection; seven current reviews first match the processed stage and remain unresolved upstream. Source split unchanged, 23,460 cross-split <=50m candidate pairs unresolved. No pair identity automatically approved. Static Google crawler uses scan coordinates, with no verified execution-to-current-row linkage. See revision/phase_b2/TEXT_FIELD_LINEAGE_REPORT.md and COORDINATE_TRIAGE_REPORT.md. Dates, permissions, full causal lineage and human reviews remain unresolved.

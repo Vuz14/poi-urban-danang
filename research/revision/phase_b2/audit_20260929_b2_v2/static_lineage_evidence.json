@@ -1,0 +1,138 @@
+[
+  {
+    "path": "D:\\poi_urban\\dataset\\processed\\preprocessed.py",
+    "sha256": "d674a50310aff5580d5346968bcaf77a93d05918023bc220e50aedc18e5ce163",
+    "static_excerpts": [
+      {
+        "line": 37,
+        "text": "    # Nh\u00f3m theo RestaurantID, g\u1ed9p text b\u00ecnh lu\u1eadn v\u00e0 \u0111\u1ebfm s\u1ed1 l\u01b0\u1ee3ng"
+      },
+      {
+        "line": 38,
+        "text": "    df_rev_grouped = df_rev.groupby('RestaurantID').agg("
+      },
+      {
+        "line": 39,
+        "text": "        aggregated_reviews=('Comment', lambda x: ' | '.join(x[x != \"\"])),"
+      },
+      {
+        "line": 49,
+        "text": "    # Gh\u00e9p 2 b\u1ea3ng l\u1ea1i d\u1ef1a tr\u00ean chung c\u1ed9t 'RestaurantID'"
+      },
+      {
+        "line": 50,
+        "text": "    df_final = pd.merge(df_rest, df_rev_grouped, on='RestaurantID', how='left')"
+      },
+      {
+        "line": 76,
+        "text": "    df_final['aggregated_reviews'] = df_final['aggregated_reviews'].fillna(\"Kh\u00f4ng c\u00f3 b\u00ecnh lu\u1eadn\")"
+      },
+      {
+        "line": 83,
+        "text": "    df_final['LLM_Input_Text'] = ("
+      },
+      {
+        "line": 88,
+        "text": "        \"B\u00ecnh lu\u1eadn c\u1ee7a kh\u00e1ch: \" + df_final['aggregated_reviews']"
+      }
+    ],
+    "executed": false,
+    "historical_execution_proven": false
+  },
+  {
+    "path": "D:\\poi_urban\\dataset\\processed\\prepare_data.py",
+    "sha256": "70239c71dabf4513a144bac799cfed3acbb268dea807826281adacfecf71ac9e",
+    "static_excerpts": [
+      {
+        "line": 86,
+        "text": "        'place_id': 'RestaurantID',"
+      },
+      {
+        "line": 104,
+        "text": "        'RestaurantID', 'Restaurant Name', 'District', 'Category', "
+      },
+      {
+        "line": 105,
+        "text": "        'Lat', 'Lon', 'Overall Rating', 'Price', 'Image_URL', 'LLM_Input_Text'"
+      },
+      {
+        "line": 121,
+        "text": "    df_foody_clean['Norm_Name'] = df_foody_clean['RestaurantID'].apply(normalize_name)"
+      },
+      {
+        "line": 148,
+        "text": "        extractor = pipeline(\"summarization\", model=\"philschmid/bart-large-cnn-samsum\", device=device_id)"
+      },
+      {
+        "line": 159,
+        "text": "            return extractor(text[:512], max_length=40, min_length=5, do_sample=False)[0]['summary_text']"
+      },
+      {
+        "line": 163,
+        "text": "    if 'LLM_Input_Text' in df_gmap_clean.columns:"
+      },
+      {
+        "line": 165,
+        "text": "        df_gmap_clean['LLM_Input_Text'] = df_gmap_clean['LLM_Input_Text'].progress_apply(clean_text_with_ai)"
+      },
+      {
+        "line": 167,
+        "text": "    if 'LLM_Input_Text' in df_foody_clean.columns:"
+      },
+      {
+        "line": 169,
+        "text": "        df_foody_clean['LLM_Input_Text'] = df_foody_clean['LLM_Input_Text'].progress_apply(clean_text_with_ai)"
+      }
+    ],
+    "executed": false,
+    "historical_execution_proven": false
+  },
+  {
+    "path": "D:\\poi_urban\\dataset\\processed\\fix_coords_ggmap.py",
+    "sha256": "36b17bdc119264d060d39b90703b13016c715f4cb10978aa1c032e7e9d138140",
+    "static_excerpts": [
+      {
+        "line": 66,
+        "text": "            location = geolocator.geocode(addr, timeout=10)"
+      }
+    ],
+    "executed": false,
+    "historical_execution_proven": false
+  },
+  {
+    "path": "D:\\poi_urban\\dataset\\raw\\crawl_danang_ggmap_1.py",
+    "sha256": "7e0f88414def753175269c2438fcedf4d40a2e631b72ab42d6a148b28af65eb4",
+    "static_excerpts": [
+      {
+        "line": 157,
+        "text": "def parse_place_full(driver, url, lat_scan, lng_scan):"
+      },
+      {
+        "line": 205,
+        "text": "            \"lat\": lat_scan, \"lng\": lng_scan, \"google_url\": url, \"place_id\": get_place_id(url)"
+      }
+    ],
+    "executed": false,
+    "historical_execution_proven": false
+  },
+  {
+    "path": "D:\\poi_urban\\dataset\\raw\\crawler_foody.py",
+    "sha256": "5f90ea5c487361bc4636c50cef029e1395c34586bc74acca9519db1abd94011b",
+    "static_excerpts": [
+      {
+        "line": 27,
+        "text": "        location = geolocator.geocode(f\"{address}, \u0110\u00e0 N\u1eb5ng, Vi\u1ec7t Nam\", timeout=10)"
+      },
+      {
+        "line": 206,
+        "text": "                                \"RestaurantID\": global_rest_id,"
+      },
+      {
+        "line": 217,
+        "text": "                    \"RestaurantID\": global_rest_id,"
+      }
+    ],
+    "executed": false,
+    "historical_execution_proven": false
+  }
+]
