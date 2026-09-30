@@ -100,3 +100,8 @@ city or platform. Correlated nearby groups and taxonomy uncertainty remain limit
 Final verification: **31/31 PASS**, unittest 3.501 s, process 5.920 s. Source-only audit can be regenerated with `python -B scripts/audit_revision_source.py --output research/revision/source_audit_NEW_ID.json`; existing output paths are refused.
 
 Latest verification supersedes the preceding count: **32/32 PASS**, unittest 3.371 s, process 5.564 s. Stage 2 additionally requires the exact pre-registered target path and SHA-256. Missing pretrained model caches fail before implicit download.
+
+
+## Stage-1 recovery operational patch
+
+Operational recovery supersedes the historical launch instructions above. See recovery/README.md and ../DEVIATION_LOG.md. Use scripts/recover_phase_d_stage1.py --execute only after the patch commit; it never schedules Stage2. This is campaign continuation with an epoch0 technical rerun, not optimizer resumption.

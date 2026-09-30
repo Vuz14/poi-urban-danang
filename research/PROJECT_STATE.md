@@ -8,3 +8,8 @@ Phase B.2 metadata triage and text lineage implemented. Final evidence: revision
 ## Phase B.3
 
 Phase B.3 protocol closure complete, gate CONDITIONAL_PASS under explicit user authorization. Phase D begins only after committed research/phase_d_preregistration.yaml. Main manuscript and graph remain untouched.
+
+
+## Stage-1 recovery operational patch
+
+Operational recovery prepared, not executed:14 verified completed jobs,1 pristine V1/105 retry-1,40 pending. Preregistration a77dee9 preserved. Entry: scripts/recover_phase_d_stage1.py. Old combined launcher disabled; target reporting separate and sealed-manifest gated.

@@ -15,3 +15,8 @@ Added revision/audit_b2.py and metadata audit/read-only split checker scripts wi
 ## Phase B.3
 
 B.3 adds conditional protocol checker, frozen CLIP baseline implementation, text review-span exclusions, matrix orchestrator and fixed aggregate analyzer. Legacy/graph files unchanged. Training checkpoints omit frozen CLIP copies only and verify pinned weights. Earlier B.1/B.2 blocked gate decisions remain historical artifacts.
+
+
+## Stage-1 recovery operational patch
+
+Added revision/recovery.py and source-only/explicit-target wrappers. Runner supports pristine recovery reservations and a mandatory complete-selection manifest for Stage2; old combined launcher disabled. No pipeline/model/loss/config edits. Original source artifacts and receipts remain unchanged.

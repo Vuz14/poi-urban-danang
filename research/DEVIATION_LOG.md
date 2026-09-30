@@ -1,0 +1,13 @@
+# Phase-D operational deviation: source-only technical rerun
+
+Preregistered scientific revision: a77dee9ec70615b9e7d5edd6afac35f95ead78d5. This operational patch is a descendant commit; it does not rewrite or replace that registration. Scientific files, configs, source-selection rule, source split42 and training seeds101-105 remain byte-identical and are checked before recovery.
+
+The original phase_d_20260930_v1_V1_105 run stopped after recorded epoch5. Its checkpoints contain weights and epoch, but omit optimizer, scheduler and RNG state. Exact continuation is unavailable. Checkpoint hashes captured during this recovery are preservation fingerprints, not a claim that a pre-interruption hash existed.
+
+The approved retry is phase_d_20260930_v1_V1_105_retry-1: same V1 config, seed105 and registered source inputs, initialization at epoch0, no checkpoint loading. This is a technical rerun, NOT checkpoint resumption and NOT an additional selected seed. Only retry-1 is eligible for V1/105 in the final selection manifest. The original interrupted attempt is preserved and excluded from selection.
+
+Fourteen completed runs (B0/B1 seeds101-105, V1 seeds101-104) retain every existing artifact. After metadata/config/registry/receipt/checkpoint/full-artifact hash verification, the coordinator skips them. Forty jobs are pending. Machine-readable state and immutable preservation hashes: revision/recovery/campaign_status.json. The old interrupted directory is never written; its interrupted status is external.
+
+Operational behavior: separate source-only coordinator; append-only status snapshots and per-completed-run hash seals; OS file lock released by process death; exclusive final selection manifest and checksum. An incomplete retry is never overwritten or automatically resumed: coordinator stops and requires a separately authorized new attempt. Re-entering the coordinator continues pending jobs and skips verified completed jobs. It does not promise exact continuation of an interrupted optimizer.
+
+Stage2 is a separate explicit command. Both its wrapper and run_experiment.py require all55 registered source selections and a matching immutable selection manifest. Mixed original/recovery code revisions are permitted only with identical pinned scientific implementation and inputs. No Stage2 command was invoked during this patch. No training was launched. Existing original outputs, legacy source, graphs, manuscript and datasets were not changed.

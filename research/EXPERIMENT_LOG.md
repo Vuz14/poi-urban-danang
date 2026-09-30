@@ -21,3 +21,8 @@ Final B.2 verification: 61 synthetic tests PASS (45.841 s unittest), research/re
 ## Phase B.3
 
 B.3 pretraining validation:67 synthetic tests PASS (3.954s), verification/20260930T084622_846329Z. Synthetic cached V4/B1 forwards PASS with source-only guard. No training or target model execution before preregistration commit. Authorized next command: python -B scripts/run_phase_d_matrix.py --campaign-id phase_d_20260930_v1. Per-run unique outputs, command/config/seed/revision/env/stdout/stderr/metrics and campaign interpretation are recorded.
+
+
+## Stage-1 recovery patch verification
+
+No training/target evaluation executed. Full synthetic command: D:/poi_urban/venv/Scripts/python.exe -B -m unittest discover -s tests/revision -p test*.py -v. 76 tests PASS (24.817s); evidence research/revision/recovery/verification. Read-only recovery inspection verifies14 completed artifact trees, the interrupted attempt,55 scientific file pins against a77dee9 and9,679 observed source assets. V1/105 retry-1 exists empty. Forty jobs remain pending.

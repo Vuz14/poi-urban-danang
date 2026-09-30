@@ -1,0 +1,10 @@
+{
+  "completed": 14,
+  "retry_planned": 1,
+  "pending": 40,
+  "interrupted": 1,
+  "preregistration_commit": "a77dee9ec70615b9e7d5edd6afac35f95ead78d5",
+  "scientific_files_identical_to_preregistration": 55,
+  "original_receipts_and_selected_checkpoint_hashes_verified": true,
+  "no_training_started": true
+}

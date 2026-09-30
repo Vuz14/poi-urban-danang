@@ -1,0 +1,24 @@
+{
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/revision",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 35.92904980000003,
+  "scope": "synthetic tests only; no real target access or model training",
+  "code_hashes": {
+    "revision\\recovery.py": "9240000c04737fa6aa3fbeab82a885d6dcbab00e17e2acad93f352b2603c6bbb",
+    "scripts\\run_experiment.py": "34df4cd7623398479ff36fbddb2929108266b27b5c9f81052ea4d473dfebf4a9",
+    "scripts\\recover_phase_d_stage1.py": "09f9dbef2a51c87188bc6fd9512c330daf4504b5c1170a2ba7e284c77c82ca15",
+    "scripts\\report_phase_d_stage2.py": "54e0d4db30fec9dc96b826213eef28db21355362c0e0626c99991db3642efa31",
+    "tests\\revision\\test_recovery.py": "8ad788e61dc56e3d401e880a18b17109c59e7b0dad3920627d38993b1a729fda"
+  }
+}

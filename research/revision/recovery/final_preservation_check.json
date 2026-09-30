@@ -1,0 +1,16 @@
+{
+  "original14_full_artifact_hashes_unchanged": true,
+  "interrupted_V1_105_full_artifact_hashes_unchanged": true,
+  "retry1_empty": true,
+  "scientific_fingerprints_match_preregistration": true,
+  "source_asset_hashes_verified": 9679,
+  "training_started": false,
+  "target_data_accessed": false,
+  "test_count": 76,
+  "tests_passed": 76,
+  "jobs": {
+    "complete": 14,
+    "retry_planned": 1,
+    "pending": 40
+  }
+}

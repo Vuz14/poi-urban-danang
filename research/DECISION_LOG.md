@@ -15,3 +15,8 @@ Phase B.2 freezes triage bins exact,(0,5],(5,10],(10,25],(25,50],>50 m. <=50m de
 ## Phase B.3
 
 User-approved Phase B.3 supersedes exhaustive human approvals. CONDITIONAL_PASS permits Phase D using rule-based strict primary/strict+broad sensitivity, unresolved proximity disclosure, native-audit split isolation, seven target-review exclusions and no raw release. Commit preregistration before any training. B0/B1 are fixed controls (epoch0, validation loss null), not trainable checkpoints. All source selections precede target reporting.
+
+
+## Stage-1 recovery operational patch
+
+User-approved operational exception: V1/105 interrupted after epoch5 is preserved; missing optimizer/scheduler/RNG state prevents exact continuation. New retry-1 starts epoch0 with identical science,config,seed and source inputs. Skip14 immutable completions after hashes; no automatic additional retry. Stage2 separated and requires all55 selections. See DEVIATION_LOG.md.
