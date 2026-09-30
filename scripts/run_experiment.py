@@ -20,7 +20,15 @@ os.environ.setdefault('CUBLAS_WORKSPACE_CONFIG',':4096:8')
 from revision.data import check_data_gate,sha256
 
 class Tee:
-    def __init__(self,*streams): self.streams=streams
+    def __init__(self,*streams):
+        if not streams: raise ValueError('Tee requires a primary stream')
+        self.streams=streams
+    def __getattr__(self,name):
+        # Preserve primary stream capabilities (fileno, encoding, errors, etc.).
+        return getattr(object.__getattribute__(self,'streams')[0],name)
+    def isatty(self):
+        try: return bool(self.streams[0].isatty())
+        except (AttributeError,OSError,ValueError,TypeError): return False
     def write(self,text):
         for stream in self.streams: stream.write(text); stream.flush()
         return len(text)
@@ -61,9 +69,9 @@ def main():
         run=ROOT/'results/revision'/args.run_id
         recovery_job=None
         if args.recovery_plan:
-            from revision.recovery import PLAN,read,verify_protocol,committed_operational_revision
+            from revision.recovery import PLAN,read,verify_protocol,committed_operational_revision,effective_plan
             if args.recovery_plan.resolve()!=(ROOT/PLAN).resolve():p.error('Unregistered recovery plan')
-            plan=read(ROOT/PLAN);verify_protocol(ROOT,plan);committed_operational_revision(ROOT)
+            plan=effective_plan(ROOT,read(ROOT/PLAN));verify_protocol(ROOT,plan);committed_operational_revision(ROOT)
             recovery_job=next((x for x in plan['jobs'] if (ROOT/x['run_dir']).resolve()==run.resolve()),None)
             if not recovery_job or recovery_job.get('immutable_artifacts') or recovery_job['config']!=args.config or recovery_job['seed']!=args.seed:p.error('Recovery job fingerprint mismatch')
             spec=read(ROOT/'research/phase_d_preregistration.yaml')
@@ -82,7 +90,7 @@ def main():
     metadata={'command':sys.argv,'code_revision':revision,'config':config,'registry':registry,'seed':args.seed if args.stage=='stage1' else None,'python':sys.version,'platform':platform.platform(),'packages':{name:importlib.metadata.version(name) for name in ('torch','torchvision','transformers','numpy','pandas','scikit-learn','Pillow')},'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'registry_sha256':sha256(ROOT/'configs/revision/registry.json')}
     if args.stage=='stage1' and args.recovery_plan:
         with (run/'recovery_provenance.json').open('x',encoding='utf-8') as f:
-            json.dump({'job_key':recovery_job['key'],'retry_of':recovery_job.get('retry_of'),'plan_sha256':sha256(ROOT/PLAN),'operational_commit':revision,'preregistration_commit':plan['preregistration_commit'],'initial_epoch':0,'checkpoint_loaded':False,'reason':'technical rerun after interruption' if recovery_job.get('retry_of') else 'pending source job'},f,indent=2)
+            json.dump({'job_key':recovery_job['key'],'retry_of':recovery_job.get('retry_of'),'plan_sha256':sha256(ROOT/PLAN),'attempt_extension_sha256':plan.get('_attempt_extension_sha256'),'operational_commit':revision,'preregistration_commit':plan['preregistration_commit'],'initial_epoch':0,'checkpoint_loaded':False,'reason':recovery_job.get('retry_reason','technical rerun after interruption' if recovery_job.get('retry_of') else 'pending source job')},f,indent=2)
     with (run/(args.stage+'_metadata.json')).open('x',encoding='utf-8') as f: json.dump(metadata,f,indent=2)
     with (run/(args.stage+'_stdout.log')).open('x',encoding='utf-8') as out,(run/(args.stage+'_stderr.log')).open('x',encoding='utf-8') as err:
         with contextlib.redirect_stdout(Tee(sys.stdout,out)),contextlib.redirect_stderr(Tee(sys.stderr,err)):

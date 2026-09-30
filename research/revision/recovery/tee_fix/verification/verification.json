@@ -1,0 +1,22 @@
+{
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/revision",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 15.618689500000983,
+  "scope": "Synthetic fixtures and pre-spawn-blocked guard probes only. No actual training or target evaluation.",
+  "code_hashes": {
+    "revision/recovery.py": "54639d046109fcbd8cdc3324ace25829565402a4003cd1df5335ab209345cffe",
+    "scripts/run_experiment.py": "643c2699453f5ca70e4073dfea8cb5934d678418e9530ccb0c7572975af9e906",
+    "tests/revision/test_tee_recovery.py": "7738d0f8481f3c366ece538095173628994044c0369b95f9a9fd1173a2dd0f93"
+  }
+}

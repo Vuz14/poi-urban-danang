@@ -16,3 +16,8 @@ Stage2 is a separate explicit command. Both its wrapper and run_experiment.py re
 ## Windows coordinator pre-spawn block
 
 After recovery patch7f40806, valid Stage1 launch was rejected because Windows audit args were a serialized string with executable=None, while the hook required list/tuple. Retry-1 is still empty: classify this as pre_spawn_blocked, not an interrupted training attempt. Preserve both runtime status snapshots and all14 completed seals; do not allocate retry-2. Semantic executable/runner/stage/flag validation replaces the literal predicate. The next explicit coordinator launch reuses the empty planned retry-1. No scientific protocol change. Details: revision/recovery/windows_launch_fix/README.md.
+
+
+## V2/101 pre-training logging compatibility failure
+
+V1/105 retry-1 completed and is preserved. V2/101 failed during model initialization because Tee lacked isatty(), before any recorded epoch or checkpoint. Classification: pre_training_logging_compatibility_failure. The old V2 attempt remains immutable. Authorized V2/101 retry-1 starts epoch0 with identical configV2, seed101, split42 and source inputs; no checkpoint is loaded. Only stream compatibility and operational attempt routing change. An append-only attempt_extension.json preserves the original base-plan hash and old receipt provenance. No training started during the fix.

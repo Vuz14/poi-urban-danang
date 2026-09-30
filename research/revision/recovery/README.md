@@ -33,3 +33,5 @@ The manifest does not exist until all55 source selections pass. It is exclusivel
 See research/DEVIATION_LOG.md for the interruption and rerun disclosure. No training launched by the patch.
 
 Windows launch fix: see windows_launch_fix/README.md. The recorded empty retry-1 is pre_spawn_blocked and keeps its identity. The command above is unchanged; launch validation now handles Windows serialized audit arguments.
+
+Tee compatibility update: see tee_fix/README.md and tee_fix/attempt_extension.json. V1/105 retry-1 is complete; V2/101 initialization failed before training and is preserved. The effective plan schedules V2/101 retry-1 from epoch0 without rewriting the base campaign manifest.

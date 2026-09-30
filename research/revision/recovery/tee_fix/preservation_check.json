@@ -1,0 +1,16 @@
+{
+  "states": {
+    "complete": 15,
+    "retry_planned": 1,
+    "pending": 39
+  },
+  "all_completed_artifacts_verified": true,
+  "failed_attempt_artifacts_verified": true,
+  "prior_runtime_files_unchanged": true,
+  "base_plan_hash_unchanged": true,
+  "scientific_fingerprints_unchanged": true,
+  "new_V2_retry_empty": true,
+  "tests_passed": 93,
+  "training_started": false,
+  "stage2_invoked": false
+}

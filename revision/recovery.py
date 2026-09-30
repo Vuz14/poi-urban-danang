@@ -34,6 +34,28 @@ def verify_files(root,hashes):
         p=confined(root,rel)
         if not p.is_file() or sha(p)!=digest:raise ValueError('Fingerprint mismatch: '+str(p))
 
+def effective_plan(root,plan):
+    """Apply the explicitly approved V2 logging-failure retry without rewriting base plan."""
+    extension=Path(root)/'research/revision/recovery/tee_fix/attempt_extension.json'
+    if not extension.is_file():return plan
+    if plan.get('_attempt_extension_sha256'):
+        if plan['_attempt_extension_sha256']!=sha(extension):raise ValueError('Attempt extension changed')
+        return plan
+    import copy
+    extra=read(extension)
+    if extra['base_plan_sha256']!=sha(Path(root)/PLAN):raise ValueError('Base recovery plan changed')
+    result=copy.deepcopy(plan)
+    for entry in extra['preserved_runs']:
+        verify_files(confined(root,entry['run_dir']),entry['artifacts'])
+    retry=extra['retry'];matches=[j for j in result['jobs'] if j['key']==retry['job_key']]
+    if len(matches)!=1 or matches[0]['run_dir']!=retry['retry_of'] or matches[0].get('immutable_artifacts'):raise ValueError('Invalid approved retry')
+    failed=next(x for x in extra['preserved_runs'] if x['run_dir']==retry['retry_of'])
+    result['interrupted_runs'].append({'run_dir':failed['run_dir'],'immutable_artifacts':failed['artifacts'],'status':'pre_training_logging_compatibility_failure'})
+    matches[0].update(run_dir=retry['run_dir'],retry_of=retry['retry_of'],initial_epoch=0,load_old_checkpoint=False,status='retry_planned',attempt_extension_required=True,retry_reason='technical rerun after pre-training logging-compatibility failure')
+    result['_attempt_extension_sha256']=sha(extension)
+    return result
+
+
 def verify_protocol(root,plan):
     if plan['preregistration_commit']!=BASE:raise ValueError('Unexpected registration')
     verify_files(root,plan['scientific_fingerprint'])
@@ -60,6 +82,7 @@ def verify_job(root,job,plan):
     if not job.get('immutable_artifacts'):
         provenance=read(d/'recovery_provenance.json')
         if provenance['plan_sha256']!=sha(Path(root)/PLAN) or provenance['job_key']!=job['key']:raise ValueError('Missing recovery provenance')
+        if job.get('attempt_extension_required') and provenance.get('attempt_extension_sha256')!=plan.get('_attempt_extension_sha256'):raise ValueError('Retry extension provenance mismatch')
         if provenance['operational_commit']!=meta['code_revision']:raise ValueError('Operational revision mismatch')
         if provenance.get('retry_of')!=job.get('retry_of') or provenance.get('initial_epoch')!=0 or provenance.get('checkpoint_loaded') is not False:raise ValueError('Not a pristine technical rerun')
     cp=confined(d,rec['checkpoint'])
@@ -71,6 +94,7 @@ def verify_job(root,job,plan):
     return {'key':job['key'],'run_dir':job['run_dir'],'receipt_sha256':sha(d/'selection.json'),'checkpoint':rec['checkpoint'],'checkpoint_sha256':rec['checkpoint_sha256'],'metadata_sha256':sha(d/'stage1_metadata.json'),'config_sha256':sha(Path(root)/'configs/revision'/(job['config']+'.json')),'source_revision':meta['code_revision']}
 
 def inspect(root,plan):
+    plan=effective_plan(root,plan)
     verify_protocol(root,plan)
     for old in plan['interrupted_runs']:
         d=confined(root,old['run_dir']);verify_files(d,old['immutable_artifacts'])
@@ -142,7 +166,7 @@ def validate_stage1_spawn(executable,args,cwd,root=None):
     spec=read(root/'research/phase_d_preregistration.yaml')
     for flag,key in [('--image-dir','source_images'),('--geometry-dir','source_geometry')]:
         if resolved(options[flag])!=resolved(spec['paths'][key]):raise PermissionError('Only registered source asset paths permitted')
-    plan=read(root/PLAN)
+    plan=effective_plan(root,read(root/PLAN))
     matching=[j for j in plan['jobs'] if Path(j['run_dir']).name==options['--run-id'] and j['config']==options['--config'] and str(j['seed'])==options['--seed']]
     if len(matching)!=1 or matching[0].get('immutable_artifacts'):raise PermissionError('Not a pending registered config/seed attempt')
     return argv
@@ -186,6 +210,7 @@ def command(job,spec):
     return [sys.executable,'-B','scripts/run_experiment.py','stage1','--config',job['config'],'--seed',str(job['seed']),'--run-id',Path(job['run_dir']).name,'--image-dir',spec['paths']['source_images'],'--geometry-dir',spec['paths']['source_geometry'],'--recovery-plan',PLAN]
 
 def coordinate(root,plan,execute=subprocess.run):
+    plan=effective_plan(root,plan)
     runtime=confined(root,plan['runtime_dir']);spec=read(Path(root)/'research/phase_d_preregistration.yaml')
     with campaign_lock(runtime),coordinator_guard([spec['paths']['target_csv'],spec['paths']['target_images'],spec['paths']['target_geometry']]):
         states=inspect(root,plan)
@@ -208,7 +233,7 @@ def coordinate(root,plan,execute=subprocess.run):
             seal=runtime/'completed'/(job['key']+'.json')
             if not seal.exists():create(seal,{'selection':selection,'artifacts':files(confined(root,job['run_dir']))})
         states=inspect(root,plan)
-        payload={'preregistration_commit':BASE,'plan_sha256':sha(Path(root)/PLAN),'scientific_fingerprint':plan['scientific_fingerprint'],'selections':[x['selection'] for x in states]}
+        payload={'preregistration_commit':BASE,'plan_sha256':sha(Path(root)/PLAN),'attempt_extension_sha256':plan.get('_attempt_extension_sha256'),'scientific_fingerprint':plan['scientific_fingerprint'],'selections':[x['selection'] for x in states]}
         manifest=runtime/'selection_manifest.json'
         if manifest.exists():
             if read(manifest)!=payload:raise ValueError('Selection manifest changed')
@@ -222,12 +247,13 @@ def coordinate(root,plan,execute=subprocess.run):
         return payload
 
 def require_selection_manifest(root,manifest,run_dir=None):
-    plan=read(Path(root)/PLAN);expected=confined(root,plan['runtime_dir'])/'selection_manifest.json'
+    plan=effective_plan(root,read(Path(root)/PLAN));expected=confined(root,plan['runtime_dir'])/'selection_manifest.json'
     if Path(manifest).resolve()!=expected:raise ValueError('Unregistered selection manifest')
     if not expected.is_file() or expected.with_suffix('.sha256').read_text().strip()!=sha(expected):raise ValueError('Missing/invalid immutable selection manifest')
     states=inspect(root,plan)
     if len(states)!=55 or any(x['status']!='complete' for x in states):raise ValueError('All 55 source selections required')
     value=read(expected)
+    if value.get('attempt_extension_sha256')!=plan.get('_attempt_extension_sha256'):raise ValueError('Attempt extension seal mismatch')
     if value['plan_sha256']!=sha(Path(root)/PLAN) or value['scientific_fingerprint']!=plan['scientific_fingerprint'] or value['selections']!=[x['selection'] for x in states]:raise ValueError('Selection fingerprint mismatch')
     if run_dir is not None and str(Path(run_dir).resolve()) not in {str(confined(root,x['run_dir'])) for x in value['selections']}:raise ValueError('Run not selected')
     return value

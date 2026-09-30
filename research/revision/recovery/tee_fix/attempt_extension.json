@@ -1,0 +1,49 @@
+{
+  "classification": "pre_training_logging_compatibility_failure",
+  "base_plan_sha256": "46cdcd207fdae877d57aec05f8456d2f81a9230fa8c809fffb72e2cb2c0a9f80",
+  "preserved_runs": [
+    {
+      "run_dir": "results/revision/phase_d_20260930_v1_V1_105_retry-1",
+      "classification": "completed",
+      "artifacts": {
+        "checkpoint_epoch_001.pt": "cb9a1fe37873620bfda84ce0d3f36c52ef6501dcfbc2e989626140af89664ffb",
+        "checkpoint_epoch_002.pt": "ed5edabc0d4d3dfa5f9384225495c09f5465b229198185d5984226ad862d7b55",
+        "checkpoint_epoch_003.pt": "6be2927ae5e5ab5779e4ae203f73f9302579a8478c6813f99867a8195a3d5085",
+        "checkpoint_epoch_004.pt": "0a7998b2c214cfa620196e458b5bd08a95c94c92750e5b832238e14c27e334da",
+        "checkpoint_epoch_005.pt": "2c3233595007aa1f0ef450e0d61fcc05618c7b06943b3406d3016bf58f93beb6",
+        "checkpoint_epoch_007.pt": "72e278eb950ca003482834cd2c981f22fe8a20759cac1bbc6b284c2ab70e78b5",
+        "checkpoint_epoch_009.pt": "f0a0a12215f93effbf496958d184b663cf6792819a30b71f8e895290737a121a",
+        "checkpoint_epoch_010.pt": "0fed0b9902160f4dc8aca4d1f11cb27d502bf92ebe8b614b9ec91a33e497776d",
+        "history.json": "ea375b3a94141869fc7cda6b92a547f0c786b193f18a49573ee75a1e5b1534fb",
+        "image_failures.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "recovery_provenance.json": "dd8fa765b9643465e355acf9798e974cf9c9cd04a1d74f4506f8c6f7a15f73dd",
+        "selection.json": "b18be02775fb88ba4f90987c0818898dafed39a42fcfff847a9ae6ce260599f5",
+        "source_asset_hashes.json": "6d74c87d4c303ffb7bb0e24d6e3294ca1520c8c25be3be259fec9aa7b14fb048",
+        "source_inputs.json": "25bb1071a00422632ad0e78808dc868161c433b3377bf3e49bf341cac1f7481d",
+        "stage1_metadata.json": "0dfe3eb41ceb85cb5d86bbf328ed8381ec80b22a49e20e6e8806dafb858d3ec2",
+        "stage1_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stage1_stdout.log": "45d9146cf57d059ac0af56bf67db8a546b049146b305144331b0723a1b3d1385"
+      }
+    },
+    {
+      "run_dir": "results/revision/phase_d_20260930_v1_V2_101",
+      "classification": "pre_training_logging_compatibility_failure",
+      "artifacts": {
+        "recovery_provenance.json": "7688fa0078363fa664b9f362ffa74935397d58c48f84c5d8967b0f311fe359ce",
+        "source_inputs.json": "25bb1071a00422632ad0e78808dc868161c433b3377bf3e49bf341cac1f7481d",
+        "stage1_metadata.json": "d8d3e02d75b09d9e523937c6b18a54c600f00f3ec04f68cfd73791e47a7229da",
+        "stage1_stderr.log": "24b6770af8ab5ee850351ffb57f2bf280178aa76205cd95ab42c7bd1b4a5c5b0",
+        "stage1_stdout.log": "640146ea9aa1a0a1bb0281fd557f76e9ae74e6ef49a711b02afafd2ad09ae76b"
+      }
+    }
+  ],
+  "retry": {
+    "job_key": "V2_101",
+    "retry_of": "results/revision/phase_d_20260930_v1_V2_101",
+    "run_dir": "results/revision/phase_d_20260930_v1_V2_101_retry-1",
+    "initial_epoch": 0,
+    "checkpoint_loaded": false
+  },
+  "evidence": "stderr stack fails in model initialization at Transformers loading report sys.stdout.isatty; no epoch output, checkpoint or selection receipt",
+  "policy": "No change to base plan hash or completed provenance; retry is technical rerun with same preregistered config/seed/source split"
+}

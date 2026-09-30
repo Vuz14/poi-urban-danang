@@ -31,3 +31,8 @@ No training/target evaluation executed. Full synthetic command: D:/poi_urban/ven
 ## Windows Stage-1 launch guard fix
 
 No experiment executed. Captured Windows subprocess audit args (executable=None, serialized str) and blocked the probe before OS spawn. Semantic validation tested with Windows paths/quoting and negative Stage2/target/shell cases. Full synthetic suite85/85 PASS in44.863s; evidence research/revision/recovery/windows_launch_fix/verification. Read-only inspection:14 complete,1 pre_spawn_blocked empty retry-1,40 pending. Existing17 runtime files, original completed/interrupted artifacts and scientific/input hashes unchanged. Training remains stopped.
+
+
+## Tee/stdout compatibility fix
+
+No experiment executed. Mocked Transformers-style stdout.isatty tests cover TTY/non-TTY/unsupported streams, attribute forwarding, write/flush and stderr logging. Full synthetic suite93/93 PASS in11.364s, evidence research/revision/recovery/tee_fix/verification. Source-only and Stage2 denial tests still pass. Read-only verification:15 completed,1 planned V2/101 retry-1,39 pending; all original completed/failed artifacts and runtime hashes unchanged. V2 failed before any epoch; new retry stays empty. Base recovery plan and preregistration unchanged.
