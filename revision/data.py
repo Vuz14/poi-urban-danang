@@ -32,6 +32,10 @@ def load_rows(path, platform, mapping, source_only=False):
                 target_map[x['raw_label']]=x['canonical_group'];target_types[x['raw_label']]=x['mapping_type']
     with Path(path).open(encoding='utf-8-sig',newline='') as f:
         raw=list(csv.DictReader(f))
+    excluded_reviews=set()
+    policy=Path(mapping).with_name('text_exclusions.json')
+    if platform=='foody' and policy.is_file():
+        excluded_reviews=set(json.loads(policy.read_text())['excluded_review_record_ids'])
     result=[]; seen=set(); voids=0
     for row in raw:
         if 'void' in row.get('Source','').casefold():
@@ -48,7 +52,7 @@ def load_rows(path, platform, mapping, source_only=False):
         label=mapped['canonical_group'] if platform=='google_maps' and mapped else target_map.get(raw_label,'UNRESOLVED') if platform!='google_maps' else 'UNRESOLVED'
         if label in ('unmapped','UNRESOLVED',''):label='UNRESOLVED'
         # Reconstruct allowlisted spans; label values cannot influence model text.
-        model_text,text_audit=build_model_text(row)
+        model_text,text_audit=build_model_text(row,excluded_fields=('reviews',) if eid in excluded_reviews else ())
         result.append({**identity,'entity_id':eid,'coords':(float(row['Lat']),float(row['Lon'])),'label':label,'raw_label':raw_label,'mapping_type':mapped['mapping_type'] if platform=='google_maps' and mapped else target_types.get(raw_label,'fallback'),'text':model_text,'text_audit':text_audit,'image_key':row.get('Global_ID','') if platform=='google_maps' else row.get('RestaurantID',''),'geometry_key':row.get('Global_ID','')})
     return result, {'total_rows':len(raw),'real_pois':len(result),'excluded_voids':voids,'csv_sha256':sha256(path)}
 
@@ -61,6 +65,9 @@ def check_data_gate(root):
     root=Path(root)
     gate=json.loads((root/'research/revision/data_gate.json').read_text(encoding='utf-8'))
     registry=json.loads((root/'configs/revision/registry.json').read_text(encoding='utf-8'))
+    if gate.get('policy_version')=='conditional_b3_v1':
+        from revision.protocol_b3 import conditional_gate
+        return conditional_gate(root,gate,registry)
     failures=[name for name,ok in gate['checks'].items() if ok is not True]
     for name,ok in gate['checks'].items():
         if ok is not True:continue

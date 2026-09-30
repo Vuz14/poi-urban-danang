@@ -35,6 +35,11 @@ def validate_fixed(model, group_model, evaluate_fn, seed=4242):
 
 def _models(config, registry, device):
     import torch
+    pinned=json.loads((Path(__file__).resolve().parents[1]/'research/revision/phase_b3/pretrained_weights.json').read_text())
+    if any(sha256(path)!=digest for path,digest in pinned.items()):raise ValueError('Pretrained cache changed')
+    if 'baseline' in config['switches']:
+        from revision.baselines import FrozenClipBaseline
+        return FrozenClipBaseline(config['switches']['baseline']).to(device),torch.nn.Identity().to(device)
     from revision.encoder import MaskedMultimodalEncoder
     from src.models.building_group import BuildingGroupEncoder
     from torchvision.models import ResNet50_Weights
@@ -49,8 +54,6 @@ def _models(config, registry, device):
     switches=config['switches']
     if switches.get('version',1) in (2,3,4) and not Path(_resolve_clip_source()).is_dir():
         raise FileNotFoundError('Pre-cache and review CLIP model snapshot before experiments')
-    if 'baseline' in switches:
-        raise ValueError('B0/B1 configs are registered only; no Phase D baseline execution in Phase B')
     model=MaskedMultimodalEncoder(registry['training']['embedding_dim'],switches['version'],switches.get('modality_dropout',registry['training']['modality_dropout']),switches.get('fusion','gated')).to(device)
     if hasattr(model,'clip_model'):
         for p in model.clip_model.parameters(): p.requires_grad=False
@@ -61,7 +64,7 @@ def _models(config, registry, device):
 
 def _aggregate(features, rows, group, switches):
     import torch
-    if switches.get('group_encoder')=='mean':
+    if switches.get('group_encoder')=='mean' or 'baseline' in switches:
         return features.mean(0,keepdim=True)
     distances=torch.tensor([[haversine(a['coords'],b['coords']) for b in rows] for a in rows],dtype=features.dtype,device=features.device)
     if switches.get('distance_bias') is False:
@@ -117,6 +120,7 @@ def _epoch(rows, groups, model, group_model, config, registry, image_dir, geom_d
 def stage1(root, config, registry, seed, run_dir, image_dir, geom_dir):
     import torch
     import numpy as np
+    torch.set_num_threads(4)
     with source_only():
         failures=check_data_gate(root)
         if failures: raise RuntimeError('DATA GATE BLOCKED: '+'; '.join(failures))
@@ -130,6 +134,13 @@ def stage1(root, config, registry, seed, run_dir, image_dir, geom_dir):
         train_groups=build_groups(train,registry['grouping']['group_size']); val_groups=build_groups(val,registry['grouping']['group_size'])
         run_dir=Path(run_dir)
         (run_dir/'source_inputs.json').write_text(json.dumps({'audit':audit,'train_ids':[x['entity_id'] for x in train],'val_ids':[x['entity_id'] for x in val],'train_groups':train_groups,'val_groups':val_groups},indent=2),encoding='utf-8')
+        if 'baseline' in config['switches']:
+            checkpoint=run_dir/'fixed_baseline.pt'
+            torch.save({'baseline':config['switches']['baseline']},checkpoint)
+            receipt={'stage':'source_only_complete','seed':seed,'config':config,'selected':{'epoch':0,'source_val_loss':None,'selection':'fixed pretrained baseline; no optimization/checkpoint search'},'checkpoint':checkpoint.name,'checkpoint_sha256':sha256(checkpoint),'registry_sha256':sha256(Path(root)/'configs/revision/registry.json'),'mapping_sha256':sha256(Path(root)/registry['mapping']),'target_mapping_sha256':sha256(Path(root)/registry['target_mapping']),'source_audit':audit,'target_opened':False}
+            (run_dir/'selection.json').write_text(json.dumps(receipt,indent=2),encoding='utf-8')
+            print(json.dumps(receipt['selected']),flush=True)
+            return receipt
         device='cuda' if torch.cuda.is_available() else 'cpu'; model,group=_models(config,registry,device)
         cfg=registry['training']; lr=cfg['lr']
         params=[{'params':model.resnet.parameters(),'lr':lr*.1},{'params':group.parameters(),'lr':lr}]
@@ -146,7 +157,7 @@ def stage1(root, config, registry, seed, run_dir, image_dir, geom_dir):
             if val_loss<best:
                 best=val_loss; checkpoint=run_dir/f'checkpoint_epoch_{epoch:03d}.pt'
                 if checkpoint.exists(): raise FileExistsError(checkpoint)
-                torch.save({'model':model.state_dict(),'group':group.state_dict(),'epoch':epoch},checkpoint)
+                torch.save({'model':{k:v for k,v in model.state_dict().items() if not k.startswith('clip_model.')},'group':group.state_dict(),'epoch':epoch,'frozen_clip_omitted':True},checkpoint)
             print(json.dumps(history[-1]),flush=True)
         selected=select_checkpoint(history)
         (run_dir/'source_asset_hashes.json').write_text(json.dumps(asset_hashes,indent=2),encoding='utf-8')
@@ -165,6 +176,7 @@ def reserve_target_report(run_dir, checkpoint_sha256):
 def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
     import torch
     import torch.nn.functional as F
+    torch.set_num_threads(4)
     from revision.metrics import evaluate,persist
     from revision.statistics import bootstrap_report
     failures=check_data_gate(root)
@@ -182,7 +194,11 @@ def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
     device='cuda' if torch.cuda.is_available() else 'cpu'
     model,group=_models(receipt['config'],registry,device)
     state=torch.load(checkpoint,map_location=device,weights_only=True)
-    model.load_state_dict(state['model']); group.load_state_dict(state['group']); model.eval(); group.eval()
+    if 'baseline' not in receipt['config']['switches']:
+        incompatible=model.load_state_dict(state['model'],strict=False)
+        if incompatible.unexpected_keys or any(not k.startswith('clip_model.') for k in incompatible.missing_keys):raise ValueError('Checkpoint missing non-CLIP state')
+        group.load_state_dict(state['group'])
+    model.eval(); group.eval()
     rows,audit=load_rows(target_csv,'foody',Path(root)/registry['mapping'])
     groups=build_groups(rows,registry['grouping']['group_size']); lookup={x['entity_id']:x for x in rows}; embeddings={}; errors=[]; asset_hashes={}
     with torch.no_grad():
@@ -194,7 +210,7 @@ def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
             embeddings[g['group_id']]=F.normalize(_aggregate(features,members,group,receipt['config']['switches']),dim=-1).squeeze(0).cpu().tolist()
     # The primary output is STRICT. Wider taxonomy results are explicit sensitivities.
     summaries={}
-    for stratum,suffix in [('strict','target_report'),('strict_broad','target_report_strict_broad'),('all','target_report_all')]:
+    for stratum,suffix in [('strict','target_report'),('strict_broad','target_report_strict_broad')]:
         cohort=apply_stratum(groups,lookup,stratum)
         report=evaluate(cohort,embeddings,5)
         report['summary']['mapping_stratum']=stratum

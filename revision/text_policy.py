@@ -23,7 +23,7 @@ def forbidden_field_marker(value):
     return re.search(r'\b(?:danh\s+muc|category|canonical[_\s-]*(?:label|group)|evaluation[_\s-]*label|foody[_\s-]*(?:label|category)|taxonomy(?:[_\s-]*mapping)?|mapping[_\s-]*type|source[_\s-]*category|label)\s*[:=]',value) is not None
 
 
-def build_model_text(row):
+def build_model_text(row, excluded_fields=()):
     """Read only template spans; ignore every metadata field, including label values.
 
     Natural venue/category words in a name/review are not removed. Metadata fields
@@ -35,11 +35,13 @@ def build_model_text(row):
     match=PATTERN.fullmatch(raw)
     if not match or any(raw.count(marker)!=1 for marker in (NAME,CATEGORY,PRICE,RATING,REVIEWS)):
         return None,dict(audit,status='unrecognized_or_ambiguous_template',output_sha256=None)
-    fields={k:match[k].strip() for k in ALLOWED}
+    if set(excluded_fields)-set(ALLOWED): raise ValueError('Unknown excluded text field')
+    fields={k:match[k].strip() for k in ALLOWED if k not in excluded_fields}
+    audit['policy_excluded_fields']=list(excluded_fields)
     if any(forbidden_field_marker(value) for value in fields.values()):
         return None,dict(audit,status='metadata_marker_in_allowed_span',output_sha256=None)
-    text='\n'.join(k+': '+fields[k] for k in ALLOWED if fields[k])
-    audit['accepted_fields']=['template.'+k for k in ALLOWED if fields[k]]
+    text='\n'.join(k+': '+fields[k] for k in ALLOWED if fields.get(k))
+    audit['accepted_fields']=['template.'+k for k in ALLOWED if fields.get(k)]
     audit['discarded_category_sha256']=hashlib.sha256(match['discarded_category'].encode()).hexdigest()
     return text or None,dict(audit,status='reconstructed' if text else 'empty',output_sha256=hashlib.sha256(text.encode()).hexdigest() if text else None)
 

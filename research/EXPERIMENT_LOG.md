@@ -16,3 +16,8 @@ Phase B.1 metadata-only audit: D:/poi_urban/venv/Scripts/python.exe -B scripts/a
 No experiment performed. Phase B.2 metadata audit commands: python -B scripts/audit_revision_phase_b2.py --run-id audit_20260929_b2 and --run-id audit_20260929_b2_v2. V2 supersedes v1 lineage matching. Source cross-pairs 3,050,652; <=50m unresolved candidates 23,460; no verified links. Raw Foody field content inspected only; no model execution. See phase_b2 reports and regression verification.
 
 Final B.2 verification: 61 synthetic tests PASS (45.841 s unittest), research/revision/verification/20260929T095909_406318Z. Data-gate exit 2 expected; 9 human/provenance checks unresolved. All protected archive/manifest/overlay hashes, audit input hashes, and active worktree status/HEAD match prior evidence. No experimental run.
+
+
+## Phase B.3
+
+B.3 pretraining validation:67 synthetic tests PASS (3.954s), verification/20260930T084622_846329Z. Synthetic cached V4/B1 forwards PASS with source-only guard. No training or target model execution before preregistration commit. Authorized next command: python -B scripts/run_phase_d_matrix.py --campaign-id phase_d_20260930_v1. Per-run unique outputs, command/config/seed/revision/env/stdout/stderr/metrics and campaign interpretation are recorded.

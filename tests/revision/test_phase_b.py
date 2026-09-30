@@ -150,9 +150,9 @@ class BoundaryTests(unittest.TestCase):
         rows=[{'epoch':2,'source_val_loss':.5},{'epoch':1,'source_val_loss':.5},{'epoch':3,'source_val_loss':.8}]
         self.assertEqual(select_checkpoint(rows)['epoch'],1)
         with self.assertRaises(ValueError): select_checkpoint([{'epoch':1,'source_val_loss':float('nan')}])
-    def test_data_gate_remains_blocked(self):
+    def test_conditional_data_gate_under_source_guard(self):
         with source_only(): failures=check_data_gate(ROOT)
-        self.assertTrue(failures)
+        self.assertEqual(failures,[])
 
 class DataFixtureTests(unittest.TestCase):
     def fixture(self, tmp, duplicate=False):

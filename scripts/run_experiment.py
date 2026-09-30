@@ -38,12 +38,12 @@ def main():
     args=p.parse_args()
     failures=check_data_gate(ROOT)
     if args.stage=='data-gate':
-        print(json.dumps({'status':'BLOCKED' if failures else 'PASS','failures':failures},indent=2,ensure_ascii=True)); return 2 if failures else 0
+        print(json.dumps({'status':'BLOCKED' if failures else 'CONDITIONAL_PASS','failures':failures},indent=2,ensure_ascii=True)); return 2 if failures else 0
     if failures: p.error('DATA GATE BLOCKED; no experiment started. Run data-gate for details.')
     if not args.image_dir or not args.geometry_dir: p.error('Explicit image and geometry directories required')
     registry=json.loads((ROOT/'configs/revision/registry.json').read_text())
     revision=subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()
-    status=subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--','revision','scripts/run_experiment.py','configs/revision',registry['mapping'],registry['target_mapping'],'research/revision/data_gate.json','research/revision/phase_b1/clip_preprocessor_config.json'],text=True)
+    status=subprocess.check_output(['git','-C',str(ROOT),'status','--porcelain','--','revision','scripts/run_experiment.py','configs/revision',registry['mapping'],registry['target_mapping'],'research/revision/data_gate.json','research/revision/phase_b1/clip_preprocessor_config.json','research/revision/phase_b3','research/phase_d_preregistration.yaml'],text=True)
     if status.strip(): p.error('Commit reviewed revision code, registry and data gate before experiments')
     overlay=json.loads((ROOT/'research/revision/overlay_provenance.json').read_text())
     for entry in overlay['overlay_files']:
@@ -59,6 +59,8 @@ def main():
         run=args.run_dir.resolve()
         if not run.is_relative_to((ROOT/'results/revision').resolve()): p.error('Run directory must stay inside isolated revision outputs')
         config=None
+        source_metadata=json.loads((run/'stage1_metadata.json').read_text())
+        if source_metadata['code_revision']!=revision:p.error('Code revision changed after source selection')
     metadata={'command':sys.argv,'code_revision':revision,'config':config,'registry':registry,'seed':args.seed if args.stage=='stage1' else None,'python':sys.version,'platform':platform.platform(),'packages':{name:importlib.metadata.version(name) for name in ('torch','torchvision','transformers','numpy','pandas','scikit-learn','Pillow')},'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'registry_sha256':sha256(ROOT/'configs/revision/registry.json')}
     with (run/(args.stage+'_metadata.json')).open('x',encoding='utf-8') as f: json.dump(metadata,f,indent=2)
     with (run/(args.stage+'_stdout.log')).open('x',encoding='utf-8') as out,(run/(args.stage+'_stderr.log')).open('x',encoding='utf-8') as err:

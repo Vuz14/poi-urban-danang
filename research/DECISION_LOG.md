@@ -10,3 +10,8 @@ Phase B.1 (user-approved scope): use Global_ID record identity, with native-ID g
 ## Phase B.2
 
 Phase B.2 freezes triage bins exact,(0,5],(5,10],(10,25],(25,50],>50 m. <=50m defines review candidates only, never training grouping. All 23,460 candidates unresolved; static scan-coordinate assignment is not sufficient to label current pairs as artifacts. Native IDs are audit keys. A verified duplicate crossing any transitive native/verified component blocks split use; no automatic reassignment or row merging. New human review/split-recheck gate remains false.
+
+
+## Phase B.3
+
+User-approved Phase B.3 supersedes exhaustive human approvals. CONDITIONAL_PASS permits Phase D using rule-based strict primary/strict+broad sensitivity, unresolved proximity disclosure, native-audit split isolation, seven target-review exclusions and no raw release. Commit preregistration before any training. B0/B1 are fixed controls (epoch0, validation loss null), not trainable checkpoints. All source selections precede target reporting.

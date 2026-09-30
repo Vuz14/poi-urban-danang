@@ -1,56 +1,32 @@
 {
-  "status": "BLOCKED",
-  "scope": "Phase B.2 metadata triage only; training, target models/retrieval and Phase D remain blocked",
-  "checks": {
-    "record_and_native_group_split_isolation": true,
-    "field_level_text_separation": true,
-    "decoded_asset_preprocessing_and_masks": true,
-    "processed_to_final_lineage_reconciled": true,
-    "synthetic_regressions_pass": true,
-    "audit_excluded_model_and_retrieval_imports": true,
-    "source_mapping_human_review": false,
-    "target_taxonomy_human_review": false,
-    "collection_dates_verified": false,
-    "collection_method_verified": false,
-    "permissions_terms_verified": false,
-    "raw_collection_to_processed_lineage_verified": false,
-    "retained_text_span_origin_verified": false,
-    "coordinate_provenance_verified": false,
-    "coordinate_pair_human_review_and_split_recheck": false
+  "policy_version": "conditional_b3_v1",
+  "status": "CONDITIONAL_PASS",
+  "authorization": "Explicit user Phase B.3 then Phase D approval; exhaustive mapping/pair review no longer required",
+  "conditions": {
+    "no_raw_data_release": true,
+    "native_only_split_isolation": true,
+    "proximity_unresolved": true,
+    "unverified_provenance_disclosed": true
   },
-  "evidence": {
-    "record_and_native_group_split_isolation": {
-      "kind": "automated",
-      "report": "research/revision/phase_b1/automated_gate_evidence.json",
-      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
-    },
-    "field_level_text_separation": {
-      "kind": "automated",
-      "report": "research/revision/phase_b1/automated_gate_evidence.json",
-      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
-    },
-    "decoded_asset_preprocessing_and_masks": {
-      "kind": "automated",
-      "report": "research/revision/phase_b1/automated_gate_evidence.json",
-      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
-    },
-    "processed_to_final_lineage_reconciled": {
-      "kind": "automated",
-      "report": "research/revision/phase_b1/automated_gate_evidence.json",
-      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
-    },
-    "synthetic_regressions_pass": {
-      "kind": "automated",
-      "report": "research/revision/phase_b1/automated_gate_evidence.json",
-      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
-    },
-    "audit_excluded_model_and_retrieval_imports": {
-      "kind": "automated",
-      "report": "research/revision/phase_b1/automated_gate_evidence.json",
-      "sha256": "2577206e3220192264bd1f6730277819d0d5c48cd3f4ba2b35e5e4bf004d721a"
-    }
+  "artifact_hashes": {
+    "configs/revision/registry.json": "3516bf8373a145cf885650a2196683feafb453f6bf17acdb525ecaf7171061da",
+    "research/phase_d_preregistration.yaml": "51b23690020e2c7df0ecbe8e709e50a3065efa03d6c3c022068193fadfb33893",
+    "research/revision/phase_b3/mapping_review_queue.csv": "aba5ccf072b204dd6591023bbe94caa94793ed8183b688e5e32d98b8a9e59500",
+    "research/revision/phase_b3/target_taxonomy_review_queue.csv": "4811f7dd7918c0c0878461511dfc53f37d110b05f41990b8d9479a47bef25acf",
+    "research/revision/phase_b3/text_exclusions.json": "b88e64b97ab64882fbbadef18d4b06530a8867745bfd06f228697a108d5bff28",
+    "research/revision/phase_b3/field_lineage.csv": "3f7d4d1ae67fd9f2970fb8576f3b5a7f6aaf665af4b811549235204e0e1702f0",
+    "research/revision/phase_b3/MAPPING_RULES.md": "4df7a6b6b54739e13264a14ef9c3b4b95c0b7af241f40175100455d3aff0512d",
+    "research/revision/phase_b3/appendix_coordinate_sample.csv": "48e8f2892d1398a692df8f8258ccdc83f6ebb2c9d7ee78fa0307e048649de24d",
+    "research/revision/phase_b3/APPENDIX_SAMPLE.md": "c99679c7e0ca57e58aad4ecc7bd752e96ec42c5a310800301645889f39600d3e",
+    "research/revision/phase_b3/pretrained_weights.json": "8aaccb2430ca5e41713fff3337b8e13dbf0d739e63f525d86b1140da69eb6d10"
   },
-  "unresolved_evidence": "research/revision/phase_b1/unresolved_evidence_checklist.json",
-  "note": "Native-ID duplicates no longer fail row loading: records are retained and audit groups isolated across source splits. Place identities remain unresolved. No mappings auto-approved. B.2 has 23,460 unresolved cross-split <=50m candidates; zero verified duplicate links. Recheck transitive split isolation after human decisions. Local text matches do not verify original collection or generation.",
-  "phase_b2_evidence": "research/revision/phase_b2/README.md"
+  "limitations": [
+    "Rule-based taxonomy, not manually validated; strict primary and strict+broad sensitivity only",
+    "Native IDs are audit/isolation keys, not canonical place identities; proximity-only pairs unresolved",
+    "22,748 exact-coordinate cross-split pairs and full B.2 distance distribution disclosed",
+    "Appendix sample is not complete ground truth",
+    "Unverified original collection dates, methods, terms/permissions and causal text lineage; raw data will not be released",
+    "Seven untraceable target review spans excluded; remaining spans retain earliest confirmed local content stage and hash",
+    "No claim that V4 is superior until fixed multi-seed analysis; null/undefined metrics reported as such"
+  ]
 }

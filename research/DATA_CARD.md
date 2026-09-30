@@ -133,3 +133,8 @@ Full audit artifacts: [Phase B.1 index](revision/phase_b1/README.md).
 ## Phase B.2
 
 Phase B.2 update (supersedes earlier missing-template-source statement): static dataset/processed/preprocessed.py builds Foody text. Google earliest matching text is poi_data_ggmap.csv (1,780 ambiguous native-key associations). Foody raw field/derived-content matches do not establish authentic collection; seven current reviews first match the processed stage and remain unresolved upstream. Source split unchanged, 23,460 cross-split <=50m candidate pairs unresolved. No pair identity automatically approved. Static Google crawler uses scan coordinates, with no verified execution-to-current-row linkage. See revision/phase_b2/TEXT_FIELD_LINEAGE_REPORT.md and COORDINATE_TRIAGE_REPORT.md. Dates, permissions, full causal lineage and human reviews remain unresolved.
+
+
+## Phase B.3
+
+Phase B.3 user-approved conditional research gate: taxonomy is rule-based, versioned and not manually validated. Strict primary; strict+broad sensitivity; weak/fallback excluded primary. Native-ID groups alone define source split isolation; all proximity candidates remain unresolved, with full B.2 distance bins and113-pair stratified appendix sample. Seven untraceable Foody review spans excluded from model text; retained spans have hashes and earliest local content stage in revision/phase_b3/field_lineage.csv. Collection dates/method/terms/permissions and original generation remain unverified limitations. No raw dataset release. This policy supersedes exhaustive-review blocking requirements, not the underlying uncertainties.

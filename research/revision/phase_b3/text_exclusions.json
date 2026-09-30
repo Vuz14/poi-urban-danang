@@ -1,0 +1,14 @@
+{
+  "version": "b3_v1",
+  "excluded_review_record_ids": [
+    "foody:record:foody_1183",
+    "foody:record:foody_15",
+    "foody:record:foody_341",
+    "foody:record:foody_585",
+    "foody:record:foody_687",
+    "foody:record:foody_922",
+    "foody:record:foody_964"
+  ],
+  "reason": "B.2 raw review lineage unresolved; exclude reviews span only, preserve other allowed fields",
+  "no_raw_data_release": true
+}

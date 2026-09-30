@@ -1,6 +1,6 @@
 {
-  "protocol_version": "revision_phase_b1_v1",
-  "status": "preregistered_specification_data_gate_blocked",
+  "protocol_version": "phase_b3_conditional_v1",
+  "status": "preregistered",
   "trainable_seeds": [
     101,
     102,
@@ -64,8 +64,7 @@
   "image_lookup": "canonical, separately named revised protocol; legacy compatibility remains frozen",
   "mapping_strata": [
     "strict",
-    "strict+broad",
-    "all_with_weak_fallback_flagged"
+    "strict+broad"
   ],
   "statistics": {
     "bootstrap_replicates": 10000,
@@ -81,9 +80,9 @@
     "B1": "frozen CLIP 512-d text/image; normalize each observed modality, fixed masked mean then normalize; mean same groups; geometry excluded; no learned projections"
   },
   "data_gate": "research/revision/data_gate.json",
-  "mapping": "research/revision/phase_b1/mapping_review_queue.csv",
+  "mapping": "research/revision/phase_b3/mapping_review_queue.csv",
   "target_access": "separate stage2 only after source-selected receipt; single report; labels for evaluation only",
-  "mapping_stratum_rule": "Primary uses strict mappings only on source supervision and target query/candidate eligibility. Every group member must be strict and mapped for primary retrieval. Target types come from the separately human-reviewed raw target taxonomy table, not the worst source mapping type. Broad/weak/fallback source records remain label-masked spatial context, never primary supervision. Groups remain fixed across sensitivity strata.",
+  "mapping_stratum_rule": "Primary uses strict mappings only on source supervision and target query/candidate eligibility. Every group member must be strict and mapped for primary retrieval. Target types come from the versioned rule-based raw target taxonomy table, not the worst source mapping type. Broad/weak/fallback source records remain label-masked spatial context, never primary supervision. Groups remain fixed across sensitivity strata.",
   "entity_identity": "Platform-scoped Global_ID record identifiers only. Native RestaurantID/Place_id are unverified audit/split-isolation keys, never canonical place identities.",
   "protocol_changes_from_frozen": [
     "canonical image lookup with per-node and per-slot masks",
@@ -91,7 +90,6 @@
     "strict-majority evaluation labels",
     "fixed source-validation augmentation RNG and frozen CLIP evaluation mode",
     "source-only training; one target report",
-    "source split sorted by stable entity ID before seeded stratification",
     "B.1 native-ID audit groups isolated across source splits; distinct Global_ID records retained",
     "B.1 explicit category template segment removed from both source/target model text",
     "B.1 strict-first taxonomy with no auto-approvals",
@@ -103,11 +101,10 @@
     "sha256": "1a0e863d8d1bc0057ae3399b61255dd7d2c2f642abd78cf3b7fee80738c516e8",
     "provenance": "Phase A hash and inherited image audit; not reopened during Phase B"
   },
-  "target_mapping": "research/revision/phase_b1/target_taxonomy_review_queue.csv",
+  "target_mapping": "research/revision/phase_b3/target_taxonomy_review_queue.csv",
   "primary_mapping_stratum": "strict",
   "secondary_mapping_strata": [
-    "strict+broad",
-    "all_with_weak_fallback_flagged"
+    "strict+broad"
   ],
   "source_split_policy": "Global_ID record identity; exact native-ID strings define audit-only isolation groups. Sorted groups assigned via random.Random(42).random()<0.15. All records retained. No category stratification or automatic entity merging.",
   "text_policy": {
@@ -128,7 +125,8 @@
       "mapping_type"
     ],
     "unknown_template": "null and false text mask",
-    "metadata_mutation_invariant": true
+    "metadata_mutation_invariant": true,
+    "excluded_review_policy": "research/revision/phase_b3/text_exclusions.json"
   },
   "image_preprocessing": {
     "photos": "cached CLIP preprocessor JSON, RGB bicubic shortest-side224 center224 normalization",
@@ -141,5 +139,6 @@
     "merge": false,
     "split_isolation_required_for": "duplicate native-ID groups only",
     "limitation": "near-coordinate pairs may cross splits; reported independently, not declared same place"
-  }
+  },
+  "preregistration": "research/phase_d_preregistration.yaml"
 }
