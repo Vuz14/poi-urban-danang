@@ -1,0 +1,13 @@
+{
+  "jobs": {
+    "complete": 14,
+    "pre_spawn_blocked": 1,
+    "pending": 40
+  },
+  "all_original_artifact_hashes_verified": true,
+  "all17_existing_runtime_files_unchanged": true,
+  "retry1_still_empty": true,
+  "scientific_protocol_unchanged": true,
+  "tests_passed": 85,
+  "no_training_or_stage2_execution": true
+}

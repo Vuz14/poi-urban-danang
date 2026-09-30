@@ -1,0 +1,21 @@
+{
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/revision",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 54.85809850000078,
+  "scope": "Synthetic tests only. All allowed subprocess launch probes are stopped by an audit hook before OS process creation. No training or target model execution.",
+  "code_hashes": {
+    "revision/recovery.py": "96c8a6af9a2700c9472ef7c5f79c9df0b774aa90020c009c7f63842c4809c10f",
+    "tests/revision/test_windows_recovery.py": "bce7e17d06e7d0aacea446495d72cc73e139d21c43b7b964018a50729121d0f5"
+  }
+}

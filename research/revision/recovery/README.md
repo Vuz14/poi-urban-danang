@@ -31,3 +31,5 @@ Separate future Stage2 command (not executed by recovery; not executed during th
 The manifest does not exist until all55 source selections pass. It is exclusively created and hash-sealed; later invocations compare rather than overwrite. Every Stage2 CLI call verifies the full manifest before target access and requires its run to be selected. Existing target-attempt markers prohibit automatic repeated reports. The original selection receipts stay unchanged across operational code revisions; compatibility is established with scientific fingerprints, not by editing their recorded commit.
 
 See research/DEVIATION_LOG.md for the interruption and rerun disclosure. No training launched by the patch.
+
+Windows launch fix: see windows_launch_fix/README.md. The recorded empty retry-1 is pre_spawn_blocked and keeps its identity. The command above is unchanged; launch validation now handles Windows serialized audit arguments.

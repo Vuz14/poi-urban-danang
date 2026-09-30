@@ -26,3 +26,8 @@ B.3 pretraining validation:67 synthetic tests PASS (3.954s), verification/202609
 ## Stage-1 recovery patch verification
 
 No training/target evaluation executed. Full synthetic command: D:/poi_urban/venv/Scripts/python.exe -B -m unittest discover -s tests/revision -p test*.py -v. 76 tests PASS (24.817s); evidence research/revision/recovery/verification. Read-only recovery inspection verifies14 completed artifact trees, the interrupted attempt,55 scientific file pins against a77dee9 and9,679 observed source assets. V1/105 retry-1 exists empty. Forty jobs remain pending.
+
+
+## Windows Stage-1 launch guard fix
+
+No experiment executed. Captured Windows subprocess audit args (executable=None, serialized str) and blocked the probe before OS spawn. Semantic validation tested with Windows paths/quoting and negative Stage2/target/shell cases. Full synthetic suite85/85 PASS in44.863s; evidence research/revision/recovery/windows_launch_fix/verification. Read-only inspection:14 complete,1 pre_spawn_blocked empty retry-1,40 pending. Existing17 runtime files, original completed/interrupted artifacts and scientific/input hashes unchanged. Training remains stopped.

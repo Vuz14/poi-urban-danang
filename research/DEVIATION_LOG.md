@@ -11,3 +11,8 @@ Fourteen completed runs (B0/B1 seeds101-105, V1 seeds101-104) retain every exist
 Operational behavior: separate source-only coordinator; append-only status snapshots and per-completed-run hash seals; OS file lock released by process death; exclusive final selection manifest and checksum. An incomplete retry is never overwritten or automatically resumed: coordinator stops and requires a separately authorized new attempt. Re-entering the coordinator continues pending jobs and skips verified completed jobs. It does not promise exact continuation of an interrupted optimizer.
 
 Stage2 is a separate explicit command. Both its wrapper and run_experiment.py require all55 registered source selections and a matching immutable selection manifest. Mixed original/recovery code revisions are permitted only with identical pinned scientific implementation and inputs. No Stage2 command was invoked during this patch. No training was launched. Existing original outputs, legacy source, graphs, manuscript and datasets were not changed.
+
+
+## Windows coordinator pre-spawn block
+
+After recovery patch7f40806, valid Stage1 launch was rejected because Windows audit args were a serialized string with executable=None, while the hook required list/tuple. Retry-1 is still empty: classify this as pre_spawn_blocked, not an interrupted training attempt. Preserve both runtime status snapshots and all14 completed seals; do not allocate retry-2. Semantic executable/runner/stage/flag validation replaces the literal predicate. The next explicit coordinator launch reuses the empty planned retry-1. No scientific protocol change. Details: revision/recovery/windows_launch_fix/README.md.

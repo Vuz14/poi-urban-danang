@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -87,8 +88,65 @@ def inspect(root,plan):
             states.append(dict(job_key=job['key'],status='complete',selection=value))
         elif d.exists() and any(d.iterdir()):
             states.append(dict(job_key=job['key'],status='interrupted_requires_new_attempt'))
-        else:states.append(dict(job_key=job['key'],status='retry_planned' if job.get('retry_of') else 'pending'))
+        else:
+            status='retry_planned' if job.get('retry_of') else 'pending'
+            report=Path(root)/'research/revision/recovery/windows_launch_fix/observation.json'
+            if report.is_file():
+                blocked=read(report)
+                if blocked.get('run_dir')==job['run_dir'] and blocked.get('classification')=='pre_spawn_blocked':status='pre_spawn_blocked'
+            states.append(dict(job_key=job['key'],status=status))
     return states
+
+def windows_argv(command_line):
+    """Decode the Windows audit command line without invoking a shell/process."""
+    if os.name!='nt':raise PermissionError('String process arguments require Windows parsing')
+    import ctypes
+    from ctypes import wintypes
+    shell32=ctypes.WinDLL('shell32',use_last_error=True)
+    kernel32=ctypes.WinDLL('kernel32',use_last_error=True)
+    parse=shell32.CommandLineToArgvW
+    parse.argtypes=[wintypes.LPCWSTR,ctypes.POINTER(ctypes.c_int)]
+    parse.restype=ctypes.POINTER(wintypes.LPWSTR)
+    kernel32.LocalFree.argtypes=[wintypes.HLOCAL];kernel32.LocalFree.restype=wintypes.HLOCAL
+    count=ctypes.c_int();ptr=parse(command_line,ctypes.byref(count))
+    if not ptr:raise PermissionError('Invalid Windows command line')
+    try:return [ptr[i] for i in range(count.value)]
+    finally:kernel32.LocalFree(ctypes.cast(ptr,wintypes.HLOCAL))
+
+
+def validate_stage1_spawn(executable,args,cwd,root=None):
+    """Validate process identity and typed flags, not a literal serialized string."""
+    root=Path(root or Path(__file__).resolve().parents[1]).resolve()
+    base=Path(cwd or Path.cwd()).resolve()
+    def resolved(value):
+        p=Path(os.fsdecode(value))
+        return os.path.normcase(str((p if p.is_absolute() else base/p).resolve()))
+    expected_exe=resolved(sys.executable)
+    if executable is not None and resolved(executable)!=expected_exe:raise PermissionError('Only current Python executable is permitted; no shell')
+    if isinstance(args,str):argv=windows_argv(args)
+    elif isinstance(args,(list,tuple)):argv=[os.fsdecode(x) for x in args]
+    else:raise PermissionError('Unsupported process argument representation')
+    if any(not isinstance(x,str) or '\x00' in x for x in argv):raise PermissionError('Invalid process arguments')
+    if len(argv)<4 or resolved(argv[0])!=expected_exe or argv[1]!='-B':raise PermissionError('Require current Python and -B')
+    if resolved(argv[2])!=resolved(root/'scripts/run_experiment.py') or argv[3]!='stage1':raise PermissionError('Only registered Stage-1 runner is permitted')
+    if any('foody' in x.casefold() or x.casefold()=='stage2' or x.casefold().startswith('--target') or any(c in x for c in ('&','|',';','\r','\n','`')) for x in argv):raise PermissionError('Target or shell arguments denied')
+    allowed={'--config','--seed','--run-id','--image-dir','--geometry-dir','--recovery-plan'}
+    tail=argv[4:];options={}
+    if len(tail)!=2*len(allowed):raise PermissionError('Require exactly the registered Stage-1 flags')
+    for flag,value in zip(tail[::2],tail[1::2]):
+        if flag not in allowed or flag in options or value.startswith('-'):raise PermissionError('Unknown, duplicate or missing flag')
+        options[flag]=value
+    if set(options)!=allowed:raise PermissionError('Missing Stage-1 flag')
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',options['--run-id']):raise PermissionError('Unsafe run ID')
+    if resolved(options['--recovery-plan'])!=resolved(root/PLAN):raise PermissionError('Unregistered recovery plan')
+    spec=read(root/'research/phase_d_preregistration.yaml')
+    for flag,key in [('--image-dir','source_images'),('--geometry-dir','source_geometry')]:
+        if resolved(options[flag])!=resolved(spec['paths'][key]):raise PermissionError('Only registered source asset paths permitted')
+    plan=read(root/PLAN)
+    matching=[j for j in plan['jobs'] if Path(j['run_dir']).name==options['--run-id'] and j['config']==options['--config'] and str(j['seed'])==options['--seed']]
+    if len(matching)!=1 or matching[0].get('immutable_artifacts'):raise PermissionError('Not a pending registered config/seed attempt')
+    return argv
+
 
 @contextlib.contextmanager
 def coordinator_guard(target_paths=()):
@@ -97,9 +155,7 @@ def coordinator_guard(target_paths=()):
     def audit(event,args):
         if not active[0]:return
         if event=='subprocess.Popen':
-            cmd=args[1]
-            if not isinstance(cmd,(list,tuple)) or len(cmd)<4 or str(cmd[0])!=sys.executable or list(cmd[1:4])!=['-B','scripts/run_experiment.py','stage1']:raise PermissionError('Coordinator can spawn only the Stage-1 runner')
-            if any('foody' in str(x).casefold() or str(x) in ('stage2','--target-csv') for x in cmd):raise PermissionError('Target invocation denied')
+            validate_stage1_spawn(args[0],args[1],args[2])
         elif event in ('os.system','os.fork','os.posix_spawn'):raise PermissionError('Unapproved process launch')
         elif event in ('open','os.listdir','os.scandir') and args and isinstance(args[0],(str,bytes,os.PathLike)):
             path=str(Path(os.fsdecode(args[0])).resolve()).casefold()
@@ -137,7 +193,13 @@ def coordinate(root,plan,execute=subprocess.run):
         if any(x['status']=='interrupted_requires_new_attempt' for x in states):raise ValueError('An interrupted retry/pending attempt needs a new explicit recovery plan; no overwrite')
         for job,state in zip(plan['jobs'],states):
             if state['status']!='complete':
-                result=execute(command(job,spec),cwd=root,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONIOENCODING='utf-8',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1'))
+                try:
+                    result=execute(command(job,spec),cwd=root,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONIOENCODING='utf-8',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1'))
+                except OSError as error:
+                    attempt=confined(root,job['run_dir'])
+                    empty=not attempt.exists() or not any(attempt.iterdir())
+                    create(runtime/('status_'+uuid.uuid4().hex+'.json'),{'stopped_job':job['key'],'classification':'pre_spawn_blocked' if empty else 'blocked_nonempty_attempt','exception':type(error).__name__,'message':str(error),'attempt_artifacts':files(attempt) if attempt.exists() else {},'policy':'Preserved; empty attempt keeps same identity; nonempty attempts are never overwritten'})
+                    raise
                 if result.returncode:
                     create(runtime/('status_'+uuid.uuid4().hex+'.json'),{'jobs':inspect(root,plan),'stopped_job':job['key'],'exit_code':result.returncode})
                     raise RuntimeError('Stage 1 failed; original attempt preserved')
