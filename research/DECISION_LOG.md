@@ -20,3 +20,8 @@ User-approved Phase B.3 supersedes exhaustive human approvals. CONDITIONAL_PASS 
 ## Stage-1 recovery operational patch
 
 User-approved operational exception: V1/105 interrupted after epoch5 is preserved; missing optimizer/scheduler/RNG state prevents exact continuation. New retry-1 starts epoch0 with identical science,config,seed and source inputs. Skip14 immutable completions after hashes; no automatic additional retry. Stage2 separated and requires all55 selections. See DEVIATION_LOG.md.
+
+
+## V4 Stage-1 recovery (2026-10-01)
+
+Explicitly authorized implementation-bug correction permits only the recorded encoder SHA transition, never a general scientific-fingerprint waiver. Keep25 existing selections and their historical code revisions immutable. Corrected V4/101 uses a new retry-1 from epoch0, with same config, seed101, split42 and registered inputs. All future jobs seal the deviation digest. Processor mode unchanged; scientific selection rule unchanged. Details: revision/recovery/v4_fix/README.md.

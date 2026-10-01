@@ -21,3 +21,8 @@ After recovery patch7f40806, valid Stage1 launch was rejected because Windows au
 ## V2/101 pre-training logging compatibility failure
 
 V1/105 retry-1 completed and is preserved. V2/101 failed during model initialization because Tee lacked isatty(), before any recorded epoch or checkpoint. Classification: pre_training_logging_compatibility_failure. The old V2 attempt remains immutable. Authorized V2/101 retry-1 starts epoch0 with identical configV2, seed101, split42 and source inputs; no checkpoint is loaded. Only stream compatibility and operational attempt routing change. An append-only attempt_extension.json preserves the original base-plan hash and old receipt provenance. No training started during the fix.
+
+
+## V4 Stage-1 recovery (2026-10-01)
+
+V4 Stage-1 implementation-bug deviation: source-only anomaly detection reproduced shared Boolean-mask storage mutation in IndexPutBackward0. Clone the mask inside V4 dropout before mutation; exact old/new encoder hashes and preserved25 complete/one failed V4 attempt are recorded in revision/recovery/v4_fix/implementation_deviation.json. Affected V4/G0/D0/H0/F0; M0 dropout disabled, V1-V3 untouched branches, B0/B1 separate. No completed reruns required. V4/101 retry-1 starts epoch0; failed attempt retained. Independent Tee lifecycle correction restores streams and detaches cached log sinks before closure. Transformers5.3.0/CLIPImageProcessorFast retained. No training/Stage2 or target access; zero diagnostic optimizer steps. See revision/recovery/v4_fix/README.md.

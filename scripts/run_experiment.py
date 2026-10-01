@@ -34,6 +34,22 @@ class Tee:
         return len(text)
     def flush(self):
         for stream in self.streams: stream.flush()
+    def detach_logs(self):
+        # Cached colorama/atexit references must outlive the log files safely.
+        self.streams=self.streams[:1]
+
+
+@contextlib.contextmanager
+def captured_streams(out,err):
+    original_stdout,original_stderr=sys.stdout,sys.stderr
+    stdout,stderr=Tee(original_stdout,out),Tee(original_stderr,err)
+    sys.stdout,sys.stderr=stdout,stderr
+    try:
+        yield stdout,stderr
+    finally:
+        # Restore before the caller closes logs, even if a library replaced streams.
+        sys.stdout,sys.stderr=original_stdout,original_stderr
+        stdout.detach_logs();stderr.detach_logs()
 
 
 def main():
@@ -90,10 +106,10 @@ def main():
     metadata={'command':sys.argv,'code_revision':revision,'config':config,'registry':registry,'seed':args.seed if args.stage=='stage1' else None,'python':sys.version,'platform':platform.platform(),'packages':{name:importlib.metadata.version(name) for name in ('torch','torchvision','transformers','numpy','pandas','scikit-learn','Pillow')},'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'registry_sha256':sha256(ROOT/'configs/revision/registry.json')}
     if args.stage=='stage1' and args.recovery_plan:
         with (run/'recovery_provenance.json').open('x',encoding='utf-8') as f:
-            json.dump({'job_key':recovery_job['key'],'retry_of':recovery_job.get('retry_of'),'plan_sha256':sha256(ROOT/PLAN),'attempt_extension_sha256':plan.get('_attempt_extension_sha256'),'operational_commit':revision,'preregistration_commit':plan['preregistration_commit'],'initial_epoch':0,'checkpoint_loaded':False,'reason':recovery_job.get('retry_reason','technical rerun after interruption' if recovery_job.get('retry_of') else 'pending source job')},f,indent=2)
+            json.dump({'job_key':recovery_job['key'],'retry_of':recovery_job.get('retry_of'),'plan_sha256':sha256(ROOT/PLAN),'attempt_extension_sha256':plan.get('_attempt_extension_sha256'),'implementation_deviation_sha256':plan.get('_implementation_deviation_sha256'),'operational_commit':revision,'preregistration_commit':plan['preregistration_commit'],'initial_epoch':0,'checkpoint_loaded':False,'reason':recovery_job.get('retry_reason','technical rerun after interruption' if recovery_job.get('retry_of') else 'pending source job')},f,indent=2)
     with (run/(args.stage+'_metadata.json')).open('x',encoding='utf-8') as f: json.dump(metadata,f,indent=2)
     with (run/(args.stage+'_stdout.log')).open('x',encoding='utf-8') as out,(run/(args.stage+'_stderr.log')).open('x',encoding='utf-8') as err:
-        with contextlib.redirect_stdout(Tee(sys.stdout,out)),contextlib.redirect_stderr(Tee(sys.stderr,err)):
+        with captured_streams(out,err):
             try:
                 if args.stage=='stage1': stage1(ROOT,config,registry,args.seed,run,args.image_dir,args.geometry_dir)
                 else: stage2(ROOT,registry,run,args.target_csv,args.image_dir,args.geometry_dir)

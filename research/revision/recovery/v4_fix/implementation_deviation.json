@@ -1,0 +1,35 @@
+{
+  "classification": "preregistered_implementation_bug_deviation",
+  "base_plan_sha256": "46cdcd207fdae877d57aec05f8456d2f81a9230fa8c809fffb72e2cb2c0a9f80",
+  "fingerprint_changes": {
+    "revision/encoder.py": {
+      "before": "93da868e49cd23c563a4cae3c8d8b3520c1d0cc2514546d38befdeb0c3fc508f",
+      "after": "69c242cc224a93913de966412d4ad75fa407bdde351348aacd7adb93c662f405"
+    }
+  },
+  "preserved_manifest": "research/revision/recovery/v4_fix/preserved_artifacts.json",
+  "preserved_manifest_sha256": "43ba01143d575afa0e221d303b5b1f371cf3778c97f8e976ebee8e6b378eee05",
+  "affected_configs": [
+    "V4",
+    "V4-G0",
+    "V4-D0",
+    "V4-H0",
+    "V4-F0"
+  ],
+  "trigger_unaffected_configs": [
+    "B0",
+    "B1",
+    "V1",
+    "V2",
+    "V3",
+    "V4-M0"
+  ],
+  "completed_jobs_require_rerun": false,
+  "retry": {
+    "job_key": "V4_101",
+    "retry_of": "results/revision/phase_d_20260930_v1_V4_101",
+    "run_dir": "results/revision/phase_d_20260930_v1_V4_101_retry-1",
+    "initial_epoch": 0,
+    "checkpoint_loaded": false
+  }
+}

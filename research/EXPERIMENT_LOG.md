@@ -36,3 +36,8 @@ No experiment executed. Captured Windows subprocess audit args (executable=None,
 ## Tee/stdout compatibility fix
 
 No experiment executed. Mocked Transformers-style stdout.isatty tests cover TTY/non-TTY/unsupported streams, attribute forwarding, write/flush and stderr logging. Full synthetic suite93/93 PASS in11.364s, evidence research/revision/recovery/tee_fix/verification. Source-only and Stage2 denial tests still pass. Read-only verification:15 completed,1 planned V2/101 retry-1,39 pending; all original completed/failed artifacts and runtime hashes unchanged. V2 failed before any epoch; new retry stays empty. Base recovery plan and preregistration unchanged.
+
+
+## V4 Stage-1 bug verification (2026-10-01)
+
+No training or target evaluation. Authorized source-only CUDA anomaly forward/backward diagnostic: pre-fix IndexPutBackward0 fails with CUDABoolType[24]; post-fix passes with finite gradients, same24 source IDs/assets, zero optimizer steps. The two dropout diagnostic draws are forced to exercise the defect; diagnostic objective is feature-square sum. Full regression suite100/100 PASS (64.822s unittest,70.282s process), including exact V1-V3 output/gradient parity on CPU/CUDA, all V4 dropout cases, Tee lifecycle, fingerprint/provenance checks, source guard and Stage2 blocking. Evidence: revision/recovery/v4_fix/. Transformers5.3.0 with actual CLIPImageProcessorFast retained. All25 completed jobs remain immutable; V4/101 retry-1 is planned from epoch0,29 other jobs pending.

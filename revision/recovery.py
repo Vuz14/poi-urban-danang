@@ -34,7 +34,7 @@ def verify_files(root,hashes):
         p=confined(root,rel)
         if not p.is_file() or sha(p)!=digest:raise ValueError('Fingerprint mismatch: '+str(p))
 
-def effective_plan(root,plan):
+def _tee_plan(root,plan):
     """Apply the explicitly approved V2 logging-failure retry without rewriting base plan."""
     extension=Path(root)/'research/revision/recovery/tee_fix/attempt_extension.json'
     if not extension.is_file():return plan
@@ -53,6 +53,47 @@ def effective_plan(root,plan):
     result['interrupted_runs'].append({'run_dir':failed['run_dir'],'immutable_artifacts':failed['artifacts'],'status':'pre_training_logging_compatibility_failure'})
     matches[0].update(run_dir=retry['run_dir'],retry_of=retry['retry_of'],initial_epoch=0,load_old_checkpoint=False,status='retry_planned',attempt_extension_required=True,retry_reason='technical rerun after pre-training logging-compatibility failure')
     result['_attempt_extension_sha256']=sha(extension)
+    return result
+
+
+V4_DEVIATION='research/revision/recovery/v4_fix/implementation_deviation.json'
+V4_ENCODER_OLD='93da868e49cd23c563a4cae3c8d8b3520c1d0cc2514546d38befdeb0c3fc508f'
+V4_ENCODER_NEW='69c242cc224a93913de966412d4ad75fa407bdde351348aacd7adb93c662f405'
+
+def effective_plan(root,plan):
+    """Exact, recorded implementation deviation; never a general fingerprint waiver."""
+    import copy
+    plan=_tee_plan(root,plan)
+    path=Path(root)/V4_DEVIATION
+    if not path.is_file():return plan
+    extra=read(path);digest=sha(path)
+    if plan.get('_implementation_deviation_sha256'):
+        if plan['_implementation_deviation_sha256']!=digest:raise ValueError('Implementation deviation changed')
+        return plan
+    expected={'revision/encoder.py':{'before':V4_ENCODER_OLD,'after':V4_ENCODER_NEW}}
+    if extra['fingerprint_changes']!=expected or extra['base_plan_sha256']!=sha(Path(root)/PLAN):raise ValueError('Unapproved scientific fingerprint transition')
+    result=copy.deepcopy(plan)
+    for rel,change in expected.items():
+        if result['scientific_fingerprint'].get(rel)!=change['before'] or sha(Path(root)/rel)!=change['after']:raise ValueError('Implementation fingerprint mismatch')
+        result['scientific_fingerprint'][rel]=change['after']
+    preserved=read(Path(root)/extra['preserved_manifest'])
+    if sha(Path(root)/extra['preserved_manifest'])!=extra['preserved_manifest_sha256']:raise ValueError('Preservation manifest changed')
+    completed=set()
+    for entry in preserved:
+        directory=confined(root,entry['run_dir'])
+        if files(directory)!=entry['artifacts']:raise ValueError('Pre-fix artifact tree changed')
+        if entry['status']=='complete':completed.add(entry['run_dir'])
+    retry=extra['retry']
+    if retry!={'job_key':'V4_101','retry_of':'results/revision/phase_d_20260930_v1_V4_101','run_dir':'results/revision/phase_d_20260930_v1_V4_101_retry-1','initial_epoch':0,'checkpoint_loaded':False}:raise ValueError('Unapproved V4 retry')
+    job=next(j for j in result['jobs'] if j['key']==retry['job_key'])
+    if job['run_dir']!=retry['retry_of']:raise ValueError('V4 attempt changed')
+    failed=next(e for e in preserved if e['run_dir']==retry['retry_of'])
+    if failed['status']!='interrupted_requires_new_attempt':raise ValueError('Not a failed V4 attempt')
+    result['interrupted_runs'].append({'run_dir':failed['run_dir'],'immutable_artifacts':failed['artifacts'],'status':'implementation_bug_before_epoch_1'})
+    job.update(run_dir=retry['run_dir'],retry_of=retry['retry_of'],initial_epoch=0,load_old_checkpoint=False,status='retry_planned',retry_reason='preregistered implementation-bug deviation: Boolean-mask storage; epoch0 technical rerun')
+    for j in result['jobs']:
+        if j['run_dir'] not in completed:j['implementation_deviation_required']=True
+    result['_implementation_deviation_sha256']=digest
     return result
 
 
@@ -83,6 +124,7 @@ def verify_job(root,job,plan):
         provenance=read(d/'recovery_provenance.json')
         if provenance['plan_sha256']!=sha(Path(root)/PLAN) or provenance['job_key']!=job['key']:raise ValueError('Missing recovery provenance')
         if job.get('attempt_extension_required') and provenance.get('attempt_extension_sha256')!=plan.get('_attempt_extension_sha256'):raise ValueError('Retry extension provenance mismatch')
+        if job.get('implementation_deviation_required') and provenance.get('implementation_deviation_sha256')!=plan.get('_implementation_deviation_sha256'):raise ValueError('Implementation deviation provenance mismatch')
         if provenance['operational_commit']!=meta['code_revision']:raise ValueError('Operational revision mismatch')
         if provenance.get('retry_of')!=job.get('retry_of') or provenance.get('initial_epoch')!=0 or provenance.get('checkpoint_loaded') is not False:raise ValueError('Not a pristine technical rerun')
     cp=confined(d,rec['checkpoint'])
@@ -233,7 +275,7 @@ def coordinate(root,plan,execute=subprocess.run):
             seal=runtime/'completed'/(job['key']+'.json')
             if not seal.exists():create(seal,{'selection':selection,'artifacts':files(confined(root,job['run_dir']))})
         states=inspect(root,plan)
-        payload={'preregistration_commit':BASE,'plan_sha256':sha(Path(root)/PLAN),'attempt_extension_sha256':plan.get('_attempt_extension_sha256'),'scientific_fingerprint':plan['scientific_fingerprint'],'selections':[x['selection'] for x in states]}
+        payload={'preregistration_commit':BASE,'plan_sha256':sha(Path(root)/PLAN),'attempt_extension_sha256':plan.get('_attempt_extension_sha256'),'implementation_deviation_sha256':plan.get('_implementation_deviation_sha256'),'scientific_fingerprint':plan['scientific_fingerprint'],'selections':[x['selection'] for x in states]}
         manifest=runtime/'selection_manifest.json'
         if manifest.exists():
             if read(manifest)!=payload:raise ValueError('Selection manifest changed')
@@ -253,6 +295,7 @@ def require_selection_manifest(root,manifest,run_dir=None):
     states=inspect(root,plan)
     if len(states)!=55 or any(x['status']!='complete' for x in states):raise ValueError('All 55 source selections required')
     value=read(expected)
+    if value.get('implementation_deviation_sha256')!=plan.get('_implementation_deviation_sha256'):raise ValueError('Implementation deviation seal mismatch')
     if value.get('attempt_extension_sha256')!=plan.get('_attempt_extension_sha256'):raise ValueError('Attempt extension seal mismatch')
     if value['plan_sha256']!=sha(Path(root)/PLAN) or value['scientific_fingerprint']!=plan['scientific_fingerprint'] or value['selections']!=[x['selection'] for x in states]:raise ValueError('Selection fingerprint mismatch')
     if run_dir is not None and str(Path(run_dir).resolve()) not in {str(confined(root,x['run_dir'])) for x in value['selections']}:raise ValueError('Run not selected')

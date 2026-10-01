@@ -13,3 +13,8 @@ Phase B.3 protocol closure complete, gate CONDITIONAL_PASS under explicit user a
 ## Stage-1 recovery operational patch
 
 Operational recovery prepared, not executed:14 verified completed jobs,1 pristine V1/105 retry-1,40 pending. Preregistration a77dee9 preserved. Entry: scripts/recover_phase_d_stage1.py. Old combined launcher disabled; target reporting separate and sealed-manifest gated.
+
+
+## V4 Stage-1 recovery (2026-10-01)
+
+V4 mask mutation reproduced and fixed using source-only no-optimizer diagnostics.25 completed selections preserved; V4/101 retry-1 planned and29 pending. No training or Stage2 launched. Current authoritative recovery evidence: revision/recovery/v4_fix/README.md; historical state entries above are retained.

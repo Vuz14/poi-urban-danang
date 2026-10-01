@@ -39,6 +39,8 @@ class MaskedMultimodalEncoder(MultimodalEncoder):
             parts[2].index_add_(0,owners,encoded)
             parts[2]=parts[2]/slots.sum(1,keepdim=True).clamp_min(1)
         if self.version==4 and self.training and self.modality_dropout:
+            # IndexPutBackward retains views of the extraction mask; dropout needs private storage.
+            available = available.clone()
             # Preserve the frozen batch-wide independent text/image dropout probabilities.
             for j in (1,2):
                 if torch.rand((),device=device)<self.modality_dropout:
