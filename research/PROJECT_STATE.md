@@ -23,3 +23,8 @@ V4 mask mutation reproduced and fixed using source-only no-optimizer diagnostics
 ## Stage-2 output-isolation recovery (2026-10-01)
 
 Stage1 complete55/55. Stage2 recovery patch prepared only: B0/101 adopted historically,54 pending, zero new real target evaluations. Original incident and source artifacts preserved. Current handoff: revision/recovery/stage2_isolation/README.md.
+
+
+## Phase E complete
+
+Sealed-report aggregation completed under original statistics plus prospective amendmentfe18dfb; implementation9f196dc. All paired intervals include zero; no V4 superiority claim supported. Outputs and hashes: phase_e/RESULT_RECORD.md. No further evaluation or manuscript work performed.

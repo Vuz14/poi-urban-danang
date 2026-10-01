@@ -51,3 +51,8 @@ No training or real target evaluation. Historical generated B0/101 reports struc
 ## Phase-E implementation
 
 Phase-E implementation tested on synthetic fixtures only:121/121 PASS (30.534s). No real report read during implementation. Amendment fe18dfb records prior structural-access disclosure. Implemented sealed-report aggregation with frozen bootstrap/dz/sign-flip functions and the amended paired hierarchical CI. Apply only after this implementation commit. Evidence: phase_e/synthetic_tests.json.
+
+
+## Phase-E aggregation completed
+
+Applied committed implementation9f196dc after amendmentfe18dfb and121 passing synthetic tests.55 sealed pairs;1521 input hashes rechecked; no raw target access or model execution. Immutable outputs: results/revision/phase_e_v1; aggregate SHA 734a7567c584299edaec620e4bf7cb590a4821b56a223e5d5caf4bfa573cbb34. All eight amended paired intervals include zero: no supported V4 superiority claim. Full results/provenance: phase_e/RESULT_RECORD.md. No report or manuscript edits.
