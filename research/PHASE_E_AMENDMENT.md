@@ -1,0 +1,11 @@
+# Phase-E prospective clarification
+
+This is an explicitly user-approved amendment, not an originally preregistered rule. Commit this record before implementing or applying Phase-E comparative aggregation. The machine-readable rules are in phase_e_protocol_clarification.yaml (JSON syntax, valid YAML1.2).
+
+Prior-access disclosure: earlier incident/adoption audits read B0/101 generated reports, and subsequent55-job preflight validation read generated reports for structural and numeric consistency. Therefore this record does NOT claim that no real report contents have ever been read. It precedes Phase-E comparative aggregation; no new real report contents were read while preparing it. This is not a claim of fully blinded or pre-target preregistration.
+
+The amendment supplies paired hierarchical95% percentile intervals for V4 minus V2,10000 replicates with PCG64 seed42001. Each replicate samples five matched seed indices with replacement, then one within-class query draw shared by both methods and all sampled seed pairs. Average the five paired differences. Seeds, query IDs and classes are sorted. Reset RNG per strict/strict_broad analysis. Quantiles use linear interpolation at .025/.975. Eligibility or label mismatches fail; no intersection filtering.
+
+Frozen mean/sampleSD, bootstrap functions, Cohen dz and32-assignment exact sign-flip test remain unchanged. Only the four frozen retrieval metrics enter paired inference. Silhouette is secondary; its CI is omitted unless existing query-level data support it, without reconstructing embeddings. Numeric support counts and interval widths are reported; no categorical small/wide thresholds are introduced. Identical results and fixed-baseline zero variance are descriptive diagnostics only. A positive paired interval supports only the corresponding V4-vs-V2 metric/stratum claim; otherwise no superiority claim. No extra comparisons or multiple-comparison rule is introduced.
+
+B0/B1 use one deterministic estimate after checking all five receipts agree, with no independent-training-seed SD. Their query uncertainty uses the frozen query bootstrap. Undefined registered statistics remain explicitly null with a reason; they are never replaced with zero or silently dropped.

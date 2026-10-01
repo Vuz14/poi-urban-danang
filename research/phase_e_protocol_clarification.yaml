@@ -1,0 +1,50 @@
+{
+  "status": "prospective_phase_e_amendment_not_original_preregistration",
+  "paired_difference_ci": {
+    "method": "paired_hierarchical_percentile_bootstrap",
+    "replicates": 10000,
+    "rng_seed": 42001,
+    "confidence_level": 0.95,
+    "quantiles": [
+      0.025,
+      0.975
+    ],
+    "seed_pairs": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "seed_resampling": "paired_with_replacement",
+    "query_resampling": "within_class_with_replacement",
+    "query_draws_shared_between_v4_v2": true,
+    "gallery": "fixed",
+    "statistic_per_replicate": "mean_across_resampled_seed_pair_differences",
+    "difference_direction": "V4_minus_V2",
+    "eligibility_mismatch": "fail",
+    "analyses": [
+      "strict",
+      "strict_broad"
+    ],
+    "silhouette_ci": "only_if_supported_by_frozen_query_level_contributions"
+  },
+  "diagnostics": {
+    "report_class_support_counts": true,
+    "report_ci_width_as_upper_minus_lower": true,
+    "categorical_small_support_flag": false,
+    "categorical_wide_ci_flag": false
+  },
+  "deterministic_implementation": {
+    "rng": "numpy.random.Generator(numpy.random.PCG64(42001))",
+    "ordering": "seeds ascending; query IDs lexicographic; class labels lexicographic; metrics micro_hit_at_5, micro_recall_at_5, macro_hit_at_5, macro_recall_at_5",
+    "replicate_order": "draw five seed indices with replacement, then one within-class query-index sample shared across all sampled seed pairs and both methods; compute each paired seed difference then their mean",
+    "reset_rng": "independent reset per analysis stratum; frozen single-config functions unchanged",
+    "quantile_interpolation": "linear"
+  },
+  "provenance": {
+    "scope": "Committed before Phase-E implementation and comparative aggregation; not originally preregistered",
+    "prior_report_access": "Earlier Stage-2 incident/adoption and55-job preflight validation already read generated report contents. A claim of no prior real report-content access would be false. No new real report is read in preparing this amendment.",
+    "original_preregistration_commit": "a77dee9ec70615b9e7d5edd6afac35f95ead78d5"
+  }
+}
