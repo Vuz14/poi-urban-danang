@@ -25,3 +25,8 @@ Added revision/recovery.py and source-only/explicit-target wrappers. Runner supp
 ## Stage-2 output-isolation recovery (2026-10-01)
 
 Added revision/stage2_recovery.py for operational adoption, exact preflight, isolated outputs, receipts/seals and explicit retry reservations. Runner Stage2 now requires separate source/output arguments; legacy --run-dir route disabled. Pipeline changes only output_dir signature and two write destinations. Windows launch tests use synthetic trees. No evaluator, grouping, preprocessing or model changes.
+
+
+## Phase-E implementation
+
+Added revision/phase_e.py, scripts/aggregate_phase_e.py and synthetic Phase-E tests. Original statistics/evaluator/pipeline/Stage2 code unchanged. New exclusive aggregate outputs, exact reconciliation and input/output SHA manifests; no training/data/model path.

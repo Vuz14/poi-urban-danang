@@ -1,0 +1,18 @@
+{
+  "command": [
+    "D:\\poi_urban\\venv\\Scripts\\python.exe",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests/revision",
+    "-p",
+    "test*.py",
+    "-v"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 38.04700000000048,
+  "fixtures_only": true,
+  "real_report_access_during_implementation": false
+}

@@ -46,3 +46,8 @@ No training or target evaluation. Authorized source-only CUDA anomaly forward/ba
 ## Stage-2 output-isolation recovery (2026-10-01)
 
 No training or real target evaluation. Historical generated B0/101 reports structurally validated and adopted, not recomputed. Independent read-only source snapshot and54 pending reservations created. Artifact-only guarded preflight validated all55 selections with zero target-open events. Final synthetic suite109/109 PASS in14.666s (20.938s process); complete old-vs-isolated Stage-2 synthetic reports are byte-identical. Evidence: revision/recovery/stage2_isolation/final_tests.json and preflight_verification.json.
+
+
+## Phase-E implementation
+
+Phase-E implementation tested on synthetic fixtures only:121/121 PASS (30.534s). No real report read during implementation. Amendment fe18dfb records prior structural-access disclosure. Implemented sealed-report aggregation with frozen bootstrap/dz/sign-flip functions and the amended paired hierarchical CI. Apply only after this implementation commit. Evidence: phase_e/synthetic_tests.json.

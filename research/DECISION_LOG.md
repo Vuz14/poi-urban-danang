@@ -30,3 +30,8 @@ Explicitly authorized implementation-bug correction permits only the recorded en
 ## Stage-2 output-isolation recovery (2026-10-01)
 
 User-authorized Stage-2 recovery adopts B0/101 without rerunning and separates immutable source paths from exclusive output paths. All55 selections/reservations must validate in parent and child before model/target access. Only explicit sealed-failure retry reservations may create a new attempt; hard-killed unsealed attempts require an audit. Original Stage-1 manifest/artifacts and scientific evaluation protocol remain unchanged. Real target execution remains stopped.
+
+
+## Phase-E implementation
+
+Approved Phase-E clarification fe18dfb is an amendment, not an original preregistration claim. Earlier structural report access is disclosed. New paired percentile CI uses shared PCG64 seed/query resampling; frozen dz and exact32 sign flips unchanged. No numeric thresholds for class support or interval widths; no silhouette CI without saved contributions.
