@@ -61,11 +61,16 @@ def main():
     p.add_argument('--image-dir',type=Path); p.add_argument('--geometry-dir',type=Path); p.add_argument('--target-csv',type=Path)
     p.add_argument('--recovery-plan',type=Path)
     p.add_argument('--selection-manifest',type=Path)
+    p.add_argument('--recovery-manifest',type=Path)
+    p.add_argument('--source-run-dir',type=Path);p.add_argument('--output-dir',type=Path)
     args=p.parse_args()
     if args.stage=='stage2':
-        if not args.selection_manifest or not args.run_dir:p.error('Stage 2 requires an immutable all-source selection manifest')
-        from revision.recovery import require_selection_manifest
-        require_selection_manifest(ROOT,args.selection_manifest,args.run_dir)
+        if args.run_dir or args.selection_manifest or args.target_csv or args.image_dir or args.geometry_dir:
+            p.error('Stage2 requires distinct source/output paths and the recovery manifest; legacy output routing is disabled')
+        if not args.recovery_manifest or not args.source_run_dir or not args.output_dir:
+            p.error('Require --recovery-manifest, --source-run-dir and --output-dir')
+        from revision.stage2_recovery import run_child
+        return run_child(ROOT,args.recovery_manifest,args.source_run_dir,args.output_dir)
     failures=check_data_gate(ROOT)
     if args.stage=='data-gate':
         print(json.dumps({'status':'BLOCKED' if failures else 'CONDITIONAL_PASS','failures':failures},indent=2,ensure_ascii=True)); return 2 if failures else 0
@@ -78,7 +83,7 @@ def main():
     overlay=json.loads((ROOT/'research/revision/overlay_provenance.json').read_text())
     for entry in overlay['overlay_files']:
         if sha256(ROOT/entry['path'])!=entry['result_sha256']: p.error('Frozen compatibility source changed: '+entry['path'])
-    from revision.pipeline import stage1,stage2
+    from revision.pipeline import stage1
     if args.stage=='stage1':
         if args.target_csv is not None: p.error('Stage 1 cannot accept a target CSV')
         if not args.run_id or not re.fullmatch(r'[A-Za-z0-9_-]+',args.run_id): p.error('Require a safe unique --run-id')
@@ -96,13 +101,6 @@ def main():
             run.mkdir(parents=True,exist_ok=True)
         else:run.mkdir(parents=True,exist_ok=False)
         config=json.loads((ROOT/f'configs/revision/{args.config}.json').read_text())
-    else:
-        if not args.run_dir or not args.target_csv: p.error('Stage 2 requires --run-dir and --target-csv')
-        run=args.run_dir.resolve()
-        if not run.is_relative_to((ROOT/'results/revision').resolve()): p.error('Run directory must stay inside isolated revision outputs')
-        config=None
-        source_metadata=json.loads((run/'stage1_metadata.json').read_text())
-        # Operational recovery permits mixed commits only after immutable scientific fingerprint validation above.
     metadata={'command':sys.argv,'code_revision':revision,'config':config,'registry':registry,'seed':args.seed if args.stage=='stage1' else None,'python':sys.version,'platform':platform.platform(),'packages':{name:importlib.metadata.version(name) for name in ('torch','torchvision','transformers','numpy','pandas','scikit-learn','Pillow')},'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'registry_sha256':sha256(ROOT/'configs/revision/registry.json')}
     if args.stage=='stage1' and args.recovery_plan:
         with (run/'recovery_provenance.json').open('x',encoding='utf-8') as f:
@@ -111,8 +109,7 @@ def main():
     with (run/(args.stage+'_stdout.log')).open('x',encoding='utf-8') as out,(run/(args.stage+'_stderr.log')).open('x',encoding='utf-8') as err:
         with captured_streams(out,err):
             try:
-                if args.stage=='stage1': stage1(ROOT,config,registry,args.seed,run,args.image_dir,args.geometry_dir)
-                else: stage2(ROOT,registry,run,args.target_csv,args.image_dir,args.geometry_dir)
+                stage1(ROOT,config,registry,args.seed,run,args.image_dir,args.geometry_dir)
             except BaseException:
                 import traceback
                 traceback.print_exc(); raise

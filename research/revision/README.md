@@ -1,3 +1,5 @@
+Current Stage-2 handoff: [output-isolation recovery](recovery/stage2_isolation/README.md). Stage1 is complete55/55; one historical target completion is adopted and54 jobs remain pending. No recovery target execution has started. Historical launch instructions below are superseded.
+
 > Superseded operational policies: Phase B.1 now uses record IDs, duplicate-group-isolated splits, label-separated text and decoded assets. See [current B.1 index](phase_b1/README.md). Earlier rejection of duplicate native IDs and mixed text input below is historical.
 
 # Isolated Phase B implementation
@@ -72,7 +74,7 @@ resolution, updated registration and explicit authorization:
 
 ```powershell
 D:\poi_urban\venv\Scripts\python.exe -B scripts\run_experiment.py stage1 --config V4 --seed 101 --run-id V4_seed101_SOURCE_APPROVED_001 --image-dir D:\poi_urban\dataset\poi_images_ggmap --geometry-dir D:\poi_urban\dataset\building_images_google_maps
-D:\poi_urban\venv\Scripts\python.exe -B scripts\run_experiment.py stage2 --run-dir D:\poi_urban_revision\results\revision\V4_seed101_SOURCE_APPROVED_001 --target-csv D:\poi_urban\dataset\processed\current_final\master_nodes_foody_clean_current.csv --image-dir D:\poi_urban\dataset\poi_images_foody --geometry-dir D:\poi_urban\dataset\building_images_foody
+# Historical Stage-2 --run-dir command disabled; see the current handoff above.
 ```
 
 Every Stage 1 run ID must be new. Stage 2 requires a source receipt, unchanged registry/mapping

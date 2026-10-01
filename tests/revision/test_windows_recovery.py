@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import test_recovery
 from revision.recovery import (PLAN,read,command,validate_stage1_spawn,windows_argv,
     coordinator_guard,coordinate,inspect,create,files)
@@ -14,10 +15,13 @@ ROOT=Path(__file__).resolve().parents[2]
 @unittest.skipUnless(os.name=='nt','Windows audit/path representation')
 class WindowsLaunchTests(unittest.TestCase):
     def setUp(self):
-        plan=read(ROOT/PLAN);job=next(j for j in plan['jobs'] if j['key']=='V1_105')
-        self.cmd=command(job,read(ROOT/'research/phase_d_preregistration.yaml'))
+        temporary=tempfile.TemporaryDirectory();self.addCleanup(temporary.cleanup);self.root=Path(temporary.name)
+        plan,_,_=test_recovery.RecoveryTests().fixture(self.root);job=plan['jobs'][1]
+        self.cmd=command(job,read(self.root/'research/phase_d_preregistration.yaml'))
+        guard_patch=patch('revision.recovery.validate_stage1_spawn',side_effect=lambda executable,args,cwd:validate_stage1_spawn(executable,args,cwd,root=self.root))
+        guard_patch.start();self.addCleanup(guard_patch.stop)
     def validate(self,cmd=None,executable=None):
-        return validate_stage1_spawn(executable,self.cmd if cmd is None else cmd,ROOT)
+        return validate_stage1_spawn(executable,self.cmd if cmd is None else cmd,self.root,root=self.root)
     def test_real_windows_audit_serialization_validates_but_never_spawns(self):
         active=[True];seen=[]
         class NoSpawn(Exception):pass
@@ -28,18 +32,18 @@ class WindowsLaunchTests(unittest.TestCase):
         try:
             with coordinator_guard():
                 sys.addaudithook(stop)
-                with self.assertRaises(NoSpawn):subprocess.run(self.cmd,cwd=ROOT)
+                with self.assertRaises(NoSpawn):subprocess.run(self.cmd,cwd=self.root)
         finally:active[0]=False
         self.assertEqual(seen,[(None,'str')])
     def test_list_and_serialized_command(self):
         self.assertEqual(self.validate(),self.cmd)
         self.assertEqual(self.validate(subprocess.list2cmdline(self.cmd)),self.cmd)
     def test_absolute_relative_case_and_separators(self):
-        for runner in [str(ROOT/'scripts/run_experiment.py').upper().replace('\\','/'),r'scripts\.\run_experiment.py',r'scripts\..\scripts\run_experiment.py']:
+        for runner in [str(self.root/'scripts/run_experiment.py').upper().replace('\\','/'),r'scripts\.\run_experiment.py',r'scripts\..\scripts\run_experiment.py']:
             cmd=self.cmd.copy();cmd[2]=runner
             self.validate(cmd,executable=sys.executable.upper().replace('\\','/'))
     def test_quoted_windows_paths(self):
-        cmd=self.cmd.copy();cmd[2]=str(ROOT/'scripts/run_experiment.py')
+        cmd=self.cmd.copy();cmd[2]=str(self.root/'scripts/run_experiment.py')
         serialized=' '.join('"'+x+'"' for x in cmd)
         self.assertEqual(self.validate(serialized),cmd)
         tokens=[r'C:\Program Files\Python\python.exe','-B',r'C:\work space\scripts\run_experiment.py','stage1']
@@ -63,9 +67,9 @@ class WindowsLaunchTests(unittest.TestCase):
         cmd=self.cmd.copy();cmd[cmd.index('--image-dir')]='--target-csv'
         with self.assertRaises(PermissionError):self.validate(cmd)
     def test_wrong_executable_runner_duplicate_flags_rejected(self):
-        cmd=self.cmd.copy();cmd[0]=str(ROOT/'python.exe')
+        cmd=self.cmd.copy();cmd[0]=str(self.root/'python.exe')
         with self.assertRaises(PermissionError):self.validate(cmd)
-        cmd=self.cmd.copy();cmd[2]=str(ROOT.parent/'scripts/run_experiment.py')
+        cmd=self.cmd.copy();cmd[2]=str(self.root.parent/'scripts/run_experiment.py')
         with self.assertRaises(PermissionError):self.validate(cmd)
         cmd=self.cmd.copy();cmd[cmd.index('--seed')]='--config'
         with self.assertRaises(PermissionError):self.validate(cmd)

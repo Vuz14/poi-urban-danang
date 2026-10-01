@@ -25,3 +25,8 @@ User-approved operational exception: V1/105 interrupted after epoch5 is preserve
 ## V4 Stage-1 recovery (2026-10-01)
 
 Explicitly authorized implementation-bug correction permits only the recorded encoder SHA transition, never a general scientific-fingerprint waiver. Keep25 existing selections and their historical code revisions immutable. Corrected V4/101 uses a new retry-1 from epoch0, with same config, seed101, split42 and registered inputs. All future jobs seal the deviation digest. Processor mode unchanged; scientific selection rule unchanged. Details: revision/recovery/v4_fix/README.md.
+
+
+## Stage-2 output-isolation recovery (2026-10-01)
+
+User-authorized Stage-2 recovery adopts B0/101 without rerunning and separates immutable source paths from exclusive output paths. All55 selections/reservations must validate in parent and child before model/target access. Only explicit sealed-failure retry reservations may create a new attempt; hard-killed unsealed attempts require an audit. Original Stage-1 manifest/artifacts and scientific evaluation protocol remain unchanged. Real target execution remains stopped.

@@ -203,7 +203,7 @@ class DataFixtureTests(unittest.TestCase):
             (root/'selection.json').write_text(json.dumps(receipt))
             registry={'mapping':'mapping.csv','target_mapping':'target_mapping.csv','target_snapshot':{'path':str(target),'sha256':'incorrect'}}
             with patch('revision.pipeline.check_data_gate',return_value=[]),patch('revision.pipeline._models') as models:
-                with self.assertRaisesRegex(ValueError,'Target snapshot hash mismatch'): stage2(root,registry,root,target,root,root)
+                with self.assertRaisesRegex(ValueError,'Target snapshot hash mismatch'): stage2(root,registry,root,target,root,root,output_dir=root/'output')
                 models.assert_not_called()
             self.assertFalse((root/'target_report_started.json').exists())
     def test_single_target_report_reservation_without_target_data(self):

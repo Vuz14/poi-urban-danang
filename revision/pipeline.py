@@ -173,7 +173,7 @@ def reserve_target_report(run_dir, checkpoint_sha256):
         json.dump({'checkpoint_sha256':checkpoint_sha256},f)
 
 
-def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
+def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir, *, output_dir):
     import torch
     import torch.nn.functional as F
     torch.set_num_threads(4)
@@ -190,7 +190,7 @@ def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
     if Path(target_csv).resolve()!=Path(registry['target_snapshot']['path']).resolve(): raise ValueError('Unregistered target snapshot path')
     if sha256(target_csv)!=registry['target_snapshot']['sha256']: raise ValueError('Target snapshot hash mismatch')
     # Exclusive marker reserves exactly one report attempt, including failed attempts.
-    reserve_target_report(run_dir,receipt['checkpoint_sha256'])
+    reserve_target_report(Path(output_dir),receipt['checkpoint_sha256'])
     device='cuda' if torch.cuda.is_available() else 'cpu'
     model,group=_models(receipt['config'],registry,device)
     state=torch.load(checkpoint,map_location=device,weights_only=True)
@@ -218,5 +218,5 @@ def stage2(root, registry, run_dir, target_csv, image_dir, geom_dir):
         report['summary']['target_asset_hashes']=asset_hashes
         report['summary']['target_data_audit']=audit;report['summary']['image_failures']=errors
         report['summary']['uncertainty']=bootstrap_report(report['queries'],registry['statistics'])
-        persist(report,run_dir/suffix);summaries[stratum]=report['summary']
+        persist(report,Path(output_dir)/suffix);summaries[stratum]=report['summary']
     return summaries['strict']

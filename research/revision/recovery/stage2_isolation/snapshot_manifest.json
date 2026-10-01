@@ -1,0 +1,24 @@
+{
+  "directory": "results/revision/phase_d_stage2_source_snapshots_v1/B0_101",
+  "artifacts": {
+    "fixed_baseline.pt": "1a8571fe30885ef35a647bab9547a6c75aa96a0ccfddcbaf2ce0ee6f577ffedd",
+    "selection.json": "2aa01554986d77b3e7998cf5b65cb9c8473d0104ba1860bd0c477b6d90160ef4",
+    "source_inputs.json": "25bb1071a00422632ad0e78808dc868161c433b3377bf3e49bf341cac1f7481d",
+    "stage1_metadata.json": "ebfb33fad34838e11aed70fcbae6f3d2c4db98aabce47c7653b8904794ee2bfb",
+    "stage1_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stage1_stdout.log": "9317f96058c4cdbfbdd98ba6b806105025f785e94ff8f38279f66163aee66cb9"
+  },
+  "selection": {
+    "key": "B0_101",
+    "run_dir": "results/revision/phase_d_20260930_v1_B0_101",
+    "receipt_sha256": "2aa01554986d77b3e7998cf5b65cb9c8473d0104ba1860bd0c477b6d90160ef4",
+    "checkpoint": "fixed_baseline.pt",
+    "checkpoint_sha256": "1a8571fe30885ef35a647bab9547a6c75aa96a0ccfddcbaf2ce0ee6f577ffedd",
+    "metadata_sha256": "ebfb33fad34838e11aed70fcbae6f3d2c4db98aabce47c7653b8904794ee2bfb",
+    "config_sha256": "bd99f4f3babb8f96cf864ebeadfe2103cf92390509c88bd2c9d81915027544d9",
+    "source_revision": "a77dee9ec70615b9e7d5edd6afac35f95ead78d5"
+  },
+  "original_manifest_sha256": "c6509ddfc9d0c070c9680150f55d53c7e864dcc45bcba23e114226a880ce5f01",
+  "copy_method": "exclusive byte copy; no hardlinks/symlinks",
+  "files_read_only": true
+}

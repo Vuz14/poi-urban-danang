@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "adopted": 1,
+    "pending": 54
+  },
+  "original_manifest_sha256": "c6509ddfc9d0c070c9680150f55d53c7e864dcc45bcba23e114226a880ce5f01",
+  "recovery_manifest_sha256": "27c021093b71de11d32fa31e55f222614fcaba0c7f484448df980987066e1138",
+  "adopted_receipt_sha256": "68febe2307f7d50ed6c783f841c8fb610e1313ca06a966b4eda35900311409e8",
+  "all55_source_trees_verified": true,
+  "all55_selected_receipt_checkpoint_metadata_config_hashes_verified": true,
+  "incident_exact_tree_verified": true,
+  "snapshot_independent_read_only": true,
+  "target_open_events": [],
+  "real_target_execution": false
+}

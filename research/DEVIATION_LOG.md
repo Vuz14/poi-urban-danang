@@ -26,3 +26,8 @@ V1/105 retry-1 completed and is preserved. V2/101 failed during model initializa
 ## V4 Stage-1 recovery (2026-10-01)
 
 V4 Stage-1 implementation-bug deviation: source-only anomaly detection reproduced shared Boolean-mask storage mutation in IndexPutBackward0. Clone the mask inside V4 dropout before mutation; exact old/new encoder hashes and preserved25 complete/one failed V4 attempt are recorded in revision/recovery/v4_fix/implementation_deviation.json. Affected V4/G0/D0/H0/F0; M0 dropout disabled, V1-V3 untouched branches, B0/B1 separate. No completed reruns required. V4/101 retry-1 starts epoch0; failed attempt retained. Independent Tee lifecycle correction restores streams and detaches cached log sinks before closure. Transformers5.3.0/CLIPImageProcessorFast retained. No training/Stage2 or target access; zero diagnostic optimizer steps. See revision/recovery/v4_fix/README.md.
+
+
+## Stage-2 output-isolation recovery (2026-10-01)
+
+Stage-2 output-isolation deviation: original B0/101 source tree and eight incident additions retained unchanged. Two historical reports adopted after structural validation (57 unique records each; complete contributions; no recorded image failures); child exit remains unknown. No reevaluation. Six sealed source files independently copied to a read-only snapshot; original source manifest unchanged. Recovery manifest records exact source locations and a three-line pipeline output-routing transition, with unchanged scientific computation. New campaign: one adopted completion plus54 pending jobs. Original exact-tree guard unchanged. See revision/recovery/stage2_isolation/README.md.

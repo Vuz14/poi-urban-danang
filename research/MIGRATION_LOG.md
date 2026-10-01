@@ -20,3 +20,8 @@ B.3 adds conditional protocol checker, frozen CLIP baseline implementation, text
 ## Stage-1 recovery operational patch
 
 Added revision/recovery.py and source-only/explicit-target wrappers. Runner supports pristine recovery reservations and a mandatory complete-selection manifest for Stage2; old combined launcher disabled. No pipeline/model/loss/config edits. Original source artifacts and receipts remain unchanged.
+
+
+## Stage-2 output-isolation recovery (2026-10-01)
+
+Added revision/stage2_recovery.py for operational adoption, exact preflight, isolated outputs, receipts/seals and explicit retry reservations. Runner Stage2 now requires separate source/output arguments; legacy --run-dir route disabled. Pipeline changes only output_dir signature and two write destinations. Windows launch tests use synthetic trees. No evaluator, grouping, preprocessing or model changes.

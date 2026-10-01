@@ -41,3 +41,8 @@ No experiment executed. Mocked Transformers-style stdout.isatty tests cover TTY/
 ## V4 Stage-1 bug verification (2026-10-01)
 
 No training or target evaluation. Authorized source-only CUDA anomaly forward/backward diagnostic: pre-fix IndexPutBackward0 fails with CUDABoolType[24]; post-fix passes with finite gradients, same24 source IDs/assets, zero optimizer steps. The two dropout diagnostic draws are forced to exercise the defect; diagnostic objective is feature-square sum. Full regression suite100/100 PASS (64.822s unittest,70.282s process), including exact V1-V3 output/gradient parity on CPU/CUDA, all V4 dropout cases, Tee lifecycle, fingerprint/provenance checks, source guard and Stage2 blocking. Evidence: revision/recovery/v4_fix/. Transformers5.3.0 with actual CLIPImageProcessorFast retained. All25 completed jobs remain immutable; V4/101 retry-1 is planned from epoch0,29 other jobs pending.
+
+
+## Stage-2 output-isolation recovery (2026-10-01)
+
+No training or real target evaluation. Historical generated B0/101 reports structurally validated and adopted, not recomputed. Independent read-only source snapshot and54 pending reservations created. Artifact-only guarded preflight validated all55 selections with zero target-open events. Final synthetic suite109/109 PASS in14.666s (20.938s process); complete old-vs-isolated Stage-2 synthetic reports are byte-identical. Evidence: revision/recovery/stage2_isolation/final_tests.json and preflight_verification.json.

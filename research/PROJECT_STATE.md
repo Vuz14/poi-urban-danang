@@ -18,3 +18,8 @@ Operational recovery prepared, not executed:14 verified completed jobs,1 pristin
 ## V4 Stage-1 recovery (2026-10-01)
 
 V4 mask mutation reproduced and fixed using source-only no-optimizer diagnostics.25 completed selections preserved; V4/101 retry-1 planned and29 pending. No training or Stage2 launched. Current authoritative recovery evidence: revision/recovery/v4_fix/README.md; historical state entries above are retained.
+
+
+## Stage-2 output-isolation recovery (2026-10-01)
+
+Stage1 complete55/55. Stage2 recovery patch prepared only: B0/101 adopted historically,54 pending, zero new real target evaluations. Original incident and source artifacts preserved. Current handoff: revision/recovery/stage2_isolation/README.md.
