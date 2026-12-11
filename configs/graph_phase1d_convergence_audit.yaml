@@ -1,0 +1,25 @@
+schema_version: graph_phase1d_convergence_audit_config_v1
+development_seed: 42
+selection_domain: google_source_validation_only
+target_domain_policy: foody_not_loaded_for_convergence_audit
+graph_dir: results/phase_1c/graphs/full_context_canonical_image_k10_v1
+models:
+  mlp:
+    hidden_dim: 128
+    lr: 0.001
+    loss_weighting: class_weighted
+    max_epochs: 100
+    patience: 10
+  graphsage:
+    hidden_dim: 128
+    lr: 0.001
+    loss_weighting: class_weighted
+    max_epochs: 100
+    patience: 10
+  custom_gatv2:
+    hidden_dim: 128
+    heads: 2
+    lr: 0.001
+    loss_weighting: class_weighted
+    max_epochs: 100
+    patience: 10

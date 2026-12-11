@@ -1,4 +1,6 @@
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
@@ -24,10 +26,13 @@ def plot_training_loss(version, out_paths):
 
         plt.figure(figsize=(9, 5))
         plt.plot(df_loss['epoch'], df_loss['train_loss'], marker='o', color='#d62728', label='GG Maps (Train) Loss')
-        plt.plot(df_loss['epoch'], df_loss['test_loss'], marker='s', color='#1f77b4', linestyle='--', label='Foody (Test) Loss')
+        if 'val_loss' in df_loss.columns:
+            plt.plot(df_loss['epoch'], df_loss['val_loss'], marker='^', color='#2ca02c', linestyle='-.', label='GG Maps (Val) Loss')
+        plt.plot(df_loss['epoch'], df_loss['test_loss'], marker='s', color='#1f77b4', linestyle='--', label='Foody (Test, report-only) Loss')
 
         best_row = df_loss[df_loss['is_best_model'] == 'Yes'].iloc[0]
-        plt.scatter(best_row['epoch'], best_row['test_loss'], color='gold', s=200, edgecolors='black', marker='*', zorder=5, label=f'Best Epoch ({int(best_row["epoch"])})')
+        best_y = best_row['val_loss'] if 'val_loss' in df_loss.columns else best_row['test_loss']
+        plt.scatter(best_row['epoch'], best_y, color='gold', s=200, edgecolors='black', marker='*', zorder=5, label=f'Selected Epoch ({int(best_row["epoch"])})')
 
         train_min = df_loss['train_loss'].replace(0, np.nan).min()
         if pd.notna(train_min) and train_min > 0:
@@ -51,10 +56,13 @@ def plot_silhouette_scores(version, out_paths):
 
         plt.figure(figsize=(9, 5))
         plt.plot(df_metrics['epoch'], df_metrics['train_silhouette'], marker='o', color='#2ca02c', label='GG Maps (Train)')
+        if 'val_silhouette' in df_metrics.columns:
+            plt.plot(df_metrics['epoch'], df_metrics['val_silhouette'], marker='^', color='#9467bd', linestyle='-.', label='GG Maps (Val)')
         plt.plot(df_metrics['epoch'], df_metrics['test_silhouette'], marker='s', color='#ff7f0e', linestyle='--', label='Foody (Test)')
 
-        best_row = df_metrics.loc[df_metrics['test_silhouette'].idxmax()]
-        plt.scatter(best_row['epoch'], best_row['test_silhouette'], color='gold', s=180, edgecolors='black', marker='*', zorder=5, label=f'Best Test Silhouette ({int(best_row["epoch"])})')
+        best_row = df_metrics[df_metrics['is_best_model'] == 'Yes'].iloc[0]
+        best_y = best_row['val_silhouette'] if 'val_silhouette' in df_metrics.columns else best_row['test_silhouette']
+        plt.scatter(best_row['epoch'], best_y, color='gold', s=180, edgecolors='black', marker='*', zorder=5, label=f'Selected Epoch ({int(best_row["epoch"])})')
 
         plt.axhline(0.0, color='gray', linewidth=1, linestyle=':')
         plt.title(f"Silhouette Score by Epoch - {VERSION_DESC[version]}")
@@ -73,10 +81,13 @@ def plot_recall_at_5(version, out_paths):
 
         plt.figure(figsize=(9, 5))
         plt.plot(df_metrics['epoch'], df_metrics['train_recall_5'], marker='o', color='#9467bd', label='GG Maps (Train)')
+        if 'val_recall_5' in df_metrics.columns:
+            plt.plot(df_metrics['epoch'], df_metrics['val_recall_5'], marker='^', color='#2ca02c', linestyle='-.', label='GG Maps (Val)')
         plt.plot(df_metrics['epoch'], df_metrics['test_recall_5'], marker='s', color='#17becf', linestyle='--', label='Foody (Test)')
 
-        best_row = df_metrics.loc[df_metrics['test_recall_5'].idxmax()]
-        plt.scatter(best_row['epoch'], best_row['test_recall_5'], color='gold', s=180, edgecolors='black', marker='*', zorder=5, label=f'Best Test Recall@5 ({int(best_row["epoch"])})')
+        best_row = df_metrics[df_metrics['is_best_model'] == 'Yes'].iloc[0]
+        best_y = best_row['val_recall_5'] if 'val_recall_5' in df_metrics.columns else best_row['test_recall_5']
+        plt.scatter(best_row['epoch'], best_y, color='gold', s=180, edgecolors='black', marker='*', zorder=5, label=f'Selected Epoch ({int(best_row["epoch"])})')
 
         plt.ylim(0.0, 1.05)
         plt.title(f"Recall@5 by Epoch - {VERSION_DESC[version]}")
@@ -96,6 +107,9 @@ def plot_similarity_curves(version, out_paths):
         plt.figure(figsize=(10, 5.5))
         plt.plot(df_metrics['epoch'], df_metrics['train_pos_sim'], marker='o', color='#2ca02c', label='Train PosSim')
         plt.plot(df_metrics['epoch'], df_metrics['train_neg_sim'], marker='o', color='#d62728', linestyle='--', label='Train NegSim')
+        if 'val_pos_sim' in df_metrics.columns:
+            plt.plot(df_metrics['epoch'], df_metrics['val_pos_sim'], marker='^', color='#9467bd', label='Val PosSim')
+            plt.plot(df_metrics['epoch'], df_metrics['val_neg_sim'], marker='^', color='#8c564b', linestyle='--', label='Val NegSim')
         plt.plot(df_metrics['epoch'], df_metrics['test_pos_sim'], marker='s', color='#1f77b4', label='Test PosSim')
         plt.plot(df_metrics['epoch'], df_metrics['test_neg_sim'], marker='s', color='#ff7f0e', linestyle='--', label='Test NegSim')
 

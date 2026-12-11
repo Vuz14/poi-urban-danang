@@ -1,0 +1,47 @@
+phase: graph_phase1b
+development_seed: 42
+official_seeds: [42, 43, 44, 45, 46]
+source_domain: google_maps
+target_domain: foody
+embedding_tracks:
+  legacy:
+    purpose: old_paper_reproduction
+    image_lookup_mode: legacy
+    embedding_manifest: results/phase_1a/v4_embeddings_legacy_20260726_phase1a_b/embedding_manifest.json
+  canonical_image:
+    purpose: primary_new_scientific_track
+    image_lookup_mode: canonical
+    embedding_manifest: results/phase_1a/v4_embeddings_canonical_20260726_phase1a_b/embedding_manifest.json
+split:
+  id: source_inductive_seed42_v1
+  seed: 42
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  heldout_source_test_fraction: 0.15
+  stratification_policy: google_source_canonical_label_stratified
+protocol:
+  primary: inductive
+  transductive_ablation_allowed: true
+  foody_selection_forbidden: true
+  category_edges_forbidden: true
+  no_urban_void_nodes: true
+graph:
+  primary_k: 10
+  audit_k: [5, 10, 15]
+  baseline_distance_cap_m: null
+  symmetrize: true
+  self_loops: false
+  coordinate_fields: [lat, lon]
+evaluation:
+  primary_label_set: primary_4class_v1
+  exploratory_label_set: exploratory_shared8_v1
+  task_a: supervised_category_classification
+  task_b: representation_retrieval
+development:
+  max_epochs: 25
+  patience: 5
+  learning_rates: [0.001, 0.0005]
+  hidden_dims: [128]
+  loss_weighting: [unweighted, class_weighted]
+  selection_metric: source_validation_macro_f1
+  feature_normalization: standard_scaler_fit_source_train_only

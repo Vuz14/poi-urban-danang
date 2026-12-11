@@ -1,0 +1,24 @@
+version: category_mapping_v1
+policy:
+  use: supervised_or_evaluation_label_only
+  forbid_graph_edges_from_category: true
+rules:
+  - canonical: cafe_dessert
+    keywords: ["cafe", "ca phe", "coffee", "dessert", "tra sua", "espresso", "kem", "phong tra"]
+  - canonical: bakery
+    keywords: ["tiem banh", "cua hang banh", "banh ngot", "bakery", "donut", "banh ran", "banh mi"]
+  - canonical: bar_pub
+    keywords: ["quan nhau", "quan bia", "beer", "bar", "pub", "karaoke", "cocktail", "ruou", "beer club"]
+  - canonical: seafood
+    keywords: ["hai san"]
+  - canonical: vegetarian
+    keywords: ["an chay", "mon chay", "vegetarian", "vegan"]
+  - canonical: quick_food_snack
+    keywords: ["an vat", "via he", "fast", "an nhanh", "snack", "gian hang rong", "takeaway", "mang ve", "sandwich"]
+  - canonical: asian_specialty
+    keywords: ["han quoc", "nhat ban", "trung quoc", "thai lan", "dai loan", "quang dong", "an do", "pho", "mi", "lau", "nuong", "sushi", "yakiniku", "udon"]
+  - canonical: restaurant_general
+    keywords: ["nha hang", "quan an", "buffet", "com", "breakfast", "bua sang"]
+  - canonical: retail_food
+    keywords: ["store", "cua hang", "shop online", "tap pham", "thuc pham", "giai khat", "nha cung cap", "nha phan phoi"]
+unmapped_label: other_unmapped

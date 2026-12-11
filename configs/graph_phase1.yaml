@@ -1,0 +1,27 @@
+phase: graph_phase1a
+seed: 42
+official_seeds: [42, 43, 44, 45, 46]
+source_domain: google_maps
+target_domain: foody
+source_val_fraction: 0.15
+embedding_dim: 256
+hidden_dim: 128
+epochs_smoke: 3
+lr: 0.001
+graph:
+  primary_k: 10
+  ablation_k: [5, 15]
+  symmetrize: true
+  self_loops: false
+  distance_cap_m: null
+policy:
+  real_pois_only: true
+  no_urban_void_nodes: true
+  separate_domain_graphs: true
+  no_cross_platform_edges_phase1: true
+  category_edges_forbidden: true
+  foody_selection_forbidden: true
+embeddings:
+  frozen_v4_checkpoint: results/phase_0_5/v4_current_final_20260726_003617/models_saved/multimodal_best.pth
+  frozen_v4_checkpoint_epoch: 6
+  image_lookup_mode: legacy

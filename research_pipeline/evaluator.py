@@ -133,7 +133,7 @@ def _collect_group_embeddings(version, out_paths):
         transforms.ToTensor(),
         transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
     ])
-    dataset = POIDataset(csv_file=TEST_CSV, image_transform=transform, image_dir=TEST_IMAGE_DIR, geom_image_dir=TEST_GEOM_DIR)
+    dataset = POIDataset(csv_file=TEST_CSV, image_transform=transform, image_dir=TEST_IMAGE_DIR, image_lookup_mode=IMAGE_LOOKUP_MODE, geom_image_dir=TEST_GEOM_DIR)
     loader = DataLoader(dataset, batch_size=BATCH_SIZE, shuffle=False, collate_fn=custom_collate_fn, num_workers=DATA_LOADER_WORKERS)
     all_features, all_categories = _collect_group_embeddings_from_loader(loader, multimodal_encoder, group_encoder, device)
     

@@ -1,0 +1,9 @@
+output_root: dataset/preprocessed_runs
+datasets:
+  - source_name: google_maps
+    input_csv: dataset/processed/poi_processed_gmap.csv
+    filter_danang_bounds: true
+  - source_name: foody
+    input_csv: dataset/processed/poi_processed_foody.csv
+    filter_danang_bounds: true
+

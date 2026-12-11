@@ -1,0 +1,43 @@
+phase: graph_phase1_official
+protocol_version: phase1d_close_full_context_v1
+split_seed: 42
+development_seed: 42
+official_model_seeds: [101, 102, 103, 104, 105]
+source_split: results/phase_1b/splits/source_inductive_seed42_v1/split_manifest.json
+embedding_track: canonical_image
+embedding_manifest: results/phase_1b/embedding_tracks/canonical_image/embedding_manifest.json
+primary_label_set: primary_4class_v1
+graph_topology:
+  policy: full_context_real_pois_in_split
+  k: 10
+  distance_cap_m: null
+  symmetrize: true
+  self_loops: false
+  category_edges_used: false
+  unlabeled_context_nodes: true
+models:
+  linear_probe:
+    class_weight: null
+    max_iter: 1000
+  mlp:
+    hidden_dim: 128
+    lr: 0.001
+    loss_weighting: class_weighted
+    max_epochs: 100
+    patience: 10
+  graphsage:
+    hidden_dim: 128
+    lr: 0.001
+    loss_weighting: class_weighted
+    max_epochs: 100
+    patience: 10
+  custom_gatv2:
+    hidden_dim: 128
+    heads: 2
+    lr: 0.001
+    loss_weighting: class_weighted
+    max_epochs: 100
+    patience: 10
+feature_normalization: standard_scaler_fit_source_train_full_context_only
+selection_metric: source_validation_macro_f1
+foody_policy: report_only_never_select

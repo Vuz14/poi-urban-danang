@@ -71,3 +71,48 @@ Toàn bộ kết quả sẽ được tự động đóng gói gọn gàng theo t
 📑 Bảng số liệu Metrics (.csv): results/v4/reports/metrics/
 
 📊 Biểu đồ & Hình ảnh t-SNE/UMAP: results/v4/reports/figures/
+---
+
+## Current Phase 0.5 Commands
+
+Canonical train/test CSVs for new runs:
+
+- `dataset/processed/current_final/master_nodes_google_maps_clean_current.csv`
+- `dataset/processed/current_final/master_nodes_foody_clean_current.csv`
+
+Rebuild audited clean CSVs from the latest preprocessed POI CSVs:
+
+```bash
+python scripts/rebuild_clean_dataset_v2.py --run-id 20260726_clean_v2c
+```
+
+The accepted current files are produced by filtering the v2c rebuild to rows
+with existing building-footprint PNGs. See:
+
+- `dataset/processed/current_final/current_final_manifest.json`
+- `dataset/CSV_SOURCE_OF_TRUTH.md`
+- `dataset/CSV_DEPRECATION_PLAN.md`
+
+Run Phase 0.5 tests:
+
+```bash
+python -m unittest discover -s tests
+```
+
+Smoke-check the configured train/test loaders:
+
+```bash
+python -c "from config import TRAIN_CSV, TEST_CSV; print(TRAIN_CSV, TEST_CSV)"
+```
+
+Run the legacy baseline pipeline:
+
+```bash
+python main.py
+```
+
+Graph Phase 1 should start only after:
+
+- the frozen old-paper archive is restored or recreated;
+- V4 baseline parity is rerun on the current-final CSVs;
+- tests remain passing.
